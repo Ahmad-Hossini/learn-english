@@ -1,5 +1,5 @@
 import { db } from 'sdk';
-import { eq, and } from 'sdk/db';
+import { eq, and, sql } from 'sdk/db';
 import { users, progress, exerciseAttempts, mistakes, xpLog, streaks, badges } from '../schema.js';
 import { ensureUser } from '../lib/user.js';
 import { findExercise } from '../lib/content.js';
@@ -30,30 +30,46 @@ export default async function (input = {}, ctx) {
   const lesson = found.lesson;
   const exercise = found.exercise;
   const result = evaluateAnswer(exercise, answer);
-  await db.insert(exerciseAttempts).values({ userId: user.id, lessonId: lesson.id, exerciseId, answer, correct: result.correct, errorType: result.errorType }).run();
+  const previousPass = await db.select().from(exerciseAttempts)
+    .where(and(eq(exerciseAttempts.userId, user.id), eq(exerciseAttempts.exerciseId, exerciseId), eq(exerciseAttempts.correct, true))).get();
+  await db.insert(exerciseAttempts).values({
+    userId: user.id, lessonId: lesson.id, exerciseId, answer,
+    correct: result.correct, errorType: result.errorType,
+  }).run();
 
-  const previous = await db.select().from(mistakes).where(and(eq(mistakes.userId, user.id), eq(mistakes.exerciseId, exerciseId))).get();
+  const previousMistake = await db.select().from(mistakes)
+    .where(and(eq(mistakes.userId, user.id), eq(mistakes.exerciseId, exerciseId))).get();
   if (!result.correct) {
-    const repetitions = (previous ? previous.repetitions : 0) + 1;
+    const repetitions = (previousMistake ? previousMistake.repetitions : 0) + 1;
     const dueAt = Math.floor(Date.now() / 1000) + reviewInterval(repetitions);
-    if (previous) await db.update(mistakes).set({ userAnswer: answer, expectedAnswer: result.correctAnswer, errorType: result.errorType, repetitions, dueAt, resolved: false }).where(eq(mistakes.id, previous.id)).run();
-    else await db.insert(mistakes).values({ userId: user.id, lessonId: lesson.id, exerciseId, userAnswer: answer, expectedAnswer: result.correctAnswer, errorType: result.errorType, repetitions, dueAt }).run();
-  } else if (previous && !previous.resolved) {
-    await db.update(mistakes).set({ resolved: true }).where(eq(mistakes.id, previous.id)).run();
+    if (previousMistake) {
+      await db.update(mistakes).set({ userAnswer: answer, expectedAnswer: result.correctAnswer, errorType: result.errorType, repetitions, dueAt, resolved: false })
+        .where(eq(mistakes.id, previousMistake.id)).run();
+    } else {
+      await db.insert(mistakes).values({ userId: user.id, lessonId: lesson.id, exerciseId, userAnswer: answer, expectedAnswer: result.correctAnswer, errorType: result.errorType, repetitions, dueAt }).run();
+    }
+  } else if (previousMistake && !previousMistake.resolved) {
+    await db.update(mistakes).set({ resolved: true }).where(eq(mistakes.id, previousMistake.id)).run();
   }
 
-  const attempts = await db.select().from(exerciseAttempts).where(and(eq(exerciseAttempts.userId, user.id), eq(exerciseAttempts.lessonId, lesson.id))).all();
+  const attempts = await db.select().from(exerciseAttempts)
+    .where(and(eq(exerciseAttempts.userId, user.id), eq(exerciseAttempts.lessonId, lesson.id))).all();
   const passed = new Set(attempts.filter((row) => row.correct).map((row) => row.exerciseId));
   const completed = lesson.exercises.every((item) => passed.has(item.id));
   const score = Math.round((passed.size / lesson.exercises.length) * 100);
-  const oldProgress = await db.select().from(progress).where(and(eq(progress.userId, user.id), eq(progress.lessonId, lesson.id))).get();
-  if (oldProgress) await db.update(progress).set({ completed, score, attempts: oldProgress.attempts + 1, updatedAt: new Date() }).where(eq(progress.id, oldProgress.id)).run();
-  else await db.insert(progress).values({ userId: user.id, lessonId: lesson.id, completed, score, attempts: 1, updatedAt: new Date() }).run();
+  const oldProgress = await db.select().from(progress)
+    .where(and(eq(progress.userId, user.id), eq(progress.lessonId, lesson.id))).get();
+  const now = Math.floor(Date.now() / 1000);
+  if (oldProgress) {
+    await db.update(progress).set({ completed, score, attempts: oldProgress.attempts + 1, updatedAt: now })
+      .where(eq(progress.id, oldProgress.id)).run();
+  } else {
+    await db.insert(progress).values({ userId: user.id, lessonId: lesson.id, completed, score, attempts: 1, updatedAt: now }).run();
+  }
 
-  const wasAlreadyPassed = attempts.some((row) => row.exerciseId === exerciseId && row.correct && row.id !== attempts[attempts.length - 1].id);
-  const xpEarned = result.correct && !wasAlreadyPassed ? 10 : 0;
+  const xpEarned = result.correct && !previousPass ? 10 : 0;
   if (xpEarned) {
-    await db.update(users).set({ xpTotal: user.xpTotal + xpEarned, updatedAt: new Date() }).where(eq(users.id, user.id)).run();
+    await db.update(users).set({ xpTotal: sql`${users.xpTotal} + ${xpEarned}`, updatedAt: now }).where(eq(users.id, user.id)).run();
     await db.insert(xpLog).values({ userId: user.id, amount: xpEarned, reason: 'exercise_first_pass', referenceId: exerciseId }).run();
   }
   const streak = await updateStreak(user.id);
