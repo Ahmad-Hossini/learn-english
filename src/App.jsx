@@ -28,6 +28,28 @@ export default function App(){
   }catch(e){setError(e.message);}finally{setLoading(false);}
  }
  useEffect(()=>{refresh();},[]);
+ useEffect(()=>{
+  const tg=window.Telegram&&window.Telegram.WebApp;
+  const back=tg&&tg.BackButton;
+  if(!back)return;
+  const handleBack=()=>{if(tab==='lesson')setTab('learn');else if(tab!=='home')setTab('home');else back.hide();};
+  if(tab==='home')back.hide();else back.show();
+  back.onClick(handleBack);
+  return ()=>{back.offClick(handleBack);};
+ },[tab]);
+ useEffect(()=>{
+  const tg=window.Telegram&&window.Telegram.WebApp;
+  const main=tg&&tg.MainButton;
+  if(!main)return;
+  const handleMain=()=>submit();
+  if(tab==='lesson'&&exercise&&!feedback){
+   main.setText(t.check);
+   if(answer.trim()&&!busy)main.enable();else main.disable();
+   main.show();
+   main.onClick(handleMain);
+  }else{main.hide();}
+  return ()=>{main.offClick(handleMain);main.hide();};
+ },[tab,exercise&&exercise.id,answer,feedback,busy,lang]);
  const nextLesson=lessons.find(x=>!completed.has(x.id))||lessons[0];
  async function changeLevel(value){
   setLevel(value);
@@ -68,7 +90,7 @@ export default function App(){
    {tab==='progress'&&<section><small className="eyebrow">YOUR JOURNEY</small><h1>{t.progress}</h1><div className="progress-card"><b>{(dashboard&&dashboard.stats.completedLessons)||0}</b><span>lessons completed</span><div className="bar"><span style={{width:Math.min(100,(((dashboard&&dashboard.stats.completedLessons)||0)/3)*100)+'%'}}/></div></div><div className="stats"><Stat icon="⚡" value={(dashboard&&dashboard.user.xpTotal)||0} label={t.xp}/><Stat icon="🔥" value={(dashboard&&dashboard.streak.bestDays)||0} label="Best streak"/><Stat icon="✓" value={(dashboard&&dashboard.stats.completedLessons)||0} label="Completed"/></div><Heading title="Recent XP"/>{(dashboard&&dashboard.recentXp||[]).map(x=><div className="example" key={x.id}><b>+{x.amount} XP</b><span>{x.reason.replaceAll('_',' ')}</span></div>)}</section>}
    {tab==='profile'&&<section><small className="eyebrow">YOUR ACCOUNT</small><h1>{t.profile}</h1><div className="profile"><div className="profile-avatar">{((dashboard&&dashboard.user.firstName)||(user&&user.first_name)||'L').slice(0,1)}</div><h2>{(dashboard&&dashboard.user.firstName)||(user&&user.first_name)||'Learner'}</h2><p>{dashboard&&dashboard.user.username?'@'+dashboard.user.username:'Telegram learner'}</p><span>{level}</span></div><div className="settings"><h2>{t.settings}</h2><label>{t.level}<select value={level} onChange={e=>changeLevel(e.target.value)}>{['A1','A2','B1','B2','C1','C2'].map(x=><option key={x}>{x}</option>)}</select></label><label>{t.goal}<select value={goal} onChange={e=>setGoal(Number(e.target.value))}>{[5,10,15,20,30,45,60].map(x=><option key={x}>{x}</option>)}</select></label><label>{t.language}<select value={lang} onChange={e=>setLang(e.target.value)}><option value="en">English</option><option value="fa">فارسی</option></select></label><button className="primary" onClick={save}>{t.save}</button></div></section>}
   </main>
-  <nav className="nav">{[['home','⌂',t.home],['learn','▤',t.learn],['review','↻',t.review],['progress','◔',t.progress],['profile','○',t.profile]].map(([id,icon,label])=><button key={id} className={tab===id?'active':''} onClick={()=>setTab(id)}><span>{icon}</span><small>{label}</small></button>)}</nav>
+  {tab!=='lesson'&&<nav className="nav">{[['home','⌂',t.home],['learn','▤',t.learn],['review','↻',t.review],['progress','◔',t.progress],['profile','○',t.profile]].map(([id,icon,label])=><button key={id} className={tab===id?'active':''} onClick={()=>setTab(id)}><span>{icon}</span><small>{label}</small></button>)}</nav>}
  </div>;
 }
 function Stat({icon,value,label}){return <div className="stat"><span>{icon}</span><b>{value}</b><small>{label}</small></div>;}
