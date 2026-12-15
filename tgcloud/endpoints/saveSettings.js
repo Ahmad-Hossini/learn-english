@@ -19,7 +19,7 @@ export default async function (input = {}, ctx) {
     update.notifications = input.notifications;
   }
   if (Object.keys(update).length) {
-    update.updatedAt = new Date();
+    update.updatedAt = Math.floor(Date.now() / 1000);
     await db.update(users).set(update).where(eq(users.id, user.id)).run();
   }
   return { saved: true, ...update };
