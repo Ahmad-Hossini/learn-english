@@ -12,19 +12,19 @@ export default function App(){
  const [lessons,setLessons]=useState([]),[mistakes,setMistakes]=useState([]),[lesson,setLesson]=useState(null);
  const [step,setStep]=useState(0),[answer,setAnswer]=useState(''),[feedback,setFeedback]=useState(null);
  const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState('');
- const [level,setLevel]=useState('A1'),[goal,setGoal]=useState(10);
+ const [level,setLevel]=useState('A1'),[goal,setGoal]=useState(10),[availableLevels,setAvailableLevels]=useState(['A1']),[offline,setOffline]=useState(false);
  const t=labels[lang],user=telegramUser(),rtl=lang==='fa';
  const exercise=lesson&&lesson.exercises?lesson.exercises[step]:null;
  const completed=useMemo(()=>new Set((dashboard&&dashboard.progress||[]).filter(x=>x.completed).map(x=>x.lessonId)),[dashboard]);
  async function refresh(){
   const api=window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.Serverless;
-  if(!api||!api.call){setLessons(demo);setLoading(false);setError(t.offline);return;}
+  if(!api||!api.call){setLessons(demo);setOffline(true);setLoading(false);setError(t.offline);return;}
   try{
    const dash=await callEndpoint('getDashboard');
    const currentLevel=dash.user.level||'A1';
    const results=await Promise.all([callEndpoint('getLessons',{level:currentLevel}),callEndpoint('getMistakes')]);
-   setDashboard(dash);setLessons(results[0].lessons);setMistakes(results[1]);
-   setLevel(currentLevel);setGoal(dash.user.dailyGoal||10);setLang(dash.user.language||'en');setError('');
+   setDashboard(dash);setLessons(results[0].lessons);setAvailableLevels(results[0].availableLevels||[currentLevel]);setMistakes(results[1]);setOffline(false);
+   setLevel(results[0].level||currentLevel);setGoal(dash.user.dailyGoal||10);setLang(dash.user.language||'en');setError('');
   }catch(e){setError(e.message);}finally{setLoading(false);}
  }
  useEffect(()=>{refresh();},[]);
@@ -42,23 +42,30 @@ export default function App(){
   const main=tg&&tg.MainButton;
   if(!main)return;
   const handleMain=()=>submit();
-  if(tab==='lesson'&&exercise&&!feedback){
+  if(tab==='lesson'&&exercise&&!feedback&&!offline){
    main.setText(t.check);
    if(answer.trim()&&!busy)main.enable();else main.disable();
    main.show();
    main.onClick(handleMain);
   }else{main.hide();}
   return ()=>{main.offClick(handleMain);main.hide();};
- },[tab,exercise&&exercise.id,answer,feedback,busy,lang]);
+ },[tab,exercise&&exercise.id,answer,feedback,busy,lang,offline]);
  const nextLesson=lessons.find(x=>!completed.has(x.id))||lessons[0];
  async function changeLevel(value){
-  setLevel(value);
-  try{await callEndpoint('setLevel',{level:value});const result=await callEndpoint('getLessons',{level:value});setLessons(result.lessons);setLesson(null);setTab('learn');}
+  if(!availableLevels.includes(value)){setError(`The ${value} course is not available yet. Choose a level with published lessons.`);return;}
+  try{await callEndpoint('setLevel',{level:value});const result=await callEndpoint('getLessons',{level:value});setLessons(result.lessons);setLevel(result.level||value);setAvailableLevels(result.availableLevels||availableLevels);setLesson(null);setTab('learn');}
   catch(e){setError(e.message);}
  }
  function openLesson(item){setLesson(item);setStep(0);setAnswer('');setFeedback(null);setTab('lesson');}
+ function openMistake(item){
+  const target=lessons.find(x=>x.id===item.lessonId);
+  if(!target)return;
+  const index=target.exercises.findIndex(x=>x.id===item.exerciseId);
+  if(index<0)return;
+  setLesson(target);setStep(index);setAnswer('');setFeedback(null);setTab('lesson');
+ }
  async function submit(){
-  if(!exercise||!answer.trim())return;
+  if(offline||!exercise||!answer.trim())return;
   setBusy(true);
   try{const result=await callEndpoint('submitExercise',{exerciseId:exercise.id,answer});setFeedback(result);
    if(result.error)setError(result.error);else{setError('');const data=await Promise.all([callEndpoint('getDashboard'),callEndpoint('getMistakes')]);setDashboard(data[0]);setMistakes(data[1]);}
@@ -79,16 +86,16 @@ export default function App(){
     <Heading title={t.continue}/>{nextLesson?<button className="featured" onClick={()=>openLesson(nextLesson)}><span className="book">Aa</span><span className="grow"><small>LESSON {nextLesson.order} · {nextLesson.duration} {t.mins}</small><b>{nextLesson.title}</b><em>{nextLesson.description}</em></span><i>→</i></button>:<p className="muted">No lessons available.</p>}
     <Heading title={t.path} action="View all →" onAction={()=>setTab('learn')}/>{lessons.map((item,i)=><button className="path" key={item.id} onClick={()=>openLesson(item)}><span className={'number '+(completed.has(item.id)?'done':'')}>{completed.has(item.id)?'✓':i+1}</span><span className="grow"><b>{item.title}</b><em>{item.duration} {t.mins} · {item.exercises.length} exercises</em></span><i>›</i></button>)}
    </section>}
-   {tab==='learn'&&<section><small className="eyebrow">YOUR COURSE</small><h1>{t.path}</h1><p className="muted">Build English one useful sentence at a time.</p><div className="level-row"><span>{t.level}</span><select value={level} onChange={e=>changeLevel(e.target.value)}>{['A1','A2','B1','B2','C1','C2'].map(x=><option key={x}>{x}</option>)}</select></div>{lessons.map((item,i)=><button className="course" key={item.id} onClick={()=>openLesson(item)}><span className="number">{completed.has(item.id)?'✓':i+1}</span><span className="grow"><small>{level} · {item.duration} {t.mins}</small><b>{item.title}</b><em>{item.description}</em></span><i>→</i></button>)}</section>}
+   {tab==='learn'&&<section><small className="eyebrow">YOUR COURSE</small><h1>{t.path}</h1><p className="muted">Build English one useful sentence at a time.</p><div className="level-row"><span>{t.level}</span><select value={level} onChange={e=>changeLevel(e.target.value)}>{availableLevels.map(x=><option key={x}>{x}</option>)}</select></div>{lessons.map((item,i)=><button className="course" key={item.id} onClick={()=>openLesson(item)}><span className="number">{completed.has(item.id)?'✓':i+1}</span><span className="grow"><small>{level} · {item.duration} {t.mins}</small><b>{item.title}</b><em>{item.description}</em></span><i>→</i></button>)}</section>}
    {tab==='lesson'&&lesson&&<section><button className="back" onClick={()=>setTab('learn')}>← {t.back}</button><small className="eyebrow">{level} · LESSON</small><h1>{lesson.title}</h1><p className="muted">{lesson.description}</p><div className="pattern"><small>SENTENCE PATTERN</small><h2>{lesson.pattern}</h2><p>{lesson.explanation}</p></div><Heading title={t.examples}/>{(lesson.examples||[]).map(x=><div className="example" key={x.en}><b>{x.en}</b><span>{x.fa}</span></div>)}<Heading title={t.vocab}/><div className="vocab">{(lesson.vocabulary||[]).map(x=><div key={x.word}><b>{x.word}</b><span>{x.meaning}</span><small>{x.example}</small></div>)}</div><Heading title={t.practice} action={(step+1)+' / '+lesson.exercises.length}/>{exercise&&<div className="exercise"><div className="bar"><span style={{width:((step+1)/lesson.exercises.length*100)+'%'}}/></div><small className="eyebrow">PRACTICE {step+1}</small><h3>{exercise.prompt}</h3>{exercise.instructionFa&&<p className="muted">{exercise.instructionFa}</p>}
     {exercise.words&&<div className="chips">{exercise.words.map((word,i)=><button key={i} onClick={()=>setAnswer(v=>v?(v+' '+word):word)}>{word}</button>)}<button className="clear" onClick={()=>setAnswer('')}>Clear</button></div>}
     {exercise.options?<div className="options">{exercise.options.map(option=><button key={option.value} className={answer===option.value?'selected':''} onClick={()=>setAnswer(option.value)}>{option.label}</button>)}</div>:<input value={answer} onChange={e=>setAnswer(e.target.value)} placeholder={t.answer} onKeyDown={e=>e.key==='Enter'&&submit()}/>}
     {feedback&&<div className={'feedback '+(feedback.correct?'good':'bad')}><b>{feedback.correct?t.correct:t.wrong}</b><p>{feedback.feedback}</p>{feedback.correctAnswer&&<p>Correct answer: <strong>{feedback.correctAnswer}</strong></p>}{feedback.explanation&&<small>{feedback.explanation}</small>}{feedback.xpEarned>0&&<small>+{feedback.xpEarned} XP</small>}</div>}
-    {!feedback?<button className="primary" disabled={!answer.trim()||busy} onClick={submit}>{busy?'Checking…':t.check}</button>:<button className="primary" onClick={next}>{feedback.correct?t.next:'Try again'} →</button>}
+    {!feedback?<button className="primary" disabled={offline||!answer.trim()||busy} onClick={submit}>{busy?'Checking…':t.check}</button>:<button className="primary" onClick={feedback.correct?next:()=>{setFeedback(null);setAnswer('');}}>{feedback.correct?t.next:'Try again'} →</button>}
    </div>}</section>}
-   {tab==='review'&&<section><small className="eyebrow">SMART REVIEW</small><h1>{t.mistakes}</h1><p className="muted">Review your errors and strengthen what you have learned.</p>{mistakes.length?mistakes.map(item=><div className="mistake" key={item.id}><small>{item.errorType.replaceAll('_',' ')}</small><p>Your answer: <b>{item.userAnswer}</b></p><p>Correct answer: <b>{item.expectedAnswer}</b></p><em>{item.due?'Ready to review':'Scheduled spaced review'}</em></div>):<div className="empty"><span>✓</span><b>{t.empty}</b></div>}</section>}
-   {tab==='progress'&&<section><small className="eyebrow">YOUR JOURNEY</small><h1>{t.progress}</h1><div className="progress-card"><b>{(dashboard&&dashboard.stats.completedLessons)||0}</b><span>lessons completed</span><div className="bar"><span style={{width:Math.min(100,(((dashboard&&dashboard.stats.completedLessons)||0)/3)*100)+'%'}}/></div></div><div className="stats"><Stat icon="⚡" value={(dashboard&&dashboard.user.xpTotal)||0} label={t.xp}/><Stat icon="🔥" value={(dashboard&&dashboard.streak.bestDays)||0} label="Best streak"/><Stat icon="✓" value={(dashboard&&dashboard.stats.completedLessons)||0} label="Completed"/></div><Heading title="Recent XP"/>{(dashboard&&dashboard.recentXp||[]).map(x=><div className="example" key={x.id}><b>+{x.amount} XP</b><span>{x.reason.replaceAll('_',' ')}</span></div>)}</section>}
-   {tab==='profile'&&<section><small className="eyebrow">YOUR ACCOUNT</small><h1>{t.profile}</h1><div className="profile"><div className="profile-avatar">{((dashboard&&dashboard.user.firstName)||(user&&user.first_name)||'L').slice(0,1)}</div><h2>{(dashboard&&dashboard.user.firstName)||(user&&user.first_name)||'Learner'}</h2><p>{dashboard&&dashboard.user.username?'@'+dashboard.user.username:'Telegram learner'}</p><span>{level}</span></div><div className="settings"><h2>{t.settings}</h2><label>{t.level}<select value={level} onChange={e=>changeLevel(e.target.value)}>{['A1','A2','B1','B2','C1','C2'].map(x=><option key={x}>{x}</option>)}</select></label><label>{t.goal}<select value={goal} onChange={e=>setGoal(Number(e.target.value))}>{[5,10,15,20,30,45,60].map(x=><option key={x}>{x}</option>)}</select></label><label>{t.language}<select value={lang} onChange={e=>setLang(e.target.value)}><option value="en">English</option><option value="fa">فارسی</option></select></label><button className="primary" onClick={save}>{t.save}</button></div></section>}
+   {tab==='review'&&<section><small className="eyebrow">SMART REVIEW</small><h1>{t.mistakes}</h1><p className="muted">Review your errors and strengthen what you have learned.</p>{mistakes.length?mistakes.map(item=><div className="mistake" key={item.id}><small>{item.errorType.replaceAll('_',' ')}</small><p>{item.prompt}</p><p>Your answer: <b>{item.userAnswer}</b></p><p>Correct answer: <b>{item.expectedAnswer}</b></p><em>{item.due?'Ready to review':'Scheduled spaced review'}</em><button className="primary" onClick={()=>openMistake(item)}>Practice again →</button></div>):<div className="empty"><span>✓</span><b>{t.empty}</b></div>}</section>}
+   {tab==='progress'&&<section><small className="eyebrow">YOUR JOURNEY</small><h1>{t.progress}</h1><div className="progress-card"><b>{(dashboard&&dashboard.stats.completedLessons)||0}</b><span>lessons completed</span><div className="bar"><span style={{width:Math.min(100,(((dashboard&&dashboard.stats.completedLessons)||0)/Math.max(lessons.length,1))*100)+'%'}}/></div></div><div className="stats"><Stat icon="⚡" value={(dashboard&&dashboard.user.xpTotal)||0} label={t.xp}/><Stat icon="🔥" value={(dashboard&&dashboard.streak.bestDays)||0} label="Best streak"/><Stat icon="✓" value={(dashboard&&dashboard.stats.completedLessons)||0} label="Completed"/></div><Heading title="Recent XP"/>{(dashboard&&dashboard.recentXp||[]).map(x=><div className="example" key={x.id}><b>+{x.amount} XP</b><span>{x.reason.replaceAll('_',' ')}</span></div>)}</section>}
+   {tab==='profile'&&<section><small className="eyebrow">YOUR ACCOUNT</small><h1>{t.profile}</h1><div className="profile"><div className="profile-avatar">{((dashboard&&dashboard.user.firstName)||(user&&user.first_name)||'L').slice(0,1)}</div><h2>{(dashboard&&dashboard.user.firstName)||(user&&user.first_name)||'Learner'}</h2><p>{dashboard&&dashboard.user.username?'@'+dashboard.user.username:'Telegram learner'}</p><span>{level}</span></div><div className="settings"><h2>{t.settings}</h2><label>{t.level}<select value={level} onChange={e=>changeLevel(e.target.value)}>{availableLevels.map(x=><option key={x}>{x}</option>)}</select></label><label>{t.goal}<select value={goal} onChange={e=>setGoal(Number(e.target.value))}>{[5,10,15,20,30,45,60].map(x=><option key={x}>{x}</option>)}</select></label><label>{t.language}<select value={lang} onChange={e=>setLang(e.target.value)}><option value="en">English</option><option value="fa">فارسی</option></select></label><button className="primary" onClick={save}>{t.save}</button></div></section>}
   </main>
   {tab!=='lesson'&&<nav className="nav">{[['home','⌂',t.home],['learn','▤',t.learn],['review','↻',t.review],['progress','◔',t.progress],['profile','○',t.profile]].map(([id,icon,label])=><button key={id} className={tab===id?'active':''} onClick={()=>setTab(id)}><span>{icon}</span><small>{label}</small></button>)}</nav>}
  </div>;
