@@ -1,9 +1,9 @@
 name: Learn English CI
 on:
   push:
-    branches: [feat/mvp-foundation]
+    branches: ['**']
   pull_request:
-    branches: [main]
+    branches: ['**']
 jobs:
   verify:
     runs-on: ubuntu-latest
