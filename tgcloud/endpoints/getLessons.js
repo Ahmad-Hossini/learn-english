@@ -1,8 +1,9 @@
-import { getPublicLessons, LEVELS } from '../lib/content.js';
+import { getPublicLessons, LEVELS, LESSONS } from '../lib/content.js';
 import { ensureUser } from '../lib/user.js';
 export default async function (input = {}, ctx) {
   await ensureUser(ctx.initData && ctx.initData.user);
   const value = typeof input.level === 'string' ? input.level.toUpperCase() : 'A1';
   const level = LEVELS.includes(value) ? value : 'A1';
-  return { level, levels: LEVELS, lessons: getPublicLessons().filter((lesson) => lesson.level === level) };
+  const availableLevels = [...new Set(LESSONS.map((lesson) => lesson.level))];
+  return { level, levels: LEVELS, availableLevels, lessons: getPublicLessons().filter((lesson) => lesson.level === level) };
 }
