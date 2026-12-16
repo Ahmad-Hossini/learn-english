@@ -22,7 +22,7 @@ Lesson content and answer keys live in tgcloud/lib/content.js. getLessons return
 - Telegram theme variables, responsive layout and English/Persian interface.
 - SQLite schema for users, lesson and exercise catalogues, progress, attempts, mistakes, XP, streaks and badges.
 
-Only A1 content is authored in this first increment. Other CEFR levels are selectable but currently have no course content. Weekly leaderboard, reminders, placement test, audio/listening and C1-C2 content remain future increments.
+Only A1 content is authored in this first increment, so A1 is the only selectable level. Other CEFR levels will appear when their lessons are published. Weekly leaderboard, reminders, placement test, audio/listening and C1-C2 content remain future increments.
 
 ## Local setup
 
