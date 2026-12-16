@@ -47,6 +47,20 @@ export const xpLog = table('xp_log', {
   amount: integer('amount').notNull(), reason: text('reason').notNull(), referenceId: text('reference_id'),
   createdAt: integer('created_at').notNull().default(sql.raw('(unixepoch())')),
 }, (t) => ({ userDate: index('idx_xp_user_date').on(t.userId, t.createdAt) }));
+// A unique reward row is the idempotency guard for first-pass XP.
+export const exerciseRewards = table('exercise_rewards', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  userId: integer('user_id').notNull(),
+  exerciseId: text('exercise_id').notNull(),
+  xpAwarded: integer('xp_awarded').notNull().default(10),
+  createdAt: integer('created_at').notNull().default(sql.raw('(unixepoch())')),
+}, (t) => ({ userExercise: uniqueIndex('uq_reward_user_exercise').on(t.userId, t.exerciseId) }));
+// Preserve XP earned before the reward ledger was introduced.
+export const xpBaselines = table('xp_baselines', {
+  userId: integer('user_id').primaryKey(),
+  baseXp: integer('base_xp').notNull(),
+  createdAt: integer('created_at').notNull().default(sql.raw('(unixepoch())')),
+});
 export const streaks = table('streaks', {
   userId: integer('user_id').primaryKey(), currentDays: integer('current_days').notNull().default(0),
   bestDays: integer('best_days').notNull().default(0), lastStudyDate: text('last_study_date'),
