@@ -24,7 +24,7 @@ export default function App(){
    const currentLevel=dash.user.level||'A1';
    const results=await Promise.all([callEndpoint('getLessons',{level:currentLevel}),callEndpoint('getMistakes')]);
    setDashboard(dash);setLessons(results[0].lessons);setAvailableLevels(results[0].availableLevels||[currentLevel]);setMistakes(results[1]);setOffline(false);
-   setLevel(currentLevel);setGoal(dash.user.dailyGoal||10);setLang(dash.user.language||'en');setError('');
+   setLevel(results[0].level||currentLevel);setGoal(dash.user.dailyGoal||10);setLang(dash.user.language||'en');setError('');
   }catch(e){setError(e.message);}finally{setLoading(false);}
  }
  useEffect(()=>{refresh();},[]);
@@ -49,12 +49,11 @@ export default function App(){
    main.onClick(handleMain);
   }else{main.hide();}
   return ()=>{main.offClick(handleMain);main.hide();};
- },[tab,exercise&&exercise.id,answer,feedback,busy,lang]);
+ },[tab,exercise&&exercise.id,answer,feedback,busy,lang,offline]);
  const nextLesson=lessons.find(x=>!completed.has(x.id))||lessons[0];
  async function changeLevel(value){
   if(!availableLevels.includes(value)){setError(`The ${value} course is not available yet. Choose a level with published lessons.`);return;}
-  setLevel(value);
-  try{await callEndpoint('setLevel',{level:value});const result=await callEndpoint('getLessons',{level:value});setLessons(result.lessons);setLesson(null);setTab('learn');}
+  try{await callEndpoint('setLevel',{level:value});const result=await callEndpoint('getLessons',{level:value});setLessons(result.lessons);setLevel(result.level||value);setAvailableLevels(result.availableLevels||availableLevels);setLesson(null);setTab('learn');}
   catch(e){setError(e.message);}
  }
  function openLesson(item){setLesson(item);setStep(0);setAnswer('');setFeedback(null);setTab('lesson');}
