@@ -1,14 +1,14 @@
 import { db } from 'sdk';
 import { and, eq, sum } from 'sdk/db';
 import { exerciseAttempts, exerciseRewards, users, xpBaselines, xpLog } from '../schema.js';
-import { calculateXpBaseline, XP_PER_EXERCISE } from './learningEngine.js';
+import { calculateXpBaseline, calculateXpTotal, XP_PER_EXERCISE } from './learningEngine.js';
 
 async function reconcileXpTotal(userId) {
   const baseline = await db.select().from(xpBaselines).where(eq(xpBaselines.userId, userId)).get();
   if (!baseline) throw new Error('XP baseline is missing.');
   const rewardTotal = await db.select({ total: sum(exerciseRewards.xpAwarded) })
     .from(exerciseRewards).where(eq(exerciseRewards.userId, userId)).get();
-  const xpTotal = Number(baseline.baseXp) + Number(rewardTotal?.total || 0);
+  const xpTotal = calculateXpTotal(baseline.baseXp, rewardTotal?.total);
   await db.update(users).set({ xpTotal, updatedAt: Math.floor(Date.now() / 1000) })
     .where(eq(users.id, userId)).run();
   return xpTotal;
@@ -17,8 +17,9 @@ async function reconcileXpTotal(userId) {
 // Backfill the ledger once per user so existing XP is preserved and old passes
 // cannot be rewarded again after deployment.
 export async function ensureXpLedger(user) {
-  let baseline = await db.select().from(xpBaselines).where(eq(xpBaselines.userId, user.id)).get();
-  if (!baseline) {
+  const existingBaseline = await db.select().from(xpBaselines)
+    .where(eq(xpBaselines.userId, user.id)).get();
+  if (!existingBaseline) {
     const passedExercises = await db.select({ exerciseId: exerciseAttempts.exerciseId })
       .from(exerciseAttempts)
       .where(and(eq(exerciseAttempts.userId, user.id), eq(exerciseAttempts.correct, true)))
@@ -34,7 +35,6 @@ export async function ensureXpLedger(user) {
     const baseXp = calculateXpBaseline(user.xpTotal, passedExercises.length);
     await db.insert(xpBaselines).values({ userId: user.id, baseXp })
       .onConflictDoNothing({ target: xpBaselines.userId }).run();
-    baseline = await db.select().from(xpBaselines).where(eq(xpBaselines.userId, user.id)).get();
   }
   return reconcileXpTotal(user.id);
 }
