@@ -3,7 +3,7 @@ import { eq, and, sql } from 'sdk/db';
 import { progress, exerciseAttempts, mistakes, streaks, badges } from '../schema.js';
 import { ensureUser } from '../lib/user.js';
 import { findExercise } from '../lib/content.js';
-import { evaluateAnswer, reviewInterval, getUtcDayKey, getPreviousUtcDayKey } from '../lib/learningEngine.js';
+import { evaluateAnswer, reviewInterval, getUtcDayKey, getPreviousUtcDayKey, calculateLessonProgress } from '../lib/learningEngine.js';
 import { ensureXpLedger, awardExerciseXp } from '../lib/xpLedger.js';
 
 async function updateStreak(userId) {
@@ -80,9 +80,11 @@ export default async function (input = {}, ctx) {
 
   const attempts = await db.select().from(exerciseAttempts)
     .where(and(eq(exerciseAttempts.userId, user.id), eq(exerciseAttempts.lessonId, lesson.id))).all();
-  const passed = new Set(attempts.filter((row) => row.correct).map((row) => row.exerciseId));
-  const completed = lesson.exercises.every((item) => passed.has(item.id));
-  const score = Math.round((passed.size / lesson.exercises.length) * 100);
+  const lessonProgress = calculateLessonProgress(
+    attempts.filter((row) => row.correct).map((row) => row.exerciseId),
+    lesson.exercises.map((item) => item.id),
+  );
+  const { completed, score } = lessonProgress;
 
   // Upsert against the existing unique key so concurrent submissions cannot
   // create duplicate progress rows or increment attempts from a stale read.
@@ -91,17 +93,27 @@ export default async function (input = {}, ctx) {
   }).onConflictDoUpdate({
     target: [progress.userId, progress.lessonId],
     set: {
-      completed: sql`CASE WHEN ${progress.completed} = 1 OR ${completed ? 1 : 0} = 1 THEN 1 ELSE 0 END`,
-      score: sql`MAX(${progress.score}, ${score})`,
+      // Recompute from attempts at write time; the pre-read may be stale.
+      completed: sql`CASE WHEN ${progress.completed} = 1 OR (
+        SELECT COUNT(DISTINCT exercise_id) FROM exercise_attempts
+        WHERE user_id = ${user.id} AND lesson_id = ${lesson.id} AND correct = 1
+      ) >= ${lesson.exercises.length} THEN 1 ELSE 0 END`,
+      score: sql`MAX(${progress.score}, CAST(ROUND((
+        SELECT COUNT(DISTINCT exercise_id) FROM exercise_attempts
+        WHERE user_id = ${user.id} AND lesson_id = ${lesson.id} AND correct = 1
+      ) * 100.0 / ${lesson.exercises.length}) AS INTEGER))`,
       attempts: sql`${progress.attempts} + 1`,
       updatedAt: now,
     },
   }).run();
+  const persistedProgress = (await db.select().from(progress).where(and(
+    eq(progress.userId, user.id), eq(progress.lessonId, lesson.id),
+  )).get()) || { completed, score };
 
   const xpEarned = result.correct ? await awardExerciseXp(user.id, exerciseId) : 0;
   const streak = await updateStreak(user.id);
 
-  if (completed) {
+  if (persistedProgress.completed) {
     await db.insert(badges).values({ userId: user.id, badgeKey: 'first_lesson' })
       .onConflictDoNothing({ target: [badges.userId, badges.badgeKey] }).run();
   }
@@ -109,6 +121,6 @@ export default async function (input = {}, ctx) {
   return {
     correct: result.correct, errorType: result.errorType, feedback: result.feedback,
     correctAnswer: result.correctAnswer, explanation: exercise.explanation,
-    xpEarned, lessonCompleted: completed, lessonScore: score, streak,
+    xpEarned, lessonCompleted: Boolean(persistedProgress.completed), lessonScore: persistedProgress.score, streak,
   };
 }
