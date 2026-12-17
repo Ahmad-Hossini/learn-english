@@ -1,5 +1,26 @@
+export const XP_PER_EXERCISE = 10;
+
 const normalize = (value) => String(value ?? '').normalize('NFKC').toLowerCase()
   .replace(/[’‘]/g, "'").replace(/[.!?,;:]/g, '').replace(/\s+/g, ' ').trim();
+
+export function getUtcDayKey(value = new Date()) {
+  return new Date(value).toISOString().slice(0, 10);
+}
+
+export function getPreviousUtcDayKey(dayKey) {
+  const date = new Date(`${dayKey}T00:00:00.000Z`);
+  if (Number.isNaN(date.getTime())) throw new TypeError('A valid YYYY-MM-DD day key is required.');
+  date.setUTCDate(date.getUTCDate() - 1);
+  return getUtcDayKey(date);
+}
+
+export function calculateXpBaseline(currentXpTotal, historicalPassedExercises) {
+  return Number(currentXpTotal || 0) - Number(historicalPassedExercises || 0) * XP_PER_EXERCISE;
+}
+
+export function calculateXpTotal(baseXp, rewardTotal) {
+  return Number(baseXp || 0) + Number(rewardTotal || 0);
+}
 
 export function classifyError(answer, expected, exercise) {
   const actual = normalize(answer);
@@ -23,4 +44,22 @@ export function evaluateAnswer(exercise, answer) {
 export function reviewInterval(repetitions) {
   const days = [1, 3, 7, 14, 30];
   return days[Math.min(Math.max(repetitions - 1, 0), days.length - 1)] * 86400;
+}
+
+/**
+ * Derive lesson mastery from distinct correctly completed exercise IDs.
+ * Duplicate attempts must never inflate the score.
+ */
+export function calculateLessonProgress(correctExerciseIds, lessonExerciseIds) {
+  const required = new Set(lessonExerciseIds);
+  if (required.size === 0) return { passedCount: 0, score: 0, completed: false };
+  let passedCount = 0;
+  for (const id of required) {
+    if (correctExerciseIds.includes(id)) passedCount += 1;
+  }
+  return {
+    passedCount,
+    score: Math.round((passedCount / required.size) * 100),
+    completed: passedCount === required.size,
+  };
 }
