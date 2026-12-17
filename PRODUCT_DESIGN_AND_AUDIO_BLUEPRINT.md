@@ -316,3 +316,16 @@ Release:
 ## 13. Out of scope for this document
 
 This document does not implement TTS, generate audio files, change the database, modify UI code, run migrations, push a deployment, or open/merge a pull request. Those are separate implementation steps requiring baseline inspection and validation.
+
+
+## 11. Approved zero-cost audio decision (supersedes the earlier provider comparison)
+
+The product owner selected a strictly zero-cost audio-generation workflow. For the initial and ongoing published curriculum, use eSpeak NG locally to generate WAV files at development time. Do not use Google Cloud TTS, Azure Speech, paid APIs, API keys, or cloud TTS requests.
+
+The workflow is:
+1. Author English phrases in the server-side curriculum.
+2. Generate one local WAV file per unique phrase with `npm run audio:generate`.
+3. Commit the generated files under `public/audio/`.
+4. Play the static WAV assets in the Telegram Mini App. Learners do not install eSpeak NG.
+
+The current implementation and maintainer instructions are in `ZERO_COST_AUDIO_DECISION.md` and `scripts/README-espeak-audio.md`. eSpeak NG is synthetic and less natural than neural voices; this trade-off is accepted to keep audio generation free and independent of paid services. Persian-script pronunciation remains an approximate guide and must not be presented as exact phonetics.
