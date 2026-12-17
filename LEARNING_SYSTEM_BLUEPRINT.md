@@ -15,6 +15,19 @@ Teach learners to communicate and transfer knowledge to unfamiliar contexts. Do 
 - Each level contains units; each unit contains sequenced lessons and a unit mastery assessment.
 - A placement assessment may recommend a starting point, but it must not silently mark prior lessons complete. Learners can choose to start earlier.
 
+## First-launch onboarding and starting level
+
+- On the first launch, show a clear level-choice screen before opening the learning path.
+- Offer learner-friendly choices mapped to CEFR: Absolute beginner (Pre-A1: alphabet, sounds, first words); Beginner (A1-A2); Intermediate (B1-B2); Advanced (C1-C2); and "I'm not sure — help me find my level".
+- Explain each choice with plain-language examples of what the learner can already do. Do not expose CEFR labels without explanation.
+- After a learner chooses, offer a short adaptive placement check to recommend the most suitable starting point. The learner may skip it and begin at the chosen track.
+- Treat self-selection as a starting preference, not verified proficiency. Store the selected preference separately from assessed proficiency.
+- Placement results recommend a starting lesson or level; they do not automatically mark earlier lessons or exams as passed.
+- Let learners change their target level later from profile/settings. Warn that changing level changes the learning path, but never delete prior progress.
+- If the learner chooses an unavailable level, explain honestly and offer the nearest published content. Never display empty A2-C2 tracks as if they were ready.
+- For absolute beginners, provide a Pre-A1 foundation course before A1. Alphabet and phonics should be taught with sound, letter recognition, listening, and simple word practice—not only letter names.
+- Persist onboarding completion and selected starting preference server-side so returning learners do not repeat setup.
+
 ## Lesson learning loop
 
 1. State a measurable "can do" objective and a real-world situation.
