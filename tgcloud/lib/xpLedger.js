@@ -1,17 +1,20 @@
 import { db } from 'sdk';
-import { and, eq, sum } from 'sdk/db';
+import { and, eq, sql } from 'sdk/db';
 import { exerciseAttempts, exerciseRewards, users, xpBaselines, xpLog } from '../schema.js';
 import { calculateXpBaseline, calculateXpTotal, XP_PER_EXERCISE } from './learningEngine.js';
 
 async function reconcileXpTotal(userId) {
   const baseline = await db.select().from(xpBaselines).where(eq(xpBaselines.userId, userId)).get();
   if (!baseline) throw new Error('XP baseline is missing.');
-  const rewardTotal = await db.select({ total: sum(exerciseRewards.xpAwarded) })
-    .from(exerciseRewards).where(eq(exerciseRewards.userId, userId)).get();
-  const xpTotal = calculateXpTotal(baseline.baseXp, rewardTotal?.total);
-  await db.update(users).set({ xpTotal, updatedAt: Math.floor(Date.now() / 1000) })
-    .where(eq(users.id, userId)).run();
-  return xpTotal;
+  // Compute from the authoritative tables inside one SQLite UPDATE. Reading
+  // the SUM first and writing it later can overwrite a newer concurrent reward.
+  await db.update(users).set({
+    xpTotal: sql`COALESCE((SELECT base_xp FROM xp_baselines WHERE user_id = ${userId}), 0)
+      + COALESCE((SELECT SUM(xp_awarded) FROM exercise_rewards WHERE user_id = ${userId}), 0)`,
+    updatedAt: Math.floor(Date.now() / 1000),
+  }).where(eq(users.id, userId)).run();
+  const updatedUser = await db.select().from(users).where(eq(users.id, userId)).get();
+  return updatedUser?.xpTotal ?? calculateXpTotal(baseline.baseXp, 0);
 }
 
 // Backfill the ledger once per user so existing XP is preserved and old passes
