@@ -33,7 +33,7 @@ export default function App(){
   const tg=window.Telegram&&window.Telegram.WebApp;
   const back=tg&&tg.BackButton;
   if(!back)return;
-  const handleBack=()=>{if(tab==='lesson')setTab('learn');else if(tab!=='home')setTab('home');else back.hide();};
+  const handleBack=()=>{if(tab==='onboarding')return;if(tab==='lesson')setTab('learn');else if(tab!=='home')setTab('home');else back.hide();};
   if(tab==='home')back.hide();else back.show();
   back.onClick(handleBack);
   return ()=>{back.offClick(handleBack);};
