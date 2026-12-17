@@ -2,9 +2,14 @@ name: Learn English CI
 
 on:
   push:
-    branches: ['**']
+    branches:
+      - 'feat/**'
+      - 'fix/**'
   pull_request:
-    branches: ['**']
+    branches:
+      - main
+      - 'feat/**'
+      - 'fix/**'
 jobs:
   verify:
     runs-on: ubuntu-latest
