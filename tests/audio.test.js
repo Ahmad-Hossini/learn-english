@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { audioFileName, audioUrl } from '../src/lib/audio.js';
+import { LESSONS } from '../tgcloud/lib/content.js';
+
+test('audio asset names are stable and URL-safe', () => {
+  assert.equal(audioFileName('I drink water.'), 'i-drink-water.wav');
+  assert.equal(audioUrl('Does she work here?'), '/audio/does-she-work-here.wav');
+});
+
+test('every published A1 example and vocabulary phrase has a Persian pronunciation guide', () => {
+  for (const lesson of LESSONS) {
+    for (const example of lesson.examples || []) {
+      assert.ok(example.pronunciationFa, `Missing example pronunciation: ${lesson.id} / ${example.en}`);
+    }
+    for (const word of lesson.vocabulary || []) {
+      assert.ok(word.examplePronunciationFa, `Missing vocabulary pronunciation: ${lesson.id} / ${word.example}`);
+    }
+  }
+});
