@@ -2,7 +2,7 @@ import { db } from 'sdk';
 import { eq, and, sql } from 'sdk/db';
 import { progress, exerciseAttempts, mistakes, streaks, badges } from '../schema.js';
 import { ensureUser } from '../lib/user.js';
-import { findExercise } from '../lib/content.js';
+import { findExercise, LESSONS } from '../lib/content.js';
 import { evaluateAnswer, reviewInterval, getUtcDayKey, getPreviousUtcDayKey, calculateLessonProgress } from '../lib/learningEngine.js';
 import { ensureXpLedger, awardExerciseXp } from '../lib/xpLedger.js';
 
@@ -39,6 +39,13 @@ export default async function (input = {}, ctx) {
   const found = findExercise(exerciseId);
   if (!found) return { error: 'Exercise not found.' };
   const { lesson, exercise } = found;
+  const orderedLessons = LESSONS.filter((item) => item.level === lesson.level).sort((a, b) => a.order - b.order);
+  const lessonIndex = orderedLessons.findIndex((item) => item.id === lesson.id);
+  if (lessonIndex > 0) {
+    const previousLesson = orderedLessons[lessonIndex - 1];
+    const previousProgress = await db.select().from(progress).where(and(eq(progress.userId, user.id), eq(progress.lessonId, previousLesson.id))).get();
+    if (!previousProgress?.completed) return { error: 'Complete the previous lesson before starting this one.', code: 'LESSON_LOCKED' };
+  }
   await ensureXpLedger(user);
 
   const result = evaluateAnswer(exercise, answer);

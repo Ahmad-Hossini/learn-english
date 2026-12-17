@@ -37,3 +37,12 @@ test('empty lesson catalog cannot be marked complete', async () => {
     { passedCount: 0, score: 0, completed: false },
   );
 });
+
+
+test('lesson unlocks require completion of the immediately preceding lesson', async () => {
+  const { isLessonUnlocked, LESSONS } = await import('../tgcloud/lib/content.js');
+  assert.equal(isLessonUnlocked(LESSONS[0], new Set()), true);
+  assert.equal(isLessonUnlocked(LESSONS[1], new Set()), false);
+  assert.equal(isLessonUnlocked(LESSONS[1], new Set([LESSONS[0].id])), true);
+  assert.equal(isLessonUnlocked(LESSONS[2], new Set([LESSONS[0].id])), false);
+});

@@ -54,3 +54,9 @@ export function findExercise(id) {
   }
   return null;
 }
+
+export function isLessonUnlocked(lesson, completedLessonIds) {
+  const ordered = LESSONS.filter((item) => item.level === lesson.level).sort((a, b) => a.order - b.order);
+  const index = ordered.findIndex((item) => item.id === lesson.id);
+  return index <= 0 || completedLessonIds.has(ordered[index - 1].id);
+}
