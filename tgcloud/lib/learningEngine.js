@@ -45,3 +45,21 @@ export function reviewInterval(repetitions) {
   const days = [1, 3, 7, 14, 30];
   return days[Math.min(Math.max(repetitions - 1, 0), days.length - 1)] * 86400;
 }
+
+/**
+ * Derive lesson mastery from distinct correctly completed exercise IDs.
+ * Duplicate attempts must never inflate the score.
+ */
+export function calculateLessonProgress(correctExerciseIds, lessonExerciseIds) {
+  const required = new Set(lessonExerciseIds);
+  if (required.size === 0) return { passedCount: 0, score: 0, completed: false };
+  let passedCount = 0;
+  for (const id of required) {
+    if (correctExerciseIds.includes(id)) passedCount += 1;
+  }
+  return {
+    passedCount,
+    score: Math.round((passedCount / required.size) * 100),
+    completed: passedCount === required.size,
+  };
+}
