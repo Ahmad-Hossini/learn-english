@@ -1,6 +1,23 @@
 {
-  "name":"learn-english-mini-app","private":true,"version":"0.2.0","type":"module",
-  "scripts":{"dev":"vite --host 0.0.0.0","build":"vite build","preview":"vite preview --host 0.0.0.0","deploy":"npm run build && tgcloud push","test":"node --test","check":"node --check tgcloud/schema.js && node --check tgcloud/lib/learningEngine.js && node --check tgcloud/lib/content.js && node --check tgcloud/lib/user.js && node --check tgcloud/endpoints/getDashboard.js && node --check tgcloud/endpoints/getLessons.js && node --check tgcloud/endpoints/submitExercise.js && node --check tgcloud/endpoints/getMistakes.js && node --check tgcloud/endpoints/setLevel.js && node --check tgcloud/endpoints/saveSettings.js && node --check tgcloud/endpoints/getLeaderboard.js && node --check src/lib/api.js && node --check src/lib/i18n.js"},
-  "dependencies":{"@vitejs/plugin-react":"^5.0.0","vite":"^7.0.0","react":"^19.0.0","react-dom":"^19.0.0"},
-  "devDependencies":{"@tgcloud/cli":"^0.3.0"}
+  "name": "learn-english-mini-app",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "deploy": "npm run build && tgcloud push",
+    "test": "node --test",
+    "check": "node --check tgcloud/schema.js && node --check tgcloud/lib/learningEngine.js && node --check tgcloud/lib/content.js && node --check tgcloud/lib/user.js && node --check tgcloud/lib/welcome.js && node --check tgcloud/handlers/message.js && node --check tgcloud/endpoints/getDashboard.js && node --check tgcloud/endpoints/getLessons.js && node --check tgcloud/endpoints/submitExercise.js && node --check tgcloud/endpoints/getMistakes.js && node --check tgcloud/endpoints/setLevel.js && node --check tgcloud/endpoints/saveSettings.js && node --check tgcloud/endpoints/getLeaderboard.js && node --check src/lib/api.js && node --check src/lib/i18n.js"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "vite": "^7.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tgcloud/cli": "^0.3.0"
+  }
 }
