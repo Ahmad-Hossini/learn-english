@@ -11,7 +11,7 @@ export default function App(){
  const [lessons,setLessons]=useState([]),[mistakes,setMistakes]=useState([]),[lesson,setLesson]=useState(null);
  const [step,setStep]=useState(0),[answer,setAnswer]=useState(''),[feedback,setFeedback]=useState(null);
  const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState('');
- const [level,setLevel]=useState('A1'),[goal,setGoal]=useState(10),[availableLevels,setAvailableLevels]=useState(['A1']),[offline,setOffline]=useState(false);
+ const [level,setLevel]=useState('A1'),[goal,setGoal]=useState(10),[availableLevels,setAvailableLevels]=useState(['A1']),[offline,setOffline]=useState(false),[onboardingLevel,setOnboardingLevel]=useState('A1');
  const t=getMessages(lang),user=telegramUser(),rtl=isRtlLanguage(lang);
  const exercise=lesson&&lesson.exercises?lesson.exercises[step]:null;
  useEffect(()=>{document.documentElement.lang=lang;document.documentElement.dir=rtl?'rtl':'ltr';},[lang,rtl]);
@@ -24,7 +24,8 @@ export default function App(){
    const currentLevel=dash.user.level||'A1';
    const results=await Promise.all([callEndpoint('getLessons',{level:currentLevel}),callEndpoint('getMistakes')]);
    setDashboard(dash);setLessons(results[0].lessons);setAvailableLevels(results[0].availableLevels||[currentLevel]);setMistakes(results[1]);setOffline(false);
-   setLevel(results[0].level||currentLevel);setGoal(dash.user.dailyGoal||10);setLang(dash.user.language||'en');setError('');
+   setLevel(results[0].level||currentLevel);setOnboardingLevel(results[0].level||currentLevel);setGoal(dash.user.dailyGoal||10);setLang(dash.user.language||'en');setError('');
+   try{if(window.localStorage.getItem('learn-english:onboarding:v1')!=='complete')setTab('onboarding');}catch{setTab('onboarding');}
   }catch(e){setError(e.message);}finally{setLoading(false);}
  }
  useEffect(()=>{refresh();},[]);
@@ -32,7 +33,7 @@ export default function App(){
   const tg=window.Telegram&&window.Telegram.WebApp;
   const back=tg&&tg.BackButton;
   if(!back)return;
-  const handleBack=()=>{if(tab==='lesson')setTab('learn');else if(tab!=='home')setTab('home');else back.hide();};
+  const handleBack=()=>{if(tab==='onboarding')return;if(tab==='lesson')setTab('learn');else if(tab!=='home')setTab('home');else back.hide();};
   if(tab==='home')back.hide();else back.show();
   back.onClick(handleBack);
   return ()=>{back.offClick(handleBack);};
@@ -55,6 +56,17 @@ export default function App(){
   if(!availableLevels.includes(value)){setError(t.courseUnavailable.replace('{level}',value));return;}
   try{await callEndpoint('setLevel',{level:value});const result=await callEndpoint('getLessons',{level:value});setLessons(result.lessons);setLevel(result.level||value);setAvailableLevels(result.availableLevels||availableLevels);setLesson(null);setTab('learn');}
   catch(e){setError(e.message);}
+ }
+ async function finishOnboarding(){
+  setBusy(true);
+  try{
+   await callEndpoint('setLevel',{level:onboardingLevel});
+   const result=await callEndpoint('getLessons',{level:onboardingLevel});
+   setLessons(result.lessons);setLevel(result.level||onboardingLevel);setAvailableLevels(result.availableLevels||availableLevels);
+   try{window.localStorage.setItem('learn-english:onboarding:v1','complete');}catch{}
+   setError('');setTab('learn');
+  }catch(e){setError(e.message);}
+  finally{setBusy(false);}
  }
  function openLesson(item){setLesson(item);setStep(0);setAnswer('');setFeedback(null);setTab('lesson');}
  function openMistake(item){
@@ -81,6 +93,7 @@ export default function App(){
   <header className="header"><BrandMark subtitle={t.dailyPractice}/><button className="avatar" onClick={()=>setTab('profile')}>{((dashboard&&dashboard.user.firstName)||(user&&user.first_name)||'L').slice(0,1).toUpperCase()}</button></header>
   {error&&<div className="notice">{error}</div>}
   <main>
+   {tab==='onboarding'&&<section className="onboarding"><div className="onboarding-mark">L</div><small className="eyebrow">{t.firstSteps}</small><h1>{t.welcomeTitle}</h1><p className="muted">{t.welcomeDescription}</p><div className="onboarding-panel"><h2>{t.chooseStartingLevel}</h2><p>{t.levelChoiceHint}</p>{availableLevels.map(value=><button type="button" key={value} className={'level-choice '+(onboardingLevel===value?'selected':'')} onClick={()=>setOnboardingLevel(value)}><span className="level-choice-check">{onboardingLevel===value?'✓':''}</span><span className="grow"><b>{value}</b><small>{value==='A1'?t.a1Available:t.levelAvailable}</small></span></button>)}</div><div className="onboarding-note"><b>{t.placementTitle}</b><p>{t.placementDescription}</p></div><button className="primary" disabled={busy} onClick={finishOnboarding}>{busy?t.checking:t.startLearning} →</button></section>}
    {tab==='home'&&<section><div className="hero"><span>{t.today}</span><h1>{t.hello}</h1><p>{t.tagline}</p><i>✦</i></div>
     <div className="stats"><StatCard icon="⚡" value={(dashboard&&dashboard.user.xpTotal)||0} label={t.xp}/><StatCard icon="🔥" value={(dashboard&&dashboard.streak.currentDays)||0} label={t.streak}/><StatCard icon="↻" value={(dashboard&&dashboard.stats.openMistakes)||0} label={t.mistakes}/></div>
     <SectionHeading title={t.continue}/>{nextLesson?<button className="featured" onClick={()=>openLesson(nextLesson)}><span className="book">Aa</span><span className="grow"><small>{t.lesson} {nextLesson.order} · {nextLesson.duration} {t.mins}</small><b>{nextLesson.title}</b><em>{nextLesson.description}</em></span><i>→</i></button>:<p className="muted">{t.noLessons}</p>}
