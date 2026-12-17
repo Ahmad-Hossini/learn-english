@@ -13,3 +13,27 @@ test('uses UTC calendar days consistently across timezone offsets',()=>{assert.e
 test('calculates the previous UTC day across a year boundary',()=>{assert.equal(getPreviousUtcDayKey('2027-01-01'),'2026-12-31');});
 test('preserves legacy XP when initializing the reward ledger',()=>{assert.equal(calculateXpBaseline(80,5),30);assert.equal(calculateXpBaseline(20,5),-30);});
 test('reconciles total XP from the baseline and unique rewards',()=>{assert.equal(calculateXpTotal(30,20),50);});
+
+test('lesson progress counts distinct passed exercises only', async () => {
+  const { calculateLessonProgress } = await import('../tgcloud/lib/learningEngine.js');
+  assert.deepEqual(
+    calculateLessonProgress(['a', 'a', 'b'], ['a', 'b', 'c']),
+    { passedCount: 2, score: 67, completed: false },
+  );
+});
+
+test('lesson progress reaches completion when concurrent submissions cover all exercises', async () => {
+  const { calculateLessonProgress } = await import('../tgcloud/lib/learningEngine.js');
+  assert.deepEqual(
+    calculateLessonProgress(['a', 'b', 'c', 'a'], ['a', 'b', 'c']),
+    { passedCount: 3, score: 100, completed: true },
+  );
+});
+
+test('empty lesson catalog cannot be marked complete', async () => {
+  const { calculateLessonProgress } = await import('../tgcloud/lib/learningEngine.js');
+  assert.deepEqual(
+    calculateLessonProgress(['a'], []),
+    { passedCount: 0, score: 0, completed: false },
+  );
+});
