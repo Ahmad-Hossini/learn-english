@@ -58,8 +58,15 @@ export default function App(){
   catch(e){setError(e.message);}
  }
  async function finishOnboarding(){
-  try{await changeLevel(onboardingLevel);try{window.localStorage.setItem('learn-english:onboarding:v1','complete');}catch{}setTab('learn');}
-  catch(e){setError(e.message);}
+  setBusy(true);
+  try{
+   await callEndpoint('setLevel',{level:onboardingLevel});
+   const result=await callEndpoint('getLessons',{level:onboardingLevel});
+   setLessons(result.lessons);setLevel(result.level||onboardingLevel);setAvailableLevels(result.availableLevels||availableLevels);
+   try{window.localStorage.setItem('learn-english:onboarding:v1','complete');}catch{}
+   setError('');setTab('learn');
+  }catch(e){setError(e.message);}
+  finally{setBusy(false);}
  }
  function openLesson(item){setLesson(item);setStep(0);setAnswer('');setFeedback(null);setTab('lesson');}
  function openMistake(item){
@@ -86,7 +93,7 @@ export default function App(){
   <header className="header"><BrandMark subtitle={t.dailyPractice}/><button className="avatar" onClick={()=>setTab('profile')}>{((dashboard&&dashboard.user.firstName)||(user&&user.first_name)||'L').slice(0,1).toUpperCase()}</button></header>
   {error&&<div className="notice">{error}</div>}
   <main>
-   {tab==='onboarding'&&<section className="onboarding"><div className="onboarding-mark">L</div><small className="eyebrow">{t.firstSteps}</small><h1>{t.welcomeTitle}</h1><p className="muted">{t.welcomeDescription}</p><div className="onboarding-panel"><h2>{t.chooseStartingLevel}</h2><p>{t.levelChoiceHint}</p>{availableLevels.map(value=><button type="button" key={value} className={'level-choice '+(onboardingLevel===value?'selected':'')} onClick={()=>setOnboardingLevel(value)}><span className="level-choice-check">{onboardingLevel===value?'✓':''}</span><span className="grow"><b>{value}</b><small>{value==='A1'?t.a1Available:t.levelAvailable}</small></span></button>)}</div><div className="onboarding-note"><b>{t.placementTitle}</b><p>{t.placementDescription}</p></div><button className="primary" onClick={finishOnboarding}>{t.startLearning} →</button></section>}
+   {tab==='onboarding'&&<section className="onboarding"><div className="onboarding-mark">L</div><small className="eyebrow">{t.firstSteps}</small><h1>{t.welcomeTitle}</h1><p className="muted">{t.welcomeDescription}</p><div className="onboarding-panel"><h2>{t.chooseStartingLevel}</h2><p>{t.levelChoiceHint}</p>{availableLevels.map(value=><button type="button" key={value} className={'level-choice '+(onboardingLevel===value?'selected':'')} onClick={()=>setOnboardingLevel(value)}><span className="level-choice-check">{onboardingLevel===value?'✓':''}</span><span className="grow"><b>{value}</b><small>{value==='A1'?t.a1Available:t.levelAvailable}</small></span></button>)}</div><div className="onboarding-note"><b>{t.placementTitle}</b><p>{t.placementDescription}</p></div><button className="primary" disabled={busy} onClick={finishOnboarding}>{busy?t.checking:t.startLearning} →</button></section>}
    {tab==='home'&&<section><div className="hero"><span>{t.today}</span><h1>{t.hello}</h1><p>{t.tagline}</p><i>✦</i></div>
     <div className="stats"><StatCard icon="⚡" value={(dashboard&&dashboard.user.xpTotal)||0} label={t.xp}/><StatCard icon="🔥" value={(dashboard&&dashboard.streak.currentDays)||0} label={t.streak}/><StatCard icon="↻" value={(dashboard&&dashboard.stats.openMistakes)||0} label={t.mistakes}/></div>
     <SectionHeading title={t.continue}/>{nextLesson?<button className="featured" onClick={()=>openLesson(nextLesson)}><span className="book">Aa</span><span className="grow"><small>{t.lesson} {nextLesson.order} · {nextLesson.duration} {t.mins}</small><b>{nextLesson.title}</b><em>{nextLesson.description}</em></span><i>→</i></button>:<p className="muted">{t.noLessons}</p>}
