@@ -28,3 +28,17 @@
 .onboarding-note b{font-size:12px}
 .onboarding-note p{margin-bottom:0}
 .rtl .level-choice{text-align:right}
+
+/* Lesson examples, Persian-first translations, and offline audio controls */
+.example-card{min-width:0;margin:0 0 10px;padding:15px;display:flex;align-items:center;gap:12px;border:1px solid var(--le-line);border-radius:15px;background:var(--le-surface);box-shadow:var(--le-shadow-sm)}
+.example-copy{flex:1;min-width:0;display:grid;gap:8px}
+.example-copy>b{font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.example-translation{color:var(--le-text);font-family:var(--le-font-persian);font-size:16px;font-weight:750;line-height:1.8}
+.pronunciation-fa{display:block;color:var(--le-muted);font-family:var(--le-font-persian);font-size:13px;line-height:1.7}
+.audio-button{min-width:43px;min-height:43px;flex:0 0 auto;padding:8px 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid color-mix(in srgb,var(--le-teal-700) 25%,var(--le-line));border-radius:13px;color:var(--le-teal-700);background:color-mix(in srgb,var(--le-teal-700) 7%,var(--le-surface));font-size:11px;font-weight:800}
+.audio-button:disabled{opacity:.5;cursor:wait}
+.audio-button-icon{font-size:16px;line-height:1}
+.vocab-card{min-width:0;padding:13px;border:1px solid var(--le-line);border-radius:14px;background:var(--le-surface)}
+.vocab-card .audio-button{margin-top:10px}
+.rtl .example-card{direction:rtl;text-align:right}
+.rtl .example-copy>b,.rtl .vocab-card>small[dir="ltr"]{direction:ltr;text-align:left}
