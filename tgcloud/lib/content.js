@@ -43,9 +43,9 @@ export const LESSONS = [
 
   {
     id: 'pre-a1-alphabet-sounds', level: 'PRE-A1', order: 1, title: 'Learn the English alphabet',
-    titleFa: 'الفبای انگلیسی را یاد بگیر', description: 'Recognise the 26 letters and practise their names and first words.',
-    duration: 8, pattern: 'Letter name + first word',
-    explanation: 'English has 26 letters. Learn their names in small groups. A letter name is not always the same as the sound it makes inside a word. Listen, repeat, and notice the first sound in each example.',
+    titleFa: 'الفبای انگلیسی را یاد بگیر', description: 'Recognise the 26 letters and practise their names and first words.', descriptionFa: '۲۶ حرف انگلیسی را بشناس و نام آن‌ها و چند واژه ساده را تمرین کن.',
+    duration: 8, pattern: 'Letter name + first word', patternFa: 'نام حرف + واژه نمونه',
+    explanation: 'English has 26 letters. Learn their names in small groups. A letter name is not always the same as the sound it makes inside a word. Listen, repeat, and notice the first sound in each example.', explanationFa: 'الفبای انگلیسی ۲۶ حرف دارد. نام حروف را در گروه‌های کوچک یاد بگیر. نام یک حرف همیشه با صدایی که داخل کلمه می‌سازد یکسان نیست. گوش بده، تکرار کن و به صدای آغازین هر واژه توجه کن.',
     examples: [
       { en: 'A, B, C, D, E.', fa: 'اِی، بی، سی، دی، ای.', pronunciationFa: 'اِی، بی، سی، دی، ای' },
       { en: 'F, G, H, I, J.', fa: 'اِف، جی، اِیچ، آی، جِی.', pronunciationFa: 'اِف، جی، اِیچ، آی، جِی' },
@@ -69,9 +69,9 @@ export const LESSONS = [
   },
   {
     id: 'pre-a1-greetings', level: 'PRE-A1', order: 2, title: 'Say hello and goodbye',
-    titleFa: 'سلام و خداحافظی کن', description: 'Use common greetings and answer a simple question about how you are.',
-    duration: 7, pattern: 'Greeting + short response',
-    explanation: 'Use Hello or Hi to greet someone. Good morning is used in the morning. Good evening is used when you meet someone in the evening. Good night is usually used when leaving or going to sleep.',
+    titleFa: 'سلام و خداحافظی کن', description: 'Use common greetings and answer a simple question about how you are.', descriptionFa: 'با عبارت‌های رایج سلام و احوالپرسی کن و به سؤال ساده درباره حالت پاسخ بده.',
+    duration: 7, pattern: 'Greeting + short response', patternFa: 'سلام + پاسخ کوتاه',
+    explanation: 'Use Hello or Hi to greet someone. Good morning is used in the morning. Good evening is used when you meet someone in the evening. Good night is usually used when leaving or going to sleep.', explanationFa: 'برای سلام کردن از Hello یا Hi استفاده کن. Good morning برای صبح است. Good evening هنگام دیدار در عصر استفاده می‌شود. Good night معمولاً هنگام خداحافظی در پایان شب یا پیش از خواب گفته می‌شود.',
     examples: [
       { en: 'Hello!', fa: 'سلام!', pronunciationFa: 'هِلو' },
       { en: 'Hi! How are you?', fa: 'سلام! حالت چطوره؟', pronunciationFa: 'های! هاو آر یو؟' },
@@ -96,9 +96,9 @@ export const LESSONS = [
   },
   {
     id: 'pre-a1-introductions', level: 'PRE-A1', order: 3, title: 'Introduce yourself',
-    titleFa: 'خودت را معرفی کن', description: 'Say your name, age, country, city, and what you do.',
-    duration: 8, pattern: 'My name is… / I am… / I live in…',
-    explanation: 'Use My name is to say your name. Use I am … years old to say your age. Use I am from to say your country and I live in to say your city.',
+    titleFa: 'خودت را معرفی کن', description: 'Say your name, age, country, city, and what you do.', descriptionFa: 'نام، سن، کشور، شهر و شغل یا وضعیت تحصیلی خود را بیان کن.',
+    duration: 8, pattern: 'My name is… / I am… / I live in…', patternFa: 'اسم من… است / من… هستم / من در… زندگی می‌کنم',
+    explanation: 'Use My name is to say your name. Use I am … years old to say your age. Use I am from to say your country and I live in to say your city.', explanationFa: 'برای گفتن نام از My name is استفاده کن. برای سن بگو I am … years old. برای کشور از I am from و برای شهر محل زندگی از I live in استفاده کن.',
     examples: [
       { en: 'My name is Sara.', fa: 'اسم من سارا است.', pronunciationFa: 'مای نِیم ایز سارا' },
       { en: 'I am 20 years old.', fa: 'من ۲۰ ساله هستم.', pronunciationFa: 'آی اَم توئنتی ییرز اُلد' },
@@ -122,9 +122,9 @@ export const LESSONS = [
   },
   {
     id: 'pre-a1-pronouns-to-be', level: 'PRE-A1', order: 4, title: 'Use pronouns and am, is, are',
-    titleFa: 'ضمیرها و am، is، are را یاد بگیر', description: 'Build simple positive, negative, and question sentences.',
-    duration: 9, pattern: 'Subject + am / is / are',
-    explanation: 'Use am with I. Use is with he, she and it. Use are with you, we and they. To make a negative sentence, add not after am, is or are. To ask a question, move am, is or are to the beginning.',
+    titleFa: 'ضمیرها و am، is، are را یاد بگیر', description: 'Build simple positive, negative, and question sentences.', descriptionFa: 'جمله‌های ساده مثبت، منفی و سؤالی بساز.',
+    duration: 9, pattern: 'Subject + am / is / are', patternFa: 'فاعل + am / is / are',
+    explanation: 'Use am with I. Use is with he, she and it. Use are with you, we and they. To make a negative sentence, add not after am, is or are. To ask a question, move am, is or are to the beginning.', explanationFa: 'با I از am استفاده کن. با he، she و it از is و با you، we و they از are استفاده می‌شود. برای منفی کردن، not را بعد از فعل بیاور. برای ساخت سؤال، am یا is یا are را به ابتدای جمله منتقل کن.',
     examples: [
       { en: 'I am a student.', fa: 'من دانشجو هستم.', pronunciationFa: 'آی اَم اَ اِستیودِنت' },
       { en: 'You are kind.', fa: 'تو مهربان هستی.', pronunciationFa: 'یو آر کایند' },

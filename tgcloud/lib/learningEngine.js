@@ -35,7 +35,7 @@ export function classifyError(answer, expected, exercise) {
 export function evaluateAnswer(exercise, answer) {
   const normalized = normalize(answer);
   const expected = exercise.acceptedAnswers || [];
-  const fillPrompt = String(exercise.prompt || '').replace(/\\s*\\([^)]*\\)\\s*$/, '');
+  const fillPrompt = String(exercise.prompt || '').replace(/\s*\([^)]*\)\s*$/, '');
   const completedFillSentences = exercise.type === 'fill' && fillPrompt.includes('___')
     ? expected.map((item) => normalize(fillPrompt.replace(/___/g, item)))
     : [];
