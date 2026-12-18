@@ -8,7 +8,7 @@ test('audio asset names are stable and URL-safe', () => {
   assert.equal(audioUrl('Does she work here?'), '/audio/does-she-work-here.wav');
 });
 
-test('every published A1 example and vocabulary phrase has a Persian pronunciation guide', () => {
+test('every published lesson example and vocabulary phrase has a Persian pronunciation guide', () => {
   for (const lesson of LESSONS) {
     for (const example of lesson.examples || []) {
       assert.ok(example.pronunciationFa, `Missing example pronunciation: ${lesson.id} / ${example.en}`);

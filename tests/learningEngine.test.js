@@ -46,3 +46,13 @@ test('lesson unlocks require completion of the immediately preceding lesson', as
   assert.equal(isLessonUnlocked(LESSONS[1], new Set([LESSONS[0].id])), true);
   assert.equal(isLessonUnlocked(LESSONS[2], new Set([LESSONS[0].id])), false);
 });
+
+test('fill exercises accept the complete correctly completed sentence', () => {
+  const exercise = {
+    type: 'fill',
+    prompt: 'She ___ English every day. (study)',
+    acceptedAnswers: ['studies'],
+  };
+  assert.equal(evaluateAnswer(exercise, 'She studies English every day.').correct, true);
+  assert.equal(evaluateAnswer(exercise, 'she STUDIES english every day').correct, true);
+});
