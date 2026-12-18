@@ -35,7 +35,12 @@ export function classifyError(answer, expected, exercise) {
 export function evaluateAnswer(exercise, answer) {
   const normalized = normalize(answer);
   const expected = exercise.acceptedAnswers || [];
-  const correct = expected.some((item) => normalize(item) === normalized);
+  const fillPrompt = String(exercise.prompt || '').replace(/\\s*\\([^)]*\\)\\s*$/, '');
+  const completedFillSentences = exercise.type === 'fill' && fillPrompt.includes('___')
+    ? expected.map((item) => normalize(fillPrompt.replace(/___/g, item)))
+    : [];
+  const correct = expected.some((item) => normalize(item) === normalized)
+    || completedFillSentences.includes(normalized);
   const primary = expected[0] || '';
   return { correct, errorType: correct ? null : classifyError(answer, primary, exercise),
     correctAnswer: correct ? null : primary,
