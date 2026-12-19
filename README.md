@@ -15,14 +15,14 @@ Lesson content and answer keys live in tgcloud/lib/content.js. getLessons return
 
 ## MVP included
 
-- Three A1 lessons: sentence order, present simple, negatives and questions.
+- Four Pre-A1 foundation lessons and three A1 lessons, with a staged private-classroom presentation for lesson content.
 - Home dashboard, level selector, learning path, lesson view and exercises.
 - Server-side answer checking, mistake tracking, XP, streaks and first-lesson badge.
 - Mistake review, progress view, profile and language/daily-goal settings.
 - Telegram theme variables, responsive layout and English/Persian interface.
 - SQLite schema for users, lesson and exercise catalogues, progress, attempts, mistakes, XP, streaks and badges.
 
-Only A1 content is authored in this first increment, so A1 is the only selectable level. Other CEFR levels will appear when their lessons are published. Weekly leaderboard, reminders, placement test, audio/listening and C1-C2 content remain future increments.
+Current authored content includes PRE-A1 and A1. Higher CEFR levels will appear when their lessons are published. Weekly leaderboard, reminders, placement test and C1-C2 content remain future increments.
 
 ## Local setup
 
