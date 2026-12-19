@@ -56,3 +56,43 @@ test('fill exercises accept the complete correctly completed sentence', () => {
   assert.equal(evaluateAnswer(exercise, 'She studies English every day.').correct, true);
   assert.equal(evaluateAnswer(exercise, 'she STUDIES english every day').correct, true);
 });
+
+
+test('daily plan prioritizes due review before the next lesson', async () => {
+  const { buildLearningPlan } = await import('../tgcloud/lib/learningEngine.js');
+  const plan = buildLearningPlan(
+    [{ id: 'l1', order: 1, title: 'First', duration: 5 }, { id: 'l2', order: 2, title: 'Second', duration: 6 }],
+    [{ lessonId: 'l1', completed: true }],
+    [{ exerciseId: 'e1', dueAt: 99, resolved: false, errorType: 'word_order' }],
+    100,
+  );
+  assert.equal(plan.action, 'review');
+  assert.equal(plan.dueReviewCount, 1);
+  assert.equal(plan.nextLesson.id, 'l2');
+  assert.equal(plan.focusErrorType, 'word_order');
+});
+
+test('daily plan recommends the first incomplete lesson when no review is due', async () => {
+  const { buildLearningPlan } = await import('../tgcloud/lib/learningEngine.js');
+  const plan = buildLearningPlan(
+    [{ id: 'l1', order: 1, title: 'First', duration: 5 }, { id: 'l2', order: 2, title: 'Second', duration: 6 }],
+    [],
+    [{ exerciseId: 'e1', dueAt: 200, resolved: false, errorType: 'grammar_or_word_choice' }],
+    100,
+  );
+  assert.equal(plan.action, 'continue');
+  assert.equal(plan.dueReviewCount, 0);
+  assert.equal(plan.nextLesson.id, 'l1');
+});
+
+test('daily plan reports completion only when every published lesson is complete', async () => {
+  const { buildLearningPlan } = await import('../tgcloud/lib/learningEngine.js');
+  const plan = buildLearningPlan(
+    [{ id: 'l1', order: 1, title: 'First', duration: 5 }],
+    [{ lessonId: 'l1', completed: true }],
+    [],
+    100,
+  );
+  assert.equal(plan.action, 'complete');
+  assert.equal(plan.nextLesson, null);
+});

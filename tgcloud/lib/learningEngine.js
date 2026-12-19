@@ -55,6 +55,38 @@ export function reviewInterval(repetitions) {
  * Derive lesson mastery from distinct correctly completed exercise IDs.
  * Duplicate attempts must never inflate the score.
  */
+
+/**
+ * Build a deterministic daily plan from existing server-side learning records.
+ * No new persistence is required: completed lessons and scheduled mistakes are
+ * the source of truth, and XP is deliberately excluded from mastery decisions.
+ */
+export function buildLearningPlan(lessons, progressRows = [], mistakeRows = [], now = Math.floor(Date.now() / 1000)) {
+  const completed = new Set(progressRows.filter((row) => row.completed).map((row) => row.lessonId));
+  const ordered = [...lessons].sort((a, b) => a.order - b.order);
+  const nextLesson = ordered.find((item, index) => !completed.has(item.id)
+    && (index === 0 || completed.has(ordered[index - 1].id))) || null;
+  const openMistakes = mistakeRows.filter((item) => !item.resolved);
+  const dueMistakes = openMistakes.filter((item) => Number(item.dueAt) <= now);
+  const frequency = new Map();
+  for (const item of openMistakes) {
+    if (!item.errorType) continue;
+    frequency.set(item.errorType, (frequency.get(item.errorType) || 0) + 1);
+  }
+  const focusErrorType = [...frequency.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] || null;
+  return {
+    action: dueMistakes.length ? 'review' : nextLesson ? 'continue' : 'complete',
+    dueReviewCount: dueMistakes.length,
+    openMistakeCount: openMistakes.length,
+    focusErrorType,
+    nextLesson: nextLesson ? {
+      id: nextLesson.id, title: nextLesson.title,
+      order: nextLesson.order, duration: nextLesson.duration,
+    } : null,
+  };
+}
+
 export function calculateLessonProgress(correctExerciseIds, lessonExerciseIds) {
   const required = new Set(lessonExerciseIds);
   if (required.size === 0) return { passedCount: 0, score: 0, completed: false };

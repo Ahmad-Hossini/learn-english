@@ -44,3 +44,16 @@
 .rtl .example-copy>b,.rtl .vocab-card>small[dir="ltr"]{direction:ltr;text-align:left}
 
 .avatar{overflow:hidden;padding:0;display:grid;place-items:center;color:var(--le-accent);background:var(--le-soft);border-color:var(--le-line)}.avatar img,.profile-avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}.profile-avatar{overflow:hidden;color:#fff;background:var(--le-accent);border-color:var(--le-accent)}.member-check{display:inline-grid;place-items:center;width:19px;height:19px;margin-inline-start:4px;border-radius:50%;color:#17212b;background:linear-gradient(145deg,#ffe08a,#d6a83f);font-size:12px;vertical-align:middle}.locked{opacity:.52;cursor:not-allowed!important}.admin-entry{width:100%;margin-top:12px;padding:13px;border:1px solid var(--le-line);border-radius:13px;color:var(--le-accent);background:var(--le-soft);font-weight:750}.hero,.pattern{background:linear-gradient(135deg,var(--le-navy-950),var(--le-navy-800))}.primary{background:var(--le-accent)}
+
+/* Personal daily learning plan */
+.plan-card {
+  margin: 12px 0 22px;
+  padding: 18px;
+  border: 1px solid var(--border, rgba(128,128,128,.22));
+  border-radius: 18px;
+  background: var(--surface, rgba(128,128,128,.07));
+}
+.plan-card h2 { margin: 8px 0; font-size: 1.12rem; line-height: 1.45; }
+.plan-card p { margin: 8px 0 14px; color: var(--muted, #777); line-height: 1.6; }
+.plan-card .plan-focus { margin: 10px 0 14px; font-size: .9rem; }
+.plan-card .primary { width: 100%; }
