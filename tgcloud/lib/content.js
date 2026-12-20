@@ -147,7 +147,100 @@ export const LESSONS = [
       { id: 'pre-a1-be-02', type: 'choice', prompt: 'Choose the correct sentence.', instructionFa: 'جمله درست را انتخاب کن.', options: [{ value: 'She am happy.', label: 'She am happy.' }, { value: 'She is happy.', label: 'She is happy.' }, { value: 'She are happy.', label: 'She are happy.' }], acceptedAnswers: ['She is happy.'], explanation: 'Use is with she.' },
       { id: 'pre-a1-be-03', type: 'word_order', prompt: 'Make a question.', instructionFa: 'کلمات را به شکل یک سؤال درست مرتب کن.', words: ['you?', 'Are', 'a', 'student'], acceptedAnswers: ['Are you a student?'], explanation: 'Move Are to the beginning: Are you a student?' }
     ]
-  }
+  },
+  {
+    id: 'a1-objects-and-things', level: 'A1', order: 4, title: 'Talk about everyday objects',
+    titleFa: 'درباره وسایل روزمره صحبت کن',
+    description: 'Name everyday objects, use a or an, make simple plurals, and point to things.',
+    descriptionFa: 'نام وسایل روزمره را بگو، از a و an استفاده کن، جمع بساز و به اشیا اشاره کن.',
+    duration: 9, pattern: 'a / an + singular noun · plural noun · this / that / these / those',
+    patternFa: 'a / an + اسم مفرد · اسم جمع · this / that / these / those',
+    explanation: 'Use a before a singular countable noun that begins with a consonant sound: a bag. Use an before a vowel sound: an apple. Add -s or -es to make many nouns plural. Use this and these for things near you; use that and those for things farther away. This/that go with singular nouns; these/those go with plural nouns.',
+    explanationFa: 'پیش از اسم مفردِ قابل‌شمارش که با صدای صامت آغاز می‌شود a می‌آید: a bag. پیش از صدای واکه از an استفاده کن: an apple. برای جمع بستن بسیاری از اسم‌ها s یا es اضافه می‌شود. برای چیزهای نزدیک از this و these و برای چیزهای دورتر از that و those استفاده کن. this و that با اسم مفرد و these و those با اسم جمع می‌آیند.',
+    examples: [
+      { en: 'This is a bag.', fa: 'این یک کیف است.', pronunciationFa: 'ذیس ایز اَ بَگ' },
+      { en: 'That is an apple.', fa: 'آن یک سیب است.', pronunciationFa: 'ذَت ایز اَن اَپِل' },
+      { en: 'These are my keys.', fa: 'این‌ها کلیدهای من هستند.', pronunciationFa: 'ذیز آر مای کیز' },
+      { en: 'Those are big boxes.', fa: 'آن‌ها جعبه‌های بزرگی هستند.', pronunciationFa: 'ذوز آر بیگ باکسِز' },
+      { en: 'I have two books.', fa: 'من دو کتاب دارم.', pronunciationFa: 'آی هَو تو بوکس' }
+    ],
+    vocabulary: [
+      { word: 'bag', meaning: 'کیف', example: 'This is my bag.', examplePronunciationFa: 'ذیس ایز مای بَگ' },
+      { word: 'apple', meaning: 'سیب', example: 'I eat an apple.', examplePronunciationFa: 'آی ایت اَن اَپِل' },
+      { word: 'key', meaning: 'کلید', example: 'These are my keys.', examplePronunciationFa: 'ذیز آر مای کیز' },
+      { word: 'box', meaning: 'جعبه', example: 'The boxes are small.', examplePronunciationFa: 'ذِ باکسِز آر اِسمال' },
+      { word: 'chair', meaning: 'صندلی', example: 'That is a chair.', examplePronunciationFa: 'ذَت ایز اَ چِر' }
+    ],
+    exercises: [
+      { id: 'a1-ot-01', type: 'fill', prompt: 'I eat ___ orange. (a / an)', instructionFa: 'حرف تعریف درست را بنویس.', acceptedAnswers: ['an'], explanation: 'Orange begins with a vowel sound, so use an.' },
+      { id: 'a1-ot-02', type: 'fill', prompt: 'One box, two ___.', instructionFa: 'شکل جمع box را بنویس.', acceptedAnswers: ['boxes'], explanation: 'Add -es to box: boxes.' },
+      { id: 'a1-ot-03', type: 'choice', prompt: 'The keys are here, near me. ___ are my keys.', instructionFa: 'برای چند چیز نزدیک از کدام واژه استفاده می‌کنیم؟', options: [{ value: 'Those', label: 'Those' }, { value: 'These', label: 'These' }, { value: 'That', label: 'That' }], acceptedAnswers: ['These'], explanation: 'Use these for plural things that are near you.' },
+      { id: 'a1-ot-04', type: 'word_order', prompt: 'Make a correct sentence.', instructionFa: 'کلمات را به ترتیب درست بچین.', words: ['keys.', 'These', 'my', 'are'], acceptedAnswers: ['These are my keys.'], explanation: 'Use These + are + my + plural noun.' },
+      { id: 'a1-ot-05', type: 'translate', prompt: 'Translate: «این یک کیف است.»', instructionFa: 'جمله را به انگلیسی ترجمه کن.', acceptedAnswers: ['This is a bag.'], explanation: 'Use this for one thing near you: This is a bag.' }
+    ]
+  },
+  {
+    id: 'a1-family-and-possessives', level: 'A1', order: 5, title: 'Talk about family and possessions',
+    titleFa: 'درباره خانواده و مالکیت صحبت کن',
+    description: 'Name family members and show who owns something with possessive adjectives and ’s.',
+    descriptionFa: 'اعضای خانواده را نام ببر و با صفت‌های ملکی و ’s نشان بده هر چیز متعلق به چه کسی است.',
+    duration: 9, pattern: 'my / your / his / her + noun · name + ’s + noun',
+    patternFa: 'my / your / his / her + اسم · نام + ’s + اسم',
+    explanation: 'Use my for something that belongs to me, your for the person you speak to, his for a man or boy, and her for a woman or girl. Add ’s to a person’s name to show ownership: Sara’s phone. The possessive word comes before the noun.',
+    explanationFa: 'برای چیزی که متعلق به خودت است از my، برای مخاطب از your، برای مرد یا پسر از his و برای زن یا دختر از her استفاده کن. برای نشان دادن مالکیت، به نام شخص ’s اضافه کن: Sara’s phone یعنی تلفن سارا. واژه ملکی پیش از اسم می‌آید.',
+    examples: [
+      { en: 'This is my mother.', fa: 'این مادر من است.', pronunciationFa: 'ذیس ایز مای مادِر' },
+      { en: 'Your brother is kind.', fa: 'برادر تو مهربان است.', pronunciationFa: 'یور براذِر ایز کایند' },
+      { en: 'His name is Amir.', fa: 'نام او امیر است.', pronunciationFa: 'هیز نِیم ایز اَمیر' },
+      { en: 'Her sister is a student.', fa: 'خواهر او دانشجو است.', pronunciationFa: 'هِر سیستِر ایز اَ اِستیودِنت' },
+      { en: 'This is Sara’s phone.', fa: 'این تلفن سارا است.', pronunciationFa: 'ذیس ایز ساراز فون' }
+    ],
+    vocabulary: [
+      { word: 'mother', meaning: 'مادر', example: 'My mother is at home.', examplePronunciationFa: 'مای مادِر ایز اَت هوم' },
+      { word: 'father', meaning: 'پدر', example: 'His father is a teacher.', examplePronunciationFa: 'هیز فاذِر ایز اَ تیچِر' },
+      { word: 'brother', meaning: 'برادر', example: 'My brother is tall.', examplePronunciationFa: 'مای براذِر ایز تال' },
+      { word: 'sister', meaning: 'خواهر', example: 'Her sister is happy.', examplePronunciationFa: 'هِر سیستِر ایز هَپی' },
+      { word: 'phone', meaning: 'تلفن', example: 'This is my phone.', examplePronunciationFa: 'ذیس ایز مای فون' }
+    ],
+    exercises: [
+      { id: 'a1-fp-01', type: 'fill', prompt: 'Ali has a car. It is ___ car. (his / her)', instructionFa: 'صفت ملکی مناسب را بنویس.', acceptedAnswers: ['his'], explanation: 'Use his for something that belongs to Ali.' },
+      { id: 'a1-fp-02', type: 'choice', prompt: 'Mina has a sister. ___ sister is kind.', instructionFa: 'برای مینا کدام صفت ملکی درست است؟', options: [{ value: 'His', label: 'His' }, { value: 'Her', label: 'Her' }, { value: 'Your', label: 'Your' }], acceptedAnswers: ['Her'], explanation: 'Use her for a woman or girl.' },
+      { id: 'a1-fp-03', type: 'word_order', prompt: 'Make a correct sentence.', instructionFa: 'کلمات را به ترتیب درست بچین.', words: ['mother.', 'my', 'This', 'is'], acceptedAnswers: ['This is my mother.'], explanation: 'Use This is + possessive adjective + family word.' },
+      { id: 'a1-fp-04', type: 'fill', prompt: 'This is Sara___ bag. (show ownership)', instructionFa: 'برای نشان دادن مالکیت به نام Sara چه چیزی اضافه می‌کنی؟', acceptedAnswers: ["'s", '’s'], explanation: 'Add apostrophe-s to a singular name: Sara’s bag.' },
+      { id: 'a1-fp-05', type: 'translate', prompt: 'Translate: «این تلفن من است.»', instructionFa: 'جمله را به انگلیسی ترجمه کن.', acceptedAnswers: ['This is my phone.'], explanation: 'Use my before the noun phone to show that it belongs to you.' }
+    ]
+  },
+  {
+    id: 'a1-home-and-places', level: 'A1', order: 6, title: 'Describe your home and where things are',
+    titleFa: 'خانه و جای وسایل را توصیف کن',
+    description: 'Say what exists in a room and describe where objects are.',
+    descriptionFa: 'بگو در یک اتاق چه چیزهایی وجود دارد و جای وسایل را توصیف کن.',
+    duration: 10, pattern: 'There is + singular · There are + plural · in / on / under / next to',
+    patternFa: 'There is + مفرد · There are + جمع · in / on / under / next to',
+    explanation: 'Use there is to say that one thing exists and there are for two or more things. Use in when something is inside, on when it touches the top surface, under when it is below, and next to when it is beside another thing.',
+    explanationFa: 'برای گفتن اینکه یک چیز وجود دارد از there is و برای دو چیز یا بیشتر از there are استفاده کن. in یعنی داخل، on یعنی روی سطح، under یعنی زیر و next to یعنی کنار.',
+    examples: [
+      { en: 'There is a table in the room.', fa: 'یک میز در اتاق وجود دارد.', pronunciationFa: 'ذِر ایز اَ تِیبِل این ذِ روم' },
+      { en: 'There are two chairs.', fa: 'دو صندلی وجود دارد.', pronunciationFa: 'ذِر آر تو چِرز' },
+      { en: 'The phone is on the table.', fa: 'تلفن روی میز است.', pronunciationFa: 'ذِ فون ایز آن ذِ تِیبِل' },
+      { en: 'The bag is under the chair.', fa: 'کیف زیر صندلی است.', pronunciationFa: 'ذِ بَگ ایز آندِر ذِ چِر' },
+      { en: 'The lamp is next to the bed.', fa: 'چراغ کنار تخت است.', pronunciationFa: 'ذِ لَمپ ایز نِکست تو ذِ بِد' }
+    ],
+    vocabulary: [
+      { word: 'room', meaning: 'اتاق', example: 'My room is small.', examplePronunciationFa: 'مای روم ایز اِسمال' },
+      { word: 'table', meaning: 'میز', example: 'The book is on the table.', examplePronunciationFa: 'ذِ بوک ایز آن ذِ تِیبِل' },
+      { word: 'chair', meaning: 'صندلی', example: 'The bag is under the chair.', examplePronunciationFa: 'ذِ بَگ ایز آندِر ذِ چِر' },
+      { word: 'bed', meaning: 'تخت', example: 'The lamp is next to the bed.', examplePronunciationFa: 'ذِ لَمپ ایز نِکست تو ذِ بِد' },
+      { word: 'kitchen', meaning: 'آشپزخانه', example: 'There is a table in the kitchen.', examplePronunciationFa: 'ذِر ایز اَ تِیبِل این ذِ کیچِن' }
+    ],
+    exercises: [
+      { id: 'a1-hp-01', type: 'fill', prompt: 'There ___ a bed in my room. (is / are)', instructionFa: 'فعل درست را انتخاب کن.', acceptedAnswers: ['is'], explanation: 'Use there is with one thing: a bed.' },
+      { id: 'a1-hp-02', type: 'fill', prompt: 'There ___ three chairs. (is / are)', instructionFa: 'فعل درست را بنویس.', acceptedAnswers: ['are'], explanation: 'Use there are with plural nouns: three chairs.' },
+      { id: 'a1-hp-03', type: 'choice', prompt: 'The book is ___ the table. It touches the top surface.', instructionFa: 'کتاب روی سطح میز است؛ کدام حرف اضافه درست است؟', options: [{ value: 'under', label: 'under' }, { value: 'on', label: 'on' }, { value: 'in', label: 'in' }], acceptedAnswers: ['on'], explanation: 'Use on when something rests on a surface.' },
+      { id: 'a1-hp-04', type: 'word_order', prompt: 'Make a correct sentence.', instructionFa: 'کلمات را به ترتیب درست بچین.', words: ['the', 'under', 'is', 'chair.', 'The', 'bag'], acceptedAnswers: ['The bag is under the chair.'], explanation: 'Use subject + is + preposition + place.' },
+      { id: 'a1-hp-05', type: 'translate', prompt: 'Translate: «دو صندلی در اتاق وجود دارد.»', instructionFa: 'جمله را به انگلیسی ترجمه کن.', acceptedAnswers: ['There are two chairs in the room.'], explanation: 'Use there are because chairs is plural.' }
+    ]
+  },
 
 ];
 export function getPublicLessons() {

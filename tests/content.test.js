@@ -4,14 +4,14 @@ import { LEVELS, LESSONS, getPublicLessons, isLessonUnlocked } from '../tgcloud/
 
 const foundation = LESSONS.filter((lesson) => lesson.level === 'PRE-A1');
 
-test('publishes the four ordered Pre-A1 foundation lessons without changing existing A1 lessons', () => {
+test('publishes the four ordered Pre-A1 foundation lessons and preserves the original A1 lessons', () => {
   assert.deepEqual(foundation.map((lesson) => lesson.id), [
     'pre-a1-alphabet-sounds',
     'pre-a1-greetings',
     'pre-a1-introductions',
     'pre-a1-pronouns-to-be',
   ]);
-  assert.equal(LESSONS.filter((lesson) => lesson.level === 'A1').length, 3);
+  assert.equal(LESSONS.filter((lesson) => lesson.level === 'A1').length, 6);
   assert.ok(LEVELS.includes('PRE-A1'));
 });
 
@@ -45,4 +45,59 @@ test('Pre-A1 lessons unlock in order and do not depend on A1 progress', () => {
   assert.equal(isLessonUnlocked(foundation[1], new Set([foundation[0].id])), true);
   assert.equal(isLessonUnlocked(foundation[2], new Set([foundation[0].id])), false);
   assert.equal(isLessonUnlocked(LESSONS.find((lesson) => lesson.id === 'a1-sentence-basics'), new Set()), true);
+});
+
+
+test('publishes the next three A1 lessons in sequence with complete bilingual teaching content', () => {
+  const a1 = LESSONS.filter((lesson) => lesson.level === 'A1').sort((a, b) => a.order - b.order);
+  assert.deepEqual(a1.map((lesson) => lesson.id), [
+    'a1-sentence-basics',
+    'a1-present-simple',
+    'a1-negatives-questions',
+    'a1-objects-and-things',
+    'a1-family-and-possessives',
+    'a1-home-and-places',
+  ]);
+  for (const lesson of a1.slice(3)) {
+    assert.ok(lesson.titleFa && lesson.descriptionFa && lesson.patternFa && lesson.explanationFa, lesson.id);
+    assert.ok(lesson.examples.length >= 5, lesson.id);
+    assert.ok(lesson.vocabulary.length >= 5, lesson.id);
+    assert.ok(lesson.exercises.length >= 5, lesson.id);
+    for (const example of lesson.examples) {
+      assert.ok(example.en && example.fa && example.pronunciationFa, lesson.id);
+    }
+    for (const word of lesson.vocabulary) {
+      assert.ok(word.word && word.meaning && word.example && word.examplePronunciationFa, lesson.id);
+    }
+  }
+});
+
+test('new A1 exercises have unique IDs and every authored accepted answer is accepted by the learning engine', async () => {
+  const { evaluateAnswer } = await import('../tgcloud/lib/learningEngine.js');
+  const added = LESSONS.filter((lesson) => lesson.level === 'A1' && lesson.order >= 4);
+  const ids = added.flatMap((lesson) => lesson.exercises.map((exercise) => exercise.id));
+  assert.equal(new Set(ids).size, ids.length);
+  for (const lesson of added) {
+    for (const exercise of lesson.exercises) {
+      for (const answer of exercise.acceptedAnswers) {
+        assert.equal(evaluateAnswer(exercise, answer).correct, true, `${lesson.id} / ${exercise.id} / ${answer}`);
+      }
+    }
+  }
+});
+
+test('new A1 lesson answer keys remain server-side and lessons unlock in order', () => {
+  const added = LESSONS.filter((lesson) => lesson.level === 'A1').sort((a, b) => a.order - b.order);
+  const publicLessons = getPublicLessons().filter((lesson) => lesson.level === 'A1');
+  for (const lesson of publicLessons.slice(3)) {
+    for (const exercise of lesson.exercises) {
+      assert.equal(Object.hasOwn(exercise, 'acceptedAnswers'), false);
+    }
+  }
+  assert.equal(isLessonUnlocked(added[3], new Set()), false);
+  assert.equal(isLessonUnlocked(added[3], new Set([added[2].id])), true);
+  assert.equal(isLessonUnlocked(added[4], new Set([added[2].id])), false);
+  assert.equal(isLessonUnlocked(added[4], new Set([added[2].id, added[3].id])), true);
+  assert.equal(isLessonUnlocked(added[5], new Set([added[2].id, added[3].id])), false);
+  assert.equal(isLessonUnlocked(added[5], new Set([added[2].id, added[3].id, added[4].id])), true);
 });
