@@ -147,8 +147,7 @@ export const LESSONS = [
       { id: 'pre-a1-be-02', type: 'choice', prompt: 'Choose the correct sentence.', instructionFa: 'جمله درست را انتخاب کن.', options: [{ value: 'She am happy.', label: 'She am happy.' }, { value: 'She is happy.', label: 'She is happy.' }, { value: 'She are happy.', label: 'She are happy.' }], acceptedAnswers: ['She is happy.'], explanation: 'Use is with she.' },
       { id: 'pre-a1-be-03', type: 'word_order', prompt: 'Make a question.', instructionFa: 'کلمات را به شکل یک سؤال درست مرتب کن.', words: ['you?', 'Are', 'a', 'student'], acceptedAnswers: ['Are you a student?'], explanation: 'Move Are to the beginning: Are you a student?' }
     ]
-  }
-
+  },
   {
     id: 'a1-objects-and-things', level: 'A1', order: 4, title: 'Talk about everyday objects',
     titleFa: 'درباره وسایل روزمره صحبت کن',
