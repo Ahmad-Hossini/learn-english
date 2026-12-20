@@ -12,7 +12,7 @@ export const users = table('users', {
   xpTotal: integer('xp_total').notNull().default(0),
   createdAt: integer('created_at').notNull().default(sql.raw('(unixepoch())')),
   updatedAt: integer('updated_at').notNull().default(sql.raw('(unixepoch())')),
-});
+}, (t) => ({ createdAt: index('idx_users_created_at').on(t.createdAt) }));
 export const lessons = table('lessons', {
   id: text('id').primaryKey(), level: text('level').notNull(), title: text('title').notNull(),
   description: text('description').notNull(), orderIndex: integer('order_index').notNull(),
@@ -26,14 +26,15 @@ export const progress = table('progress', {
   id: integer('id').primaryKey({ autoIncrement: true }), userId: integer('user_id').notNull(),
   lessonId: text('lesson_id').notNull(), completed: boolean('completed').notNull().default(false),
   score: integer('score').notNull().default(0), attempts: integer('attempts').notNull().default(0),
+  completedAt: integer('completed_at'),
   updatedAt: integer('updated_at').notNull().default(sql.raw('(unixepoch())')),
-}, (t) => ({ userLesson: uniqueIndex('uq_progress_user_lesson').on(t.userId, t.lessonId), userIdx: index('idx_progress_user').on(t.userId) }));
+}, (t) => ({ userLesson: uniqueIndex('uq_progress_user_lesson').on(t.userId, t.lessonId), userIdx: index('idx_progress_user').on(t.userId), completedDate: index('idx_progress_completed_at').on(t.completedAt) }));
 export const exerciseAttempts = table('exercise_attempts', {
   id: integer('id').primaryKey({ autoIncrement: true }), userId: integer('user_id').notNull(),
   lessonId: text('lesson_id').notNull(), exerciseId: text('exercise_id').notNull(),
   answer: text('answer').notNull(), correct: boolean('correct').notNull(), errorType: text('error_type'),
   createdAt: integer('created_at').notNull().default(sql.raw('(unixepoch())')),
-}, (t) => ({ userLesson: index('idx_attempt_user_lesson').on(t.userId, t.lessonId), exercise: index('idx_attempt_user_exercise').on(t.userId, t.exerciseId) }));
+}, (t) => ({ userLesson: index('idx_attempt_user_lesson').on(t.userId, t.lessonId), exercise: index('idx_attempt_user_exercise').on(t.userId, t.exerciseId), createdAt: index('idx_attempt_created_at').on(t.createdAt) }));
 export const mistakes = table('mistakes', {
   id: integer('id').primaryKey({ autoIncrement: true }), userId: integer('user_id').notNull(),
   lessonId: text('lesson_id').notNull(), exerciseId: text('exercise_id').notNull(),
