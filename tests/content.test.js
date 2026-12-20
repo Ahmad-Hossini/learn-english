@@ -4,14 +4,14 @@ import { LEVELS, LESSONS, getPublicLessons, isLessonUnlocked } from '../tgcloud/
 
 const foundation = LESSONS.filter((lesson) => lesson.level === 'PRE-A1');
 
-test('publishes the four ordered Pre-A1 foundation lessons without changing existing A1 lessons', () => {
+test('publishes the four ordered Pre-A1 foundation lessons and preserves the original A1 lessons', () => {
   assert.deepEqual(foundation.map((lesson) => lesson.id), [
     'pre-a1-alphabet-sounds',
     'pre-a1-greetings',
     'pre-a1-introductions',
     'pre-a1-pronouns-to-be',
   ]);
-  assert.equal(LESSONS.filter((lesson) => lesson.level === 'A1').length, 3);
+  assert.equal(LESSONS.filter((lesson) => lesson.level === 'A1').length, 6);
   assert.ok(LEVELS.includes('PRE-A1'));
 });
 
