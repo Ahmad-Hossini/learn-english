@@ -1,0 +1,48 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { LEVELS, LESSONS, getPublicLessons, isLessonUnlocked } from '../tgcloud/lib/content.js';
+
+const foundation = LESSONS.filter((lesson) => lesson.level === 'PRE-A1');
+
+test('publishes the four ordered Pre-A1 foundation lessons without changing existing A1 lessons', () => {
+  assert.deepEqual(foundation.map((lesson) => lesson.id), [
+    'pre-a1-alphabet-sounds',
+    'pre-a1-greetings',
+    'pre-a1-introductions',
+    'pre-a1-pronouns-to-be',
+  ]);
+  assert.equal(LESSONS.filter((lesson) => lesson.level === 'A1').length, 3);
+  assert.ok(LEVELS.includes('PRE-A1'));
+});
+
+test('every foundation lesson has bilingual examples, vocabulary, and guided exercises', () => {
+  for (const lesson of foundation) {
+    assert.ok(lesson.examples.length >= 4, lesson.id);
+    assert.ok(lesson.vocabulary.length >= 4, lesson.id);
+    assert.ok(lesson.exercises.length >= 3, lesson.id);
+    for (const example of lesson.examples) {
+      assert.ok(example.en && example.fa && example.pronunciationFa, lesson.id);
+    }
+    for (const item of lesson.vocabulary) {
+      assert.ok(item.word && item.meaning && item.example && item.examplePronunciationFa, lesson.id);
+    }
+  }
+});
+
+test('public lesson payload never exposes answer keys', () => {
+  const published = getPublicLessons().filter((lesson) => lesson.level === 'PRE-A1');
+  assert.equal(published.length, 4);
+  for (const lesson of published) {
+    for (const exercise of lesson.exercises) {
+      assert.equal(Object.hasOwn(exercise, 'acceptedAnswers'), false);
+    }
+  }
+});
+
+test('Pre-A1 lessons unlock in order and do not depend on A1 progress', () => {
+  assert.equal(isLessonUnlocked(foundation[0], new Set()), true);
+  assert.equal(isLessonUnlocked(foundation[1], new Set()), false);
+  assert.equal(isLessonUnlocked(foundation[1], new Set([foundation[0].id])), true);
+  assert.equal(isLessonUnlocked(foundation[2], new Set([foundation[0].id])), false);
+  assert.equal(isLessonUnlocked(LESSONS.find((lesson) => lesson.id === 'a1-sentence-basics'), new Set()), true);
+});
