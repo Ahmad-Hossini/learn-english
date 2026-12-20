@@ -57,3 +57,49 @@
 .plan-card p { margin: 8px 0 14px; color: var(--muted, #777); line-height: 1.6; }
 .plan-card .plan-focus { margin: 10px 0 14px; font-size: .9rem; }
 .plan-card .primary { width: 100%; }
+
+
+/* Persian RTL readability: brighter emphasis without changing English UI */
+.rtl {
+  --le-fa-highlight: #a87516;
+  --le-fa-highlight-soft: color-mix(in srgb, var(--le-gold-500) 13%, var(--le-surface));
+}
+:root[data-theme="dark"] .rtl { --le-fa-highlight: #f0c75e; }
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] .rtl { --le-fa-highlight: #f0c75e; }
+}
+.rtl .muted,
+.rtl .onboarding-panel > p,
+.rtl .onboarding-note p,
+.rtl .plan-card p {
+  color: color-mix(in srgb, var(--le-text) 78%, var(--le-muted));
+  font-weight: 550;
+  line-height: 1.9;
+}
+.rtl .example-translation,
+.rtl .vocab-card > span,
+.rtl .feedback p,
+.rtl .mistake p,
+.rtl .profile p {
+  color: var(--le-fa-highlight);
+  font-weight: 800;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--le-gold-500) 18%, transparent);
+}
+.rtl .example-translation {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 8px;
+  border: 1px solid color-mix(in srgb, var(--le-gold-500) 32%, var(--le-line));
+  border-radius: 9px;
+  background: var(--le-fa-highlight-soft);
+}
+.rtl .vocab-card > span { display: block; }
+.rtl .exercise h3,
+.rtl .heading h2,
+.rtl .settings h2 { line-height: 1.8; }
+.rtl .options button,
+.rtl .chips button,
+.rtl .primary,
+.rtl .back,
+.rtl .nav button small { font-weight: 750; }
