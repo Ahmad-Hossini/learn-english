@@ -1,6 +1,5 @@
 import { db, EndpointError } from 'sdk';
-import { and, eq, gte, isNotNull, ne, sql } from 'sdk/db';
-import { users, progress, exerciseAttempts } from '../schema.js';
+import { sql } from 'sdk/db';
 import { ensureUser } from '../lib/user.js';
 import { isOwnerTelegramUser } from '../lib/ownerAccess.js';
 import { buildDailySeries, resolveAnalyticsWindow } from '../lib/ownerAnalytics.js';
@@ -15,8 +14,9 @@ export default async function (input = {}, ctx) {
 
   await ensureUser(telegramUser);
   const window = resolveAnalyticsWindow(input.period);
-  const dayExpression = (column) => sql`date(${column}, 'unixepoch')`;
 
+  // Use explicit SQL for analytics aggregates. The table-bound query builder
+  // was producing an invalid "undefined" identifier for these projections.
   const [
     totalUsersRow,
     completedLessonsRow,
@@ -28,25 +28,29 @@ export default async function (input = {}, ctx) {
     dailyActive,
     dailyCompleted,
   ] = await Promise.all([
-    db.select({ total: sql`count(*)` }).from(users).where(ne(users.id, telegramUser.id)).get(),
-    db.select({ total: sql`count(*)` }).from(progress).where(eq(progress.completed, true)).get(),
-    db.select({ total: sql`count(*)` }).from(exerciseAttempts).get(),
-    db.select({ total: sql`count(*)` }).from(users).where(and(ne(users.id, telegramUser.id), gte(users.createdAt, window.start), sql`${users.createdAt} < ${window.end}`)).get(),
-    db.select({ total: sql`count(distinct ${exerciseAttempts.userId})` }).from(exerciseAttempts)
-      .where(and(ne(exerciseAttempts.userId, telegramUser.id), gte(exerciseAttempts.createdAt, window.start), sql`${exerciseAttempts.createdAt} < ${window.end}`)).get(),
-    db.select({
-      id: users.id, firstName: users.firstName, username: users.username, level: users.level, createdAt: users.createdAt,
-    }).from(users).where(ne(users.id, telegramUser.id)).orderBy(sql`${users.createdAt} desc`).limit(10).all(),
-    db.select({ date: dayExpression(users.createdAt), total: sql`count(*)` }).from(users)
-      .where(and(ne(users.id, telegramUser.id), gte(users.createdAt, window.start), sql`${users.createdAt} < ${window.end}`))
-      .groupBy(dayExpression(users.createdAt)).all(),
-    db.select({ date: dayExpression(exerciseAttempts.createdAt), total: sql`count(distinct ${exerciseAttempts.userId})` })
-      .from(exerciseAttempts)
-      .where(and(ne(exerciseAttempts.userId, telegramUser.id), gte(exerciseAttempts.createdAt, window.start), sql`${exerciseAttempts.createdAt} < ${window.end}`))
-      .groupBy(dayExpression(exerciseAttempts.createdAt)).all(),
-    db.select({ date: dayExpression(progress.completedAt), total: sql`count(*)` }).from(progress)
-      .where(and(eq(progress.completed, true), isNotNull(progress.completedAt), gte(progress.completedAt, window.start), sql`${progress.completedAt} < ${window.end}`))
-      .groupBy(dayExpression(progress.completedAt)).all(),
+    db.get(sql`SELECT COUNT(*) AS total FROM users WHERE id <> ${telegramUser.id}`),
+    db.get(sql`SELECT COUNT(*) AS total FROM progress WHERE completed = 1`),
+    db.get(sql`SELECT COUNT(*) AS total FROM exercise_attempts`),
+    db.get(sql`SELECT COUNT(*) AS total FROM users
+      WHERE id <> ${telegramUser.id} AND created_at >= ${window.start} AND created_at < ${window.end}`),
+    db.get(sql`SELECT COUNT(DISTINCT user_id) AS total FROM exercise_attempts
+      WHERE user_id <> ${telegramUser.id} AND created_at >= ${window.start} AND created_at < ${window.end}`),
+    db.all(sql`SELECT id, first_name AS firstName, username, level, created_at AS createdAt
+      FROM users WHERE id <> ${telegramUser.id}
+      ORDER BY created_at DESC LIMIT 10`),
+    db.all(sql`SELECT date(created_at, 'unixepoch') AS date, COUNT(*) AS total
+      FROM users
+      WHERE id <> ${telegramUser.id} AND created_at >= ${window.start} AND created_at < ${window.end}
+      GROUP BY date(created_at, 'unixepoch')`),
+    db.all(sql`SELECT date(created_at, 'unixepoch') AS date, COUNT(DISTINCT user_id) AS total
+      FROM exercise_attempts
+      WHERE user_id <> ${telegramUser.id} AND created_at >= ${window.start} AND created_at < ${window.end}
+      GROUP BY date(created_at, 'unixepoch')`),
+    db.all(sql`SELECT date(completed_at, 'unixepoch') AS date, COUNT(*) AS total
+      FROM progress
+      WHERE completed = 1 AND completed_at IS NOT NULL
+        AND completed_at >= ${window.start} AND completed_at < ${window.end}
+      GROUP BY date(completed_at, 'unixepoch')`),
   ]);
 
   return {
