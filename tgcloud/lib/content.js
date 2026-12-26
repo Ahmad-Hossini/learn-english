@@ -1,4 +1,5 @@
 // Canonical server-side lesson catalogue. Answer keys are never returned by getLessons.
+import { getLessonStageAvailability } from './lessonFlow.js';
 export const LEVELS = ['PRE-A1', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 export const LESSONS = [
   {
@@ -246,6 +247,7 @@ export const LESSONS = [
 export function getPublicLessons() {
   return LESSONS.map(({ exercises, ...lesson }) => ({
     ...lesson,
+    stageAvailability: getLessonStageAvailability({ ...lesson, exercises }),
     exercises: exercises.map(({ acceptedAnswers, ...exercise }) => exercise)
   }));
 }
