@@ -1,0 +1,81 @@
+// Server-only assessment catalogue. Never expose acceptedAnswers to clients.
+const STAGES = {
+  'a1-sentence-basics': {
+    createTask: { prompt: 'Write an original sentence using Subject + Verb + Object. Use a different verb or object from the examples.', instructionFa: 'با ساختار فاعل + فعل + مفعول، یک جمله تازه بنویس.', acceptedAnswers: ['I eat an apple.', 'I read a book.', 'I drink milk.', 'We play football.', 'They like music.'] },
+    assessmentExercises: [
+      { id: 'sb-t1', prompt: 'Choose the correct sentence.', options: ['Water I drink.', 'I drink water.', 'Drink water I.'], acceptedAnswers: ['I drink water.'] },
+      { id: 'sb-t2', prompt: 'Complete: She ___ books.', options: ['read', 'reads', 'reading'], acceptedAnswers: ['reads'] },
+      { id: 'sb-t3', prompt: 'Translate: «من شیر می‌نوشم.»', acceptedAnswers: ['I drink milk.'] },
+    ],
+  },
+  'a1-present-simple': {
+    createTask: { prompt: 'Write one true sentence about a daily habit using the present simple.', instructionFa: 'یک جمله واقعی درباره عادت روزانه‌ات با حال ساده بنویس.', acceptedAnswers: ['I study every day.', 'I work every day.', 'I drink tea every day.', 'I read every day.', 'She works every day.'] },
+    assessmentExercises: [
+      { id: 'ps-t1', prompt: 'She ___ English every day.', options: ['study', 'studies', 'studying'], acceptedAnswers: ['studies'] },
+      { id: 'ps-t2', prompt: 'Choose the correct sentence.', options: ['He work here.', 'He works here.'], acceptedAnswers: ['He works here.'] },
+      { id: 'ps-t3', prompt: 'Complete: They ___ at home.', options: ['works', 'work', 'working'], acceptedAnswers: ['work'] },
+    ],
+  },
+  'a1-negatives-questions': {
+    createTask: { prompt: 'Write one question or negative sentence using do or does.', instructionFa: 'با do یا does یک جمله پرسشی یا منفی بساز.', acceptedAnswers: ['Do you like music?', 'Does she work here?', 'I do not drink coffee.', "I don't drink coffee.", 'He does not work here.'] },
+    assessmentExercises: [
+      { id: 'nq-t1', prompt: '___ she work here?', options: ['Do', 'Does', 'Is'], acceptedAnswers: ['Does'] },
+      { id: 'nq-t2', prompt: 'Choose the correct negative sentence.', options: ['He do not work.', 'He does not work.', 'He does not works.'], acceptedAnswers: ['He does not work.'] },
+      { id: 'nq-t3', prompt: 'Translate: «آیا تو موسیقی دوست داری؟»', acceptedAnswers: ['Do you like music?'] },
+    ],
+  },
+  'a1-everyday-objects': {
+    createTask: { prompt: 'Write a sentence about an object you use every day.', instructionFa: 'درباره وسیله‌ای که هر روز استفاده می‌کنی یک جمله بنویس.', acceptedAnswers: ['This is my phone.', 'I use my phone every day.', 'I have a book.', 'My bag is blue.'] },
+    assessmentExercises: [
+      { id: 'eo-t1', prompt: 'Complete: This is ___ umbrella.', options: ['a', 'an', 'the'], acceptedAnswers: ['an'] },
+      { id: 'eo-t2', prompt: 'Choose the correct sentence.', options: ['I have a phone.', 'I has a phone.'], acceptedAnswers: ['I have a phone.'] },
+      { id: 'eo-t3', prompt: 'Complete: These ___ my keys.', options: ['is', 'are'], acceptedAnswers: ['are'] },
+    ],
+  },
+  'a1-family-possessions': {
+    createTask: { prompt: 'Write a sentence about a family member or something that belongs to someone.', instructionFa: 'درباره یکی از اعضای خانواده یا وسیله متعلق به کسی جمله بساز.', acceptedAnswers: ['This is my mother.', 'Her name is Sara.', 'This is his bag.', 'My brother is kind.'] },
+    assessmentExercises: [
+      { id: 'fp-t1', prompt: 'Mina has a sister. ___ sister is kind.', options: ['His', 'Her', 'Your'], acceptedAnswers: ['Her'] },
+      { id: 'fp-t2', prompt: 'Ali has a car. It is ___ car.', options: ['his', 'her', 'their'], acceptedAnswers: ['his'] },
+      { id: 'fp-t3', prompt: 'Complete: This is Sara___ bag.', options: ["'s", 's', 's\''], acceptedAnswers: ["'s", '’s'] },
+    ],
+  },
+  'a1-home-and-places': {
+    createTask: { prompt: 'Write a sentence describing where an object is in your home.', instructionFa: 'جمله‌ای بنویس که جای یک وسیله در خانه را توصیف کند.', acceptedAnswers: ['The book is on the table.', 'My bag is under the chair.', 'The lamp is next to the bed.', 'There is a table in my room.'] },
+    assessmentExercises: [
+      { id: 'hp-t1', prompt: 'There ___ two chairs in the room.', options: ['is', 'are'], acceptedAnswers: ['are'] },
+      { id: 'hp-t2', prompt: 'The book is ___ the table. It touches the top surface.', options: ['under', 'on', 'in'], acceptedAnswers: ['on'] },
+      { id: 'hp-t3', prompt: 'Choose the correct sentence.', options: ['There is two chairs.', 'There are two chairs.'], acceptedAnswers: ['There are two chairs.'] },
+    ],
+  },
+};
+
+const normalize = (value) => String(value ?? '').normalize('NFKC').toLowerCase()
+  .replace(/[’‘]/g, "'").replace(/[.!?,;:]/g, '').replace(/\s+/g, ' ').trim();
+
+export function getLessonStageData(lessonId) {
+  const item = STAGES[lessonId];
+  if (!item) return null;
+  return {
+    createTask: { prompt: item.createTask.prompt, instructionFa: item.createTask.instructionFa },
+    assessmentExercises: item.assessmentExercises.map(({ id, prompt, options }) => ({ id, prompt, options: options || null })),
+  };
+}
+
+export function evaluateCreate(lessonId, answer) {
+  const task = STAGES[lessonId]?.createTask;
+  if (!task) return { available: false, correct: false };
+  const correct = task.acceptedAnswers.some((value) => normalize(value) === normalize(answer));
+  return { available: true, correct, expectedAnswer: task.acceptedAnswers[0] };
+}
+
+export function evaluateAssessment(lessonId, questionId, answer) {
+  const question = STAGES[lessonId]?.assessmentExercises.find((item) => item.id === questionId);
+  if (!question) return null;
+  const correct = question.acceptedAnswers.some((value) => normalize(value) === normalize(answer));
+  return { correct, expectedAnswer: question.acceptedAnswers[0] };
+}
+
+export function getAssessmentIds(lessonId) {
+  return (STAGES[lessonId]?.assessmentExercises || []).map((item) => item.id);
+}
