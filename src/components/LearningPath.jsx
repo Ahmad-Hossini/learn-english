@@ -18,20 +18,13 @@ export default function LearningPath({ level, availableLevels = [], lessons = []
       <h1>{fa ? 'قدم‌به‌قدم انگلیسی صحبت کن' : 'Learn to speak English step by step'}</h1>
       <p className="muted">{fa ? 'هر سطح با موقعیت‌های واقعی، تمرین روزانه و آزمون پایان درس پیش می‌رود.' : 'Every level uses real-life situations, daily practice and lesson assessments.'}</p>
 
-      <div className="learning-track-grid">
-        {tracks.map(track => {
-          const selected = activeTrack === track.id;
-          const ready = track.status === 'active' && track.levels.some(item => availableLevels.includes(item));
-          return (
-            <article key={track.id} className={'learning-track ' + (selected ? 'selected' : '') + (ready ? ' available' : ' coming-soon')}>
-              <div className="learning-track-top"><span className="learning-track-icon">{track.icon}</span><span className={'learning-track-status ' + (ready ? 'ready' : '')}>{ready ? (fa ? 'فعال' : 'Available') : (fa ? 'به‌زودی' : 'Coming soon')}</span></div>
-              <h2>{trackTitle(track)}</h2>
-              <p>{trackDescription(track)}</p>
-              <small>{track.levels.join(' · ')}</small>
-            </article>
-          );
-        })}
-      </div>
+      <article className="learning-track learning-active-track selected available">
+        <div className="learning-track-top"><span className="learning-track-icon">{tracks.find(track => track.id === activeTrack)?.icon}</span><span className="learning-track-status ready">{fa ? 'مسیر فعال' : 'Active track'}</span></div>
+        <h2>{trackTitle(tracks.find(track => track.id === activeTrack) || tracks[0])}</h2>
+        <p>{trackDescription(tracks.find(track => track.id === activeTrack) || tracks[0])}</p>
+        <small>{tracks.find(track => track.id === activeTrack)?.levels.join(' · ')}</small>
+      </article>
+      <p className="learning-path-note">{fa ? 'مسیرهای متوسط و پیشرفته پس از آماده‌شدن درس‌ها فعال می‌شوند.' : 'Intermediate and advanced tracks will appear when their lessons are ready.'}</p>
 
       <div className="learning-current-level">
         <div><b>{fa ? 'مسیر فعال' : 'Active course'}</b><small>{fa ? 'سطح شروع خود را انتخاب کن' : 'Choose your starting course'}</small></div>
@@ -57,7 +50,6 @@ export default function LearningPath({ level, availableLevels = [], lessons = []
           </button>
         );
       }) : <div className="learning-empty">{fa ? 'درس‌های این سطح هنوز آماده نشده‌اند.' : 'Lessons for this level are not available yet.'}</div>}
-      <div className="learning-path-note">{fa ? 'سطح متوسط و پیشرفته در نقشه محصول تعریف شده‌اند و محتوای آن‌ها در فازهای بعدی ساخته می‌شود. انتخاب آن‌ها تا آماده‌شدن درس‌ها غیرفعال است.' : 'Intermediate and advanced tracks are part of the roadmap. They will become selectable when their lessons are ready.'}</div>
     </section>
   );
 }

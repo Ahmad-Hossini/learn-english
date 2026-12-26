@@ -19,12 +19,20 @@ export default function LessonStageFlow({
   const fa = lang === 'fa';
   const examples = lesson.examples || [];
   const vocabulary = lesson.vocabulary || [];
-  const available = lesson.stageAvailability || {};
   const labels = (stage) => fa ? stage[2] : stage[1];
   const title = fa ? (lesson.titleFa || lesson.title) : lesson.title;
   const explanation = fa ? (lesson.explanationFa || lesson.explanation) : lesson.explanation;
   const pattern = fa ? (lesson.patternFa || lesson.pattern) : lesson.pattern;
-  const isAuthoredTest = Boolean(available.test && Array.isArray(lesson.assessmentExercises) && lesson.assessmentExercises.length);
+  const stageReady = {
+    learn: Boolean(lesson.explanation || lesson.explanationFa || lesson.pattern || lesson.patternFa),
+    examples: examples.length > 0,
+    listen: examples.some((item) => typeof item.en === 'string' && item.en.trim()),
+    practice: Array.isArray(lesson.exercises) && lesson.exercises.length > 0,
+    create: Boolean(stageData?.createTask),
+    test: Boolean(stageData?.assessmentExercises?.length),
+    review: vocabulary.length > 0 || Boolean(practice),
+  };
+  const visibleStages = STAGES.filter((stage) => stageReady[stage[0]]);
 
   return (
     <div className={'lesson-flow' + (rtl ? ' lesson-flow-rtl' : '')} dir={rtl ? 'rtl' : 'ltr'}>
@@ -34,12 +42,12 @@ export default function LessonStageFlow({
         <p>{fa ? (lesson.descriptionFa || lesson.description) : lesson.description}</p>
       </header>
       <nav className="lesson-stage-tabs" aria-label={fa ? 'مراحل درس' : 'Lesson stages'}>
-        {STAGES.map((stage, index) => (
+        {visibleStages.map((stage) => (
           <button key={stage[0]} type="button"
             className={activeStage === stage[0] ? 'selected' : ''}
             aria-current={activeStage === stage[0] ? 'step' : undefined}
             onClick={() => onStageChange(stage[0])}>
-            <span>{String(index + 1).padStart(2, '0')}</span>
+            <span>{String(STAGES.findIndex((item) => item[0] === stage[0]) + 1).padStart(2, '0')}</span>
             <small>{labels(stage)}</small>
           </button>
         ))}
@@ -89,9 +97,9 @@ export default function LessonStageFlow({
             <p>{stageFeedback.feedback}</p>
             {stageFeedback.correctAnswer && <small>{fa?'نمونه پاسخ: ':'Example: '}{stageFeedback.correctAnswer}</small>}
           </div>}
-          {!stageFeedback?.correct
-            ? <button className="primary" disabled={!stageAnswer.trim() || busy} onClick={onSubmitStage}>{busy ? (fa?'در حال بررسی…':'Checking…') : (fa?'بررسی و ذخیره':'Check and save')}</button>
-            : <button className="primary" onClick={onContinueStage}>{fa?'رفتن به آزمون':'Continue to test'} →</button>}
+          {stageFeedback?.correct
+            ? <button className="primary" onClick={onContinueStage}>{fa?'رفتن به آزمون':'Continue to test'} →</button>
+            : stageAnswer.trim() && <button className="primary" disabled={busy} onClick={onSubmitStage}>{busy ? (fa?'در حال بررسی…':'Checking…') : (fa?'بررسی و ذخیره':'Check and save')}</button>}
         </> : <p>{fa?'تمرین مستقل این درس در حال بارگذاری است…':'Loading this lesson’s writing task…'}</p>}
       </section>}
 
@@ -114,9 +122,9 @@ export default function LessonStageFlow({
               {stageFeedback.correctAnswer && <small>{fa?'پاسخ درست: ':'Correct answer: '}{stageFeedback.correctAnswer}</small>}
               {stageFeedback.mastery && <p>{fa?'امتیاز آزمون: ':'Test score: '}{stageFeedback.mastery.score}% · {stageFeedback.mastery.passed?(fa?'تسلط تأیید شد':'Mastery achieved'):(fa?'هنوز به حد نصاب تسلط نرسیده‌ای':'Mastery not reached yet')}</p>}
             </div>}
-            {!stageFeedback?.correct
-              ? <button className="primary" disabled={!stageAnswer.trim() || busy} onClick={onSubmitStage}>{busy?(fa?'در حال بررسی…':'Checking…'):(fa?'ثبت پاسخ':'Submit answer')}</button>
-              : <button className="primary" onClick={onContinueStage}>{testIndex+1<stageData.assessmentExercises.length?(fa?'سؤال بعدی':'Next question'):(fa?'پایان آزمون و مرور':'Finish test and review')} →</button>}
+            {stageFeedback?.correct
+              ? <button className="primary" onClick={onContinueStage}>{testIndex+1<stageData.assessmentExercises.length?(fa?'سؤال بعدی':'Next question'):(fa?'پایان آزمون و مرور':'Finish test and review')} →</button>
+              : stageAnswer.trim() && <button className="primary" disabled={busy} onClick={onSubmitStage}>{busy?(fa?'در حال بررسی…':'Checking…'):(fa?'ثبت پاسخ':'Submit answer')}</button>}
           </>;
         })() : <p>{fa?'آزمون اختصاصی این درس هنوز آماده نشده است.':'A dedicated test is not available for this lesson yet.'}</p>}
       </section>}
