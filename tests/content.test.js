@@ -101,3 +101,13 @@ test('new A1 lesson answer keys remain server-side and lessons unlock in order',
   assert.equal(isLessonUnlocked(added[5], new Set([added[2].id, added[3].id])), false);
   assert.equal(isLessonUnlocked(added[5], new Set([added[2].id, added[3].id, added[4].id])), true);
 });
+
+test('publishes explicit stage availability without exposing assessment answers', () => {
+  const published = getPublicLessons();
+  const lesson = published.find((item) => item.id === 'a1-sentence-basics');
+  assert.deepEqual(lesson.stageAvailability, {
+    learn: true, examples: true, listen: true, practice: true,
+    create: false, test: false, review: true,
+  });
+  assert.equal(Object.hasOwn(lesson, 'assessmentExercises'), false);
+});
