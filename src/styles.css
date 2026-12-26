@@ -146,3 +146,94 @@
 .rtl .owner-heading,.rtl .owner-period,.rtl .owner-panel-heading,.rtl .owner-learner,.rtl .owner-total{direction:rtl}
 .rtl .owner-learner-copy{text-align:right}
 @media(min-width:560px){.owner-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+
+/* Floating capsule navigation — five-tab professional layout */
+.app {
+  padding-bottom: calc(116px + env(safe-area-inset-bottom));
+}
+.nav {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 28px));
+  padding: 8px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 5px;
+  border: 1px solid color-mix(in srgb, var(--le-line) 72%, transparent);
+  border-radius: 30px;
+  background: color-mix(in srgb, var(--le-surface) 94%, transparent);
+  box-shadow: 0 10px 34px rgba(20, 32, 54, .14), 0 2px 8px rgba(20, 32, 54, .06);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+.nav button {
+  min-width: 0;
+  min-height: 66px;
+  flex: 1 1 0;
+  padding: 8px 3px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 0;
+  border-radius: 23px;
+  color: var(--le-muted);
+  background: transparent;
+  transition: color .18s ease, background .18s ease, transform .18s ease;
+}
+.nav button span {
+  font-size: 23px;
+  line-height: 1;
+  font-weight: 500;
+}
+.nav button small {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 10px;
+  line-height: 1.2;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nav button.active {
+  color: #4777e8;
+  background: #edf2ff;
+  font-weight: 800;
+}
+.nav button.active span {
+  font-weight: 800;
+}
+.nav button:active {
+  transform: scale(.96);
+}
+:root[data-theme="dark"] .nav button.active {
+  color: #a9c0ff;
+  background: rgba(91, 131, 230, .19);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] .nav button.active {
+    color: #a9c0ff;
+    background: rgba(91, 131, 230, .19);
+  }
+}
+@media (max-width: 370px) {
+  .nav {
+    width: calc(100% - 18px);
+    padding: 6px;
+    gap: 2px;
+    border-radius: 25px;
+  }
+  .nav button {
+    min-height: 62px;
+    padding-inline: 1px;
+    border-radius: 19px;
+  }
+  .nav button span { font-size: 21px; }
+  .nav button small { font-size: 9px; }
+}
