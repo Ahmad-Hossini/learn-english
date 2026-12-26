@@ -13,7 +13,8 @@ const STAGES = [
 
 export default function LessonStageFlow({
   lesson, lang = 'en', rtl = false, activeStage, onStageChange,
-  practice, createDraft, onCreateDraft,
+  practice, createDraft, onCreateDraft, stageData, stageAnswer, onStageAnswer,
+  stageFeedback, onSubmitStage, onContinueStage, testIndex = 0, busy = false,
 }) {
   const fa = lang === 'fa';
   const examples = lesson.examples || [];
@@ -79,20 +80,45 @@ export default function LessonStageFlow({
       {activeStage === 'create' && <section className="lesson-stage-panel">
         <small className="lesson-stage-eyebrow">{fa ? '۵. خودت جمله بساز' : '05 · CREATE'}</small>
         <h2>{fa ? 'یک جمله از خودت بساز' : 'Create your own sentence'}</h2>
-        <p>{fa ? 'با استفاده از ساختار این درس، یک جمله تازه و مربوط به زندگی خودت بنویس. این پیش‌نویس فعلاً فقط در همین نشست نگه داشته می‌شود و هنوز به‌عنوان پاسخ ارزیابی‌شده ثبت نمی‌شود.' : 'Write an original sentence using this lesson’s pattern. This draft stays in the current session and is not yet saved or assessed.'}</p>
-        <textarea className="lesson-create-input" value={createDraft} onChange={(event) => onCreateDraft(event.target.value)}
-          rows={4} maxLength={300} placeholder={fa ? 'جمله انگلیسی خودت را اینجا بنویس…' : 'Write your own English sentence…'} dir="auto"/>
-        <small className="lesson-stage-note">{fa ? 'برای ارزیابی و ذخیره این بخش، مرحله اتصال امن آن به سرور هنوز باقی مانده است.' : 'Server-side evaluation and saving for this stage are not implemented yet.'}</small>
+        {stageData?.createTask ? <>
+          <p>{stageData.createTask.instructionFa && fa ? stageData.createTask.instructionFa : stageData.createTask.prompt}</p>
+          <textarea className="lesson-create-input" value={stageAnswer} onChange={(event) => onStageAnswer(event.target.value)}
+            rows={4} maxLength={300} placeholder={fa ? 'جمله انگلیسی خودت را اینجا بنویس…' : 'Write your own English sentence…'} dir="auto"/>
+          {stageFeedback && <div className={'feedback '+(stageFeedback.correct?'good':'bad')}>
+            <b>{stageFeedback.correct ? (fa?'آفرین! پاسخ ثبت شد.':'Saved successfully!') : (fa?'هنوز درست نیست':'Try again')}</b>
+            <p>{stageFeedback.feedback}</p>
+            {stageFeedback.correctAnswer && <small>{fa?'نمونه پاسخ: ':'Example: '}{stageFeedback.correctAnswer}</small>}
+          </div>}
+          {!stageFeedback?.correct
+            ? <button className="primary" disabled={!stageAnswer.trim() || busy} onClick={onSubmitStage}>{busy ? (fa?'در حال بررسی…':'Checking…') : (fa?'بررسی و ذخیره':'Check and save')}</button>
+            : <button className="primary" onClick={onContinueStage}>{fa?'رفتن به آزمون':'Continue to test'} →</button>}
+        </> : <p>{fa?'تمرین مستقل این درس در حال بارگذاری است…':'Loading this lesson’s writing task…'}</p>}
       </section>}
 
-      {activeStage === 'test' && <section className="lesson-stage-panel lesson-stage-unavailable">
+      {activeStage === 'test' && <section className="lesson-stage-panel">
         <small className="lesson-stage-eyebrow">{fa ? '۶. سنجش تسلط' : '06 · MASTERY TEST'}</small>
         <h2>{fa ? 'آزمون مستقل پایان درس' : 'Independent lesson test'}</h2>
-        <p>{isAuthoredTest
-          ? (fa ? 'مجموعه سؤال‌های آزمون برای این درس آماده است؛ اتصال اجرای آزمون در گام بعدی انجام می‌شود.' : 'The authored assessment is available; its secure test flow will be connected next.')
-          : (fa ? 'برای جلوگیری از اعلام تسلط کاذب، تمرین‌های تکراری فعلی را به‌عنوان آزمون مستقل استفاده نمی‌کنیم. سؤال‌های اختصاصی این درس باید ابتدا طراحی و در سمت سرور ارزیابی شوند.' : 'To avoid false mastery claims, existing practice items are not reused as a final test. Dedicated questions must first be authored and evaluated securely on the server.')}
-        </p>
-        <span>{fa ? 'در دست آماده‌سازی' : 'In development'}</span>
+        {stageData?.assessmentExercises?.length ? (() => {
+          const question = stageData.assessmentExercises[testIndex];
+          if (!question) return <p>{fa?'آزمون این درس پایان یافت.':'This lesson test is complete.'}</p>;
+          return <>
+            <div className="bar"><span style={{width:(((testIndex+1)/stageData.assessmentExercises.length)*100)+'%'}}/></div>
+            <small>{fa?'پرسش':'Question'} {testIndex+1} / {stageData.assessmentExercises.length}</small>
+            <h3>{question.prompt}</h3>
+            {question.options?.length
+              ? <div className="options">{question.options.map(option=><button type="button" key={option} className={stageAnswer===option?'selected':''} onClick={()=>onStageAnswer(option)}>{option}</button>)}</div>
+              : <input className="lesson-create-input" value={stageAnswer} onChange={event=>onStageAnswer(event.target.value)} placeholder={fa?'پاسخ انگلیسی':'Your English answer'} dir="auto"/>}
+            {stageFeedback && <div className={'feedback '+(stageFeedback.correct?'good':'bad')}>
+              <b>{stageFeedback.correct?(fa?'درست است':'Correct'):(fa?'دوباره تلاش کن':'Try again')}</b>
+              <p>{stageFeedback.feedback}</p>
+              {stageFeedback.correctAnswer && <small>{fa?'پاسخ درست: ':'Correct answer: '}{stageFeedback.correctAnswer}</small>}
+              {stageFeedback.mastery && <p>{fa?'امتیاز آزمون: ':'Test score: '}{stageFeedback.mastery.score}% · {stageFeedback.mastery.passed?(fa?'تسلط تأیید شد':'Mastery achieved'):(fa?'هنوز به حد نصاب تسلط نرسیده‌ای':'Mastery not reached yet')}</p>}
+            </div>}
+            {!stageFeedback?.correct
+              ? <button className="primary" disabled={!stageAnswer.trim() || busy} onClick={onSubmitStage}>{busy?(fa?'در حال بررسی…':'Checking…'):(fa?'ثبت پاسخ':'Submit answer')}</button>
+              : <button className="primary" onClick={onContinueStage}>{testIndex+1<stageData.assessmentExercises.length?(fa?'سؤال بعدی':'Next question'):(fa?'پایان آزمون و مرور':'Finish test and review')} →</button>}
+          </>;
+        })() : <p>{fa?'آزمون اختصاصی این درس هنوز آماده نشده است.':'A dedicated test is not available for this lesson yet.'}</p>}
       </section>}
 
       {activeStage === 'review' && <section className="lesson-stage-panel">
