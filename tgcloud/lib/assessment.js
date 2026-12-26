@@ -89,3 +89,19 @@ export function evaluateAssessment(lessonId, questionId, answer) {
 export function getAssessmentIds(lessonId) {
   return (STAGES[lessonId]?.assessmentExercises || []).map((item) => item.id);
 }
+
+export function getStagePrompt(exerciseId) {
+  const value = String(exerciseId || '');
+  if (value.startsWith('stage:create:')) {
+    return STAGES[value.slice('stage:create:'.length)]?.createTask.prompt || null;
+  }
+  if (value.startsWith('stage:test:')) {
+    const rest = value.slice('stage:test:'.length);
+    const splitAt = rest.lastIndexOf(':');
+    if (splitAt < 0) return null;
+    const lessonId = rest.slice(0, splitAt);
+    const questionId = rest.slice(splitAt + 1);
+    return STAGES[lessonId]?.assessmentExercises.find((item) => item.id === questionId)?.prompt || null;
+  }
+  return null;
+}
