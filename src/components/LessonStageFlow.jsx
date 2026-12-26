@@ -19,7 +19,6 @@ export default function LessonStageFlow({
   const fa = lang === 'fa';
   const examples = lesson.examples || [];
   const vocabulary = lesson.vocabulary || [];
-  const available = lesson.stageAvailability || {};
   const labels = (stage) => fa ? stage[2] : stage[1];
   const title = fa ? (lesson.titleFa || lesson.title) : lesson.title;
   const explanation = fa ? (lesson.explanationFa || lesson.explanation) : lesson.explanation;
@@ -28,7 +27,7 @@ export default function LessonStageFlow({
     learn: Boolean(lesson.explanation || lesson.explanationFa || lesson.pattern || lesson.patternFa),
     examples: examples.length > 0,
     listen: examples.some((item) => typeof item.en === 'string' && item.en.trim()),
-    practice: Boolean(practice),
+    practice: Array.isArray(lesson.exercises) && lesson.exercises.length > 0,
     create: Boolean(stageData?.createTask),
     test: Boolean(stageData?.assessmentExercises?.length),
     review: vocabulary.length > 0 || Boolean(practice),
