@@ -4,7 +4,8 @@ import { exerciseAttempts, mistakes, progress } from '../schema.js';
 import { ensureUser } from '../lib/user.js';
 import { LESSONS, isLessonUnlocked } from '../lib/content.js';
 import { evaluateCreate, evaluateAssessment, getAssessmentIds } from '../lib/assessment.js';
-import { calculateMasteryResult, reviewInterval } from '../lib/lessonFlow.js';
+import { calculateMasteryResult } from '../lib/lessonFlow.js';
+import { reviewInterval } from '../lib/learningEngine.js';
 
 export default async function (input = {}, ctx) {
   const user = await ensureUser(ctx.initData && ctx.initData.user);
