@@ -50,6 +50,15 @@ const STAGES = {
   },
 };
 
+const CREATE_RULES = {
+  'a1-sentence-basics': /^(i|you|we|they|he|she) (drink|read|eat|play|like|use|have|watch|study|work|speak) [a-z]+(?: [a-z]+){0,3}[.!?]?$/i,
+  'a1-present-simple': /^(i|you|we|they|he|she) (work|study|read|drink|play|watch|like|use|go|have)(s|es)? (?:every day|at home|english|here|tea|coffee|books|music|to school)[.!?]?$/i,
+  'a1-negatives-questions': /^(do you|does he|does she|i do not|i don't|he does not|she does not) (like|work|study|drink|play|watch|use|have) [a-z]+[.!?]?$/i,
+  'a1-everyday-objects': /^(this is my|i have a|i use my|my) [a-z]+(?: [a-z]+){0,3}[.!?]?$/i,
+  'a1-family-possessions': /^(this is my|my|his|her) (mother|father|brother|sister|family|bag|phone|book)(?: is [a-z]+)?[.!?]?$/i,
+  'a1-home-and-places': /^(the [a-z]+ is (in|on|under|next to) the [a-z]+|there is a [a-z]+ in the [a-z]+|there are [a-z]+ [a-z]+)[.!?]?$/i,
+};
+
 const normalize = (value) => String(value ?? '').normalize('NFKC').toLowerCase()
   .replace(/[’‘]/g, "'").replace(/[.!?,;:]/g, '').replace(/\s+/g, ' ').trim();
 
@@ -65,7 +74,8 @@ export function getLessonStageData(lessonId) {
 export function evaluateCreate(lessonId, answer) {
   const task = STAGES[lessonId]?.createTask;
   if (!task) return { available: false, correct: false };
-  const correct = task.acceptedAnswers.some((value) => normalize(value) === normalize(answer));
+  const correct = task.acceptedAnswers.some((value) => normalize(value) === normalize(answer))
+    || Boolean(CREATE_RULES[lessonId]?.test(String(answer || '').trim()));
   return { available: true, correct, expectedAnswer: task.acceptedAnswers[0] };
 }
 
