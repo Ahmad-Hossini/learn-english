@@ -74,7 +74,7 @@ export default function App(){
      </div>
      <div className="home-daily-goal"><span className="home-goal-icon">✦</span><span><b>{lang==='fa'?'هدف روزانه تو':'YOUR DAILY GOAL'}</b><small>{lang==='fa'?'روزانه '+goal+' دقیقه تمرین کن':'Practice '+goal+' minutes a day'}</small></span><button onClick={()=>setTab('profile')}>{lang==='fa'?'تنظیم':'Edit'}</button></div>
      <button className="home-path-link" onClick={()=>setTab('learn')}>{lang==='fa'?'مشاهده همه درس‌ها':'Explore all lessons'} <span>→</span></button>
-    </section>
+    </section>}
    {tab==='learn'&&<LearningPath level={level} availableLevels={availableLevels} lessons={lessons} completed={completed} lang={lang} onChangeLevel={changeLevel} onOpenLesson={openLesson}/>}
    {tab==='lesson'&&lesson&&<section>
     <button className="back" onClick={()=>setTab('learn')}>← {t.back}</button>
