@@ -44,28 +44,38 @@ export const LESSONS = [
 
   {
     id: 'pre-a1-alphabet-sounds', level: 'PRE-A1', order: 1, title: 'Learn the English alphabet',
-    titleFa: 'الفبای انگلیسی را یاد بگیر', description: 'Recognise the 26 letters and practise their names and first words.', descriptionFa: '۲۶ حرف انگلیسی را بشناس و نام آن‌ها و چند واژه ساده را تمرین کن.',
-    duration: 8, pattern: 'Letter name + first word', patternFa: 'نام حرف + واژه نمونه',
-    explanation: 'English has 26 letters. Learn their names in small groups. A letter name is not always the same as the sound it makes inside a word. Listen, repeat, and notice the first sound in each example.', explanationFa: 'الفبای انگلیسی ۲۶ حرف دارد. نام حروف را در گروه‌های کوچک یاد بگیر. نام یک حرف همیشه با صدایی که داخل کلمه می‌سازد یکسان نیست. گوش بده، تکرار کن و به صدای آغازین هر واژه توجه کن.',
+    titleFa: 'الفبای انگلیسی و آشنایی با صداها',
+    description: 'Learn all 26 letter names, identify vowels and consonants, and connect letters to simple words.',
+    descriptionFa: 'در این درس هر ۲۶ حرف انگلیسی را می‌شناسی، حروف صدادار و بی‌صدا را جدا می‌کنی و با صدای آغازین چند واژه ساده آشنا می‌شوی.',
+    duration: 15, pattern: '26 letters · 5 vowels · 21 consonants',
+    patternFa: '۲۶ حرف انگلیسی = ۵ حرف صدادار + ۲۱ حرف بی‌صدا',
+    explanation: 'The English alphabet has 26 letters. Five letters are called vowels: A, E, I, O and U. The other 21 letters are consonants. A letter has a name, but its sound can change inside different words. First learn the letter names; then listen to the example words. Do not worry about mastering every English sound in this first lesson.',
+    explanationFa: 'الفبای انگلیسی ۲۶ حرف دارد. پنج حرف A، E، I، O و U صدادار نامیده می‌شوند. ۲۱ حرف دیگر بی‌صدا هستند. هر حرف یک نام دارد، اما صدایی که در کلمه تولید می‌کند ممکن است تغییر کند. در این درس اول نام حروف را یاد بگیر و بعد به واژه‌های نمونه گوش بده. لازم نیست همه صداهای زبان انگلیسی را همین حالا کامل یاد بگیری.',
     examples: [
-      { en: 'A, B, C, D, E.', fa: 'اِی، بی، سی، دی، ای.', pronunciationFa: 'اِی، بی، سی، دی، ای' },
-      { en: 'F, G, H, I, J.', fa: 'اِف، جی، اِیچ، آی، جِی.', pronunciationFa: 'اِف، جی، اِیچ، آی، جِی' },
-      { en: 'K, L, M, N, O.', fa: 'کِی، اِل، اِم، اِن، اُو.', pronunciationFa: 'کِی، اِل، اِم، اِن، اُو' },
-      { en: 'P, Q, R, S, T.', fa: 'پی، کیو، آر، اِس، تی.', pronunciationFa: 'پی، کیو، آر، اِس، تی' },
-      { en: 'U, V, W, X, Y, Z.', fa: 'یو، وی، دابِل‌یو، اِکس، وای، زِد.', pronunciationFa: 'یو، وی، دابِل‌یو، اِکس، وای، زِد' },
-      { en: 'A is for apple.', fa: 'A برای کلمه سیب است.', pronunciationFa: 'اِی ایز فور اَپِل' }
+      { en: 'A, B, C, D, E', fa: 'اِی، بی، سی، دی، ای', pronunciationFa: 'اِی · بی · سی · دی · ای' },
+      { en: 'F, G, H, I, J', fa: 'اِف، جی، اِیچ، آی، جِی', pronunciationFa: 'اِف · جی · اِیچ · آی · جِی' },
+      { en: 'K, L, M, N, O', fa: 'کِی، اِل، اِم، اِن، اُو', pronunciationFa: 'کِی · اِل · اِم · اِن · اُو' },
+      { en: 'P, Q, R, S, T', fa: 'پی، کیو، آر، اِس، تی', pronunciationFa: 'پی · کیو · آر · اِس · تی' },
+      { en: 'U, V, W, X, Y, Z', fa: 'یو، وی، دابِل‌یو، اِکس، وای، زِد', pronunciationFa: 'یو · وی · دابِل‌یو · اِکس · وای · زِد' },
+      { en: 'A, E, I, O, U are vowels.', fa: 'حروف A، E، I، O و U صدادار هستند.', pronunciationFa: 'اِی، ای، آی، اُو، یو آر واوِلز' },
+      { en: 'B, C, D are consonants.', fa: 'حروف B، C و D بی‌صدا هستند.', pronunciationFa: 'بی، سی، دی آر کانسِنِنتس' },
+      { en: 'A is for apple.', fa: 'A حرف آغازین واژه apple به معنی سیب است.', pronunciationFa: 'اِی ایز فور اَپِل' },
+      { en: 'B is for book.', fa: 'B حرف آغازین واژه book به معنی کتاب است.', pronunciationFa: 'بی ایز فور بوک' },
+      { en: 'C is for cat.', fa: 'C حرف آغازین واژه cat به معنی گربه است.', pronunciationFa: 'سی ایز فور کَت' }
     ],
     vocabulary: [
       { word: 'apple', meaning: 'سیب', example: 'A is for apple.', examplePronunciationFa: 'اِی ایز فور اَپِل' },
-      { word: 'book', meaning: 'کتاب', example: 'This is a book.', examplePronunciationFa: 'ذیس ایز اَ بوک' },
-      { word: 'cat', meaning: 'گربه', example: 'I see a cat.', examplePronunciationFa: 'آی سی اَ کَت' },
-      { word: 'dog', meaning: 'سگ', example: 'The dog is big.', examplePronunciationFa: 'ذِ داگ ایز بیگ' },
-      { word: 'egg', meaning: 'تخم‌مرغ', example: 'This is an egg.', examplePronunciationFa: 'ذیس ایز اَن اِگ' }
+      { word: 'book', meaning: 'کتاب', example: 'B is for book.', examplePronunciationFa: 'بی ایز فور بوک' },
+      { word: 'cat', meaning: 'گربه', example: 'C is for cat.', examplePronunciationFa: 'سی ایز فور کَت' },
+      { word: 'dog', meaning: 'سگ', example: 'D is for dog.', examplePronunciationFa: 'دی ایز فور داگ' },
+      { word: 'egg', meaning: 'تخم‌مرغ', example: 'E is for egg.', examplePronunciationFa: 'ای ایز فور اِگ' }
     ],
     exercises: [
-      { id: 'pre-a1-al-01', type: 'choice', prompt: 'Which letter comes after B?', instructionFa: 'کدام حرف بعد از B می‌آید؟', options: [{ value: 'A', label: 'A' }, { value: 'C', label: 'C' }, { value: 'D', label: 'D' }], acceptedAnswers: ['C'], explanation: 'The alphabet order is A, B, C, D.' },
-      { id: 'pre-a1-al-02', type: 'fill', prompt: 'Spell CAT: C - A - ___.', instructionFa: 'حرف آخر کلمه CAT را بنویس.', acceptedAnswers: ['T'], explanation: 'CAT is spelled C - A - T.' },
-      { id: 'pre-a1-al-03', type: 'word_order', prompt: 'Put the words in the correct order.', instructionFa: 'کلمات را به ترتیب درست بچین.', words: ['apple.', 'is', 'A', 'for'], acceptedAnswers: ['A is for apple.'], explanation: 'A is for apple. is a simple way to connect a letter with a word.' }
+      { id: 'pre-a1-al-01', type: 'choice', prompt: 'Which letter comes after B?', instructionFa: 'کدام حرف در الفبای انگلیسی بعد از B می‌آید؟', options: [{ value: 'A', label: 'A' }, { value: 'C', label: 'C' }, { value: 'D', label: 'D' }], acceptedAnswers: ['C'], explanation: 'The alphabet order is A, B, C, D.' },
+      { id: 'pre-a1-al-02', type: 'fill', prompt: 'Spell CAT: C - A - ___.', instructionFa: 'کلمه CAT را حرف‌به‌حرف بخوان. حرف آخر چیست؟', acceptedAnswers: ['T'], explanation: 'CAT is spelled C - A - T.' },
+      { id: 'pre-a1-al-03', type: 'word_order', prompt: 'Put the words in the correct order.', instructionFa: 'کلمه‌ها را مرتب کن تا جمله درست ساخته شود.', words: ['apple.', 'is', 'A', 'for'], acceptedAnswers: ['A is for apple.'], explanation: 'A is for apple connects the letter A with the word apple.' },
+      { id: 'pre-a1-al-04', type: 'choice', prompt: 'Which group contains only vowels?', instructionFa: 'کدام گروه فقط از حروف صدادار تشکیل شده است؟', options: [{ value: 'A, E, I, O, U', label: 'A, E, I, O, U' }, { value: 'B, C, D, F, G', label: 'B, C, D, F, G' }, { value: 'A, B, C, D, E', label: 'A, B, C, D, E' }], acceptedAnswers: ['A, E, I, O, U'], explanation: 'The five vowel letters are A, E, I, O and U.' },
+      { id: 'pre-a1-al-05', type: 'choice', prompt: 'What is the first letter of the word DOG?', instructionFa: 'اولین حرف کلمه DOG کدام است؟', options: [{ value: 'B', label: 'B' }, { value: 'D', label: 'D' }, { value: 'G', label: 'G' }], acceptedAnswers: ['D'], explanation: 'DOG starts with the letter D.' }
     ]
   },
   {
