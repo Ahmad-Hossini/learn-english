@@ -237,3 +237,17 @@
   .nav button span { font-size: 21px; }
   .nav button small { font-size: 9px; }
 }
+
+
+/* Distinct, colorful navigation identities inspired by Telegram's clear settings icons */
+.nav button:nth-child(1) span{color:#1685e8;background:#e2efff}
+.nav button:nth-child(2) span{color:#079b83;background:#dcf7f0}
+.nav button:nth-child(3) span{color:#df861b;background:#fff0d9}
+.nav button:nth-child(4) span{color:#9856d8;background:#f0e3ff}
+.nav button span{width:39px;height:36px;display:grid;place-items:center;border-radius:12px}
+.nav button.active span{filter:saturate(1.12);box-shadow:inset 0 0 0 1px currentColor}
+:root[data-theme="dark"] .nav button:nth-child(1) span{background:#203958}
+:root[data-theme="dark"] .nav button:nth-child(2) span{background:#174238}
+:root[data-theme="dark"] .nav button:nth-child(3) span{background:#49351e}
+:root[data-theme="dark"] .nav button:nth-child(4) span{background:#3c2b50}
+@media(prefers-color-scheme:dark){:root[data-theme="auto"] .nav button:nth-child(1) span{background:#203958}:root[data-theme="auto"] .nav button:nth-child(2) span{background:#174238}:root[data-theme="auto"] .nav button:nth-child(3) span{background:#49351e}:root[data-theme="auto"] .nav button:nth-child(4) span{background:#3c2b50}}
