@@ -57,16 +57,24 @@ export default function App(){
   {error&&<div className="notice">{error}</div>}
   <main>
    {tab==='onboarding'&&<section className="onboarding"><div className="onboarding-mark">L</div><small className="eyebrow">{t.firstSteps}</small><h1>{t.welcomeTitle}</h1><p className="muted">{t.welcomeDescription}</p><div className="onboarding-panel"><h2>{t.chooseStartingLevel}</h2><p>{t.levelChoiceHint}</p>{availableLevels.map(value=><button type="button" key={value} className={'level-choice '+(onboardingLevel===value?'selected':'')} onClick={()=>setOnboardingLevel(value)}><span className="level-choice-check">{onboardingLevel===value?'✓':''}</span><span className="grow"><b>{levelLabel(value)}</b><small>{value==='PRE-A1'?t.preA1Available:value==='A1'?t.a1Available:t.levelAvailable}</small></span></button>)}</div><div className="onboarding-note"><b>{t.placementTitle}</b><p>{t.placementDescription}</p></div><button className="primary" disabled={busy} onClick={finishOnboarding}>{busy?t.checking:t.startLearning} →</button></section>}
-    {tab==='home'&&<section>
-     <div className="hero"><span>{t.today}</span><h1>{t.hello}</h1><p>{t.tagline}</p></div>
+    {tab==='home'&&<section className="home-screen">
+     <div className="home-welcome"><small>{lang==='fa'?'خوش آمدی':'WELCOME BACK'}</small><h1>{lang==='fa'?'امروز کمی انگلیسی یاد بگیریم':'Ready for a little English?'}</h1><p>{lang==='fa'?'هر روز یک قدم کوچک؛ همین کافی است.':'One small step every day is enough.'}</p></div>
      {nextLesson
-       ? <button className="featured" onClick={()=>openLesson(nextLesson)}>
-          <span className="book">Aa</span>
-          <span className="grow"><small>{t.lesson} {nextLesson.order} · {nextLesson.duration} {t.mins}</small><b>{nextLesson.title}</b><em>{nextLesson.description}</em></span>
-          <i>→</i>
-         </button>
-       : <p className="muted">{t.noLessons}</p>}
-    </section>}
+       ? <button className="home-next-lesson" onClick={()=>openLesson(nextLesson)}>
+          <span className="home-next-top"><small>{lang==='fa'?'ادامه مسیر یادگیری':'CONTINUE LEARNING'}</small><b>{levelLabel(level)}</b></span>
+          <strong>{lang==='fa'?(nextLesson.titleFa||nextLesson.title):nextLesson.title}</strong>
+          <span className="home-next-description">{lang==='fa'?(nextLesson.descriptionFa||nextLesson.description):nextLesson.description}</span>
+          <span className="home-next-footer"><span>{lang==='fa'?'درس':'LESSON'} {nextLesson.order} · {nextLesson.duration} {t.mins}</span><span className="home-next-action">{lang==='fa'?'شروع درس':'Start lesson'} →</span></span>
+        </button>
+       : <div className="home-empty"><b>{t.noLessons}</b><button className="primary" onClick={()=>setTab('learn')}>{lang==='fa'?'دیدن مسیر یادگیری':'View learning path'}</button></div>}
+     <div className="home-progress">
+       <div className="home-progress-heading"><b>{lang==='fa'?'پیشرفت دوره':'COURSE PROGRESS'}</b><span>{completed.size} / {lessons.length}</span></div>
+       <div className="home-progress-track"><span style={{width:(Math.min(100,(completed.size/Math.max(lessons.length,1))*100))+'%'}}/></div>
+       <p>{lang==='fa'?'درس‌های تکمیل‌شده':'Lessons completed'}</p>
+     </div>
+     <div className="home-daily-goal"><span className="home-goal-icon">✦</span><span><b>{lang==='fa'?'هدف روزانه تو':'YOUR DAILY GOAL'}</b><small>{lang==='fa'?'روزانه '+goal+' دقیقه تمرین کن':'Practice '+goal+' minutes a day'}</small></span><button onClick={()=>setTab('profile')}>{lang==='fa'?'تنظیم':'Edit'}</button></div>
+     <button className="home-path-link" onClick={()=>setTab('learn')}>{lang==='fa'?'مشاهده همه درس‌ها':'Explore all lessons'} <span>→</span></button>
+    </section>
    {tab==='learn'&&<LearningPath level={level} availableLevels={availableLevels} lessons={lessons} completed={completed} lang={lang} onChangeLevel={changeLevel} onOpenLesson={openLesson}/>}
    {tab==='lesson'&&lesson&&<section>
     <button className="back" onClick={()=>setTab('learn')}>← {t.back}</button>
