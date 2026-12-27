@@ -64,7 +64,7 @@ export default function LessonStageFlow({
         <small className="lesson-stage-eyebrow">{fa ? '۲. در مثال‌ها ببین' : '02 · EXAMPLES'}</small>
         <h2>{fa ? 'مثال‌های کاربردی' : 'Examples in context'}</h2>
         {examples.map((item, index) => <article className="lesson-example" key={index}>
-          <div><b dir="ltr">{item.en}</b>{item.fa && <p>{item.fa}</p>}{item.pronunciationFa && <small>{item.pronunciationFa}</small>}</div>
+          <div><b dir="ltr">{item.en}</b>{item.fa && <p>{item.fa}</p>}{item.pronunciationFa && <small className="lesson-pronunciation" dir="rtl">{item.pronunciationFa}</small>}</div>
           <AudioButton text={item.en} label={fa ? 'گوش کن' : 'Listen'}/>
         </article>)}
       </section>}

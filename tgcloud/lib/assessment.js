@@ -1,5 +1,15 @@
 // Server-only assessment catalogue. Never expose acceptedAnswers to clients.
 const STAGES = {
+  'pre-a1-alphabet-sounds': {
+    createTask: { prompt: 'Write the English alphabet from A to Z in the correct order.', instructionFa: 'حروف الفبای انگلیسی را از A تا Z به ترتیب درست بنویس. می‌توانی بین حروف فاصله یا خط تیره بگذاری.', acceptedAnswers: ['ABCDEFGHIJKLMNOPQRSTUVWXYZ'] },
+    assessmentExercises: [
+      { id: 'al-t1', prompt: 'How many letters are in the English alphabet?', options: ['24', '26', '28'], acceptedAnswers: ['26'] },
+      { id: 'al-t2', prompt: 'Which set contains the five vowel letters?', options: ['A, E, I, O, U', 'B, C, D, F, G', 'A, B, C, D, E'], acceptedAnswers: ['A, E, I, O, U'] },
+      { id: 'al-t3', prompt: 'Which letter comes before M?', options: ['L', 'N', 'O'], acceptedAnswers: ['L'] },
+      { id: 'al-t4', prompt: 'Which letter does the word APPLE start with?', options: ['A', 'E', 'P'], acceptedAnswers: ['A'] },
+      { id: 'al-t5', prompt: 'Which word starts with the letter B?', options: ['Cat', 'Book', 'Dog'], acceptedAnswers: ['Book'] },
+    ],
+  },
   'a1-sentence-basics': {
     createTask: { prompt: 'Write an original sentence using Subject + Verb + Object. Use a different verb or object from the examples.', instructionFa: 'با ساختار فاعل + فعل + مفعول، یک جمله تازه بنویس.', acceptedAnswers: ['I eat an apple.', 'I read a book.', 'I drink milk.', 'We play football.', 'They like music.'] },
     assessmentExercises: [
@@ -74,7 +84,9 @@ export function getLessonStageData(lessonId) {
 export function evaluateCreate(lessonId, answer) {
   const task = STAGES[lessonId]?.createTask;
   if (!task) return { available: false, correct: false };
-  const correct = task.acceptedAnswers.some((value) => normalize(value) === normalize(answer))
+  const alphabetAnswer = String(answer || '').toUpperCase().replace(/[^A-Z]/g, '');
+  const alphabetCorrect = lessonId === 'pre-a1-alphabet-sounds' && alphabetAnswer === 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const correct = alphabetCorrect || task.acceptedAnswers.some((value) => normalize(value) === normalize(answer))
     || Boolean(CREATE_RULES[lessonId]?.test(String(answer || '').trim()));
   return { available: true, correct, expectedAnswer: task.acceptedAnswers[0] };
 }
