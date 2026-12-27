@@ -1,16 +1,9 @@
 import './LearningPath.css';
 
-const tracks = [
-  { id: 'beginner', titleFa: 'مبتدی', titleEn: 'Beginner', descriptionFa: 'از الفبا و تلفظ تا مکالمه‌های ضروری روزمره.', descriptionEn: 'From alphabet and pronunciation to essential daily conversations.', levels: ['PRE-A1', 'A1'], status: 'active', icon: '🌱' },
-  { id: 'intermediate', titleFa: 'متوسط', titleEn: 'Intermediate', descriptionFa: 'مکالمه مستقل، سفر، کار و توضیح تجربه‌ها.', descriptionEn: 'Independent conversations, travel, work and sharing experiences.', levels: ['A2', 'B1'], status: 'planned', icon: '🚀' },
-  { id: 'advanced', titleFa: 'پیشرفته', titleEn: 'Advanced', descriptionFa: 'بحث، مذاکره، ارائه و ارتباط حرفه‌ای.', descriptionEn: 'Discussion, negotiation, presentations and professional communication.', levels: ['B2', 'C1', 'C2'], status: 'planned', icon: '🏆' }
-];
+const AVAILABLE_COURSE_LEVELS = ['PRE-A1', 'A1'];
 
 export default function LearningPath({ level, availableLevels = [], lessons = [], completed = new Set(), onChangeLevel, onOpenLesson, lang = 'fa' }) {
   const fa = lang === 'fa';
-  const activeTrack = tracks.find(track => track.levels.includes(level))?.id || 'beginner';
-  const trackTitle = track => fa ? track.titleFa : track.titleEn;
-  const trackDescription = track => fa ? track.descriptionFa : track.descriptionEn;
 
   return (
     <section className="learning-path">
@@ -23,7 +16,7 @@ export default function LearningPath({ level, availableLevels = [], lessons = []
       {availableLevels.length > 1 && <div className="learning-current-level">
         <b>{fa ? 'سطح' : 'Level'}</b>
         <div className="learning-level-options">
-          {tracks[0].levels.filter(item => availableLevels.includes(item)).map(item => (
+          {AVAILABLE_COURSE_LEVELS.filter(item => availableLevels.includes(item)).map(item => (
             <button type="button" key={item} className={level === item ? 'active' : ''} onClick={() => onChangeLevel(item)}>{item === 'PRE-A1' ? 'Pre-A1' : item}</button>
           ))}
         </div>
