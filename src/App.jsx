@@ -57,7 +57,16 @@ export default function App(){
   {error&&<div className="notice">{error}</div>}
   <main>
    {tab==='onboarding'&&<section className="onboarding"><div className="onboarding-mark">L</div><small className="eyebrow">{t.firstSteps}</small><h1>{t.welcomeTitle}</h1><p className="muted">{t.welcomeDescription}</p><div className="onboarding-panel"><h2>{t.chooseStartingLevel}</h2><p>{t.levelChoiceHint}</p>{availableLevels.map(value=><button type="button" key={value} className={'level-choice '+(onboardingLevel===value?'selected':'')} onClick={()=>setOnboardingLevel(value)}><span className="level-choice-check">{onboardingLevel===value?'✓':''}</span><span className="grow"><b>{levelLabel(value)}</b><small>{value==='PRE-A1'?t.preA1Available:value==='A1'?t.a1Available:t.levelAvailable}</small></span></button>)}</div><div className="onboarding-note"><b>{t.placementTitle}</b><p>{t.placementDescription}</p></div><button className="primary" disabled={busy} onClick={finishOnboarding}>{busy?t.checking:t.startLearning} →</button></section>}
-   {tab==='home'&&<section><div className="hero"><span>{t.today}</span><h1>{t.hello}</h1><p>{t.tagline}</p></div>{dashboard&&dashboard.learningPlan?<div className="plan-card"><h2>{dashboard.learningPlan.action==='review'?t.reviewDue:dashboard.learningPlan.action==='complete'?t.courseComplete:(dashboard.learningPlan.nextLesson&&dashboard.learningPlan.nextLesson.title)||t.continue}</h2><p>{dashboard.learningPlan.action==='review'?t.reviewDueDescription.replace('{count}',String(dashboard.learningPlan.dueReviewCount)):dashboard.learningPlan.action==='complete'?t.courseCompleteDescription:t.nextLessonPlanDescription}</p><button className="primary" onClick={()=>{if(dashboard.learningPlan.action==='review')setTab('review');else if(nextLesson)openLesson(nextLesson);else setTab('learn');}}>{dashboard.learningPlan.action==='review'?t.startReview:dashboard.learningPlan.action==='complete'?t.learn:t.continue} →</button></div>:nextLesson?<button className="featured" onClick={()=>openLesson(nextLesson)}><span className="book">Aa</span><span className="grow"><small>{t.lesson} {nextLesson.order} · {nextLesson.duration} {t.mins}</small><b>{nextLesson.title}</b><em>{nextLesson.description}</em></span><i>→</i></button>:<p className="muted">{t.noLessons}</p>}</section>
+    {tab==='home'&&<section>
+     <div className="hero"><span>{t.today}</span><h1>{t.hello}</h1><p>{t.tagline}</p></div>
+     {nextLesson
+       ? <button className="featured" onClick={()=>openLesson(nextLesson)}>
+          <span className="book">Aa</span>
+          <span className="grow"><small>{t.lesson} {nextLesson.order} · {nextLesson.duration} {t.mins}</small><b>{nextLesson.title}</b><em>{nextLesson.description}</em></span>
+          <i>→</i>
+         </button>
+       : <p className="muted">{t.noLessons}</p>}
+    </section>}
    {tab==='learn'&&<LearningPath level={level} availableLevels={availableLevels} lessons={lessons} completed={completed} lang={lang} onChangeLevel={changeLevel} onOpenLesson={openLesson}/>}
    {tab==='lesson'&&lesson&&<section>
     <button className="back" onClick={()=>setTab('learn')}>← {t.back}</button>
