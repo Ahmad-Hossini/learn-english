@@ -1,4 +1,5 @@
 import AudioButton from './AudioButton.jsx';
+import LessonMediaStrip from './LessonMediaStrip.jsx';
 import { getLessonSkillFocus } from '../lib/skillMap.js';
 import './LessonStageFlow.css';
 
@@ -63,6 +64,8 @@ export default function LessonStageFlow({
           </button>
         ))}
       </nav>
+
+      <LessonMediaStrip vocabulary={vocabulary} examples={examples} fa={fa}/> 
 
       {activeStage === 'learn' && <section className="lesson-stage-panel">
         <small className="lesson-stage-eyebrow">{fa ? 'یاد بگیر' : 'LEARN'}</small>
