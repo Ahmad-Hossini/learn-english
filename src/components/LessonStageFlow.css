@@ -3,6 +3,15 @@
 .lesson-flow-heading>small,.lesson-stage-eyebrow{color:var(--le-accent);font-size:10px;font-weight:850;letter-spacing:.06em}
 .lesson-flow-heading h1{margin:7px 0;font-size:22px;line-height:1.4}
 .lesson-flow-heading p,.lesson-stage-panel>p{margin:0;color:var(--le-muted);font-size:13px;line-height:1.85}
+.lesson-skill-focus{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:11px;border-top:1px solid var(--le-line)}
+.lesson-skill-focus>span{width:100%;color:var(--le-muted);font-size:9px;font-weight:800;letter-spacing:.04em}
+.lesson-skill-focus em{padding:4px 8px;border-radius:8px;color:var(--le-accent);background:var(--le-soft);font-size:10px;font-style:normal;font-weight:750}
+.lesson-stage-progress{display:grid;gap:7px;padding:0 2px}
+.lesson-stage-progress>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lesson-stage-progress small{color:var(--le-muted);font-size:10px;font-weight:750}
+.lesson-stage-progress b{font-size:11px}
+.lesson-stage-progress-track{height:5px;overflow:hidden;border-radius:99px;background:var(--le-soft)}
+.lesson-stage-progress-track span{display:block;height:100%;border-radius:inherit;background:var(--le-accent);transition:width .2s ease}
 .lesson-stage-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 5px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .lesson-stage-tabs::-webkit-scrollbar{display:none}
 .lesson-stage-tabs button{min-width:max-content;min-height:36px;padding:7px 11px;border:1px solid var(--le-line);border-radius:999px;color:var(--le-muted);background:var(--le-surface)}
