@@ -45,13 +45,13 @@ export const LESSONS = [
 
   {
     id: 'pre-a1-alphabet-sounds', level: 'PRE-A1', order: 1, title: 'Learn the English alphabet',
-    titleFa: 'الفبای انگلیسی و آشنایی با صداها',
-    description: 'Learn all 26 letter names, identify vowels and consonants, and connect letters to simple words.',
-    descriptionFa: 'در این درس هر ۲۶ حرف انگلیسی را می‌شناسی، حروف صدادار و بی‌صدا را جدا می‌کنی و با صدای آغازین چند واژه ساده آشنا می‌شوی.',
-    duration: 15, pattern: '26 letters · 5 vowels · 21 consonants',
+    titleFa: 'الفبای انگلیسی: شکل، نام و صدای حروف',
+    description: 'Recognise all 26 uppercase and lowercase letters, learn their names, identify the five vowel letters, and hear a clear example sound for each letter.',
+    descriptionFa: 'شکل بزرگ و کوچک هر ۲۶ حرف را بشناس، نام هر حرف را بشنو، پنج حرف صدادار را جدا کن و صدای نمونه هر حرف را در یک کلمه تصویری یاد بگیر.',
+    duration: 20, pattern: '26 letters · 5 vowels · 21 consonants',
     patternFa: '۲۶ حرف انگلیسی = ۵ حرف صدادار + ۲۱ حرف بی‌صدا',
     explanation: 'The English alphabet has 26 letters. Five letters are called vowels: A, E, I, O and U. The other 21 letters are consonants. A letter has a name, but its sound can change inside different words. First learn the letter names; then listen to the example words. Do not worry about mastering every English sound in this first lesson.',
-    explanationFa: 'الفبای انگلیسی ۲۶ حرف دارد. پنج حرف A، E، I، O و U صدادار نامیده می‌شوند. ۲۱ حرف دیگر بی‌صدا هستند. هر حرف یک نام دارد، اما صدایی که در کلمه تولید می‌کند ممکن است تغییر کند. در این درس اول نام حروف را یاد بگیر و بعد به واژه‌های نمونه گوش بده. لازم نیست همه صداهای زبان انگلیسی را همین حالا کامل یاد بگیری.',
+    explanationFa: 'هدف این مرحله: بتوانی ۲۶ حرف بزرگ و کوچک را تشخیص بدهی، نام حروف را بشنوی و تکرار کنی، پنج حرف صدادار A، E، I، O، U را پیدا کنی و صدای آغازین یا نمونه هر حرف را در یک کلمه بشناسی. هر حرف یک نام دارد؛ اما صدای آن در کلمه ممکن است تغییر کند. این درس فقط شروع آشنایی با صداهاست و همه الگوهای آوایی انگلیسی در درس‌های بعدی آموزش داده می‌شوند.',
     examples: [
       { en: 'A, B, C, D, E', fa: 'اِی، بی، سی، دی، ای', pronunciationFa: 'اِی · بی · سی · دی · ای' },
       { en: 'F, G, H, I, J', fa: 'اِف، جی، اِیچ، آی، جِی', pronunciationFa: 'اِف · جی · اِیچ · آی · جِی' },
