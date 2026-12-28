@@ -91,32 +91,22 @@ export default async function (input = {}, ctx) {
     attempts.filter((row) => row.correct).map((row) => row.exerciseId),
     lesson.exercises.map((item) => item.id),
   );
-  const { completed, score } = lessonProgress;
+  const { score } = lessonProgress;
+  // Guided practice records a score but does not complete the lesson.
+  // Completion is granted only by submitLessonStage after Create + Test mastery.
 
   // Upsert against the existing unique key so concurrent submissions cannot
   // create duplicate progress rows or increment attempts from a stale read.
   await db.insert(progress).values({
-    userId: user.id, lessonId: lesson.id, completed, score, attempts: 1, completedAt: completed ? now : null, updatedAt: now,
+    userId: user.id, lessonId: lesson.id, completed: false, score, attempts: 1, completedAt: null, updatedAt: now,
   }).onConflictDoUpdate({
     target: [progress.userId, progress.lessonId],
     set: {
       // Recompute from attempts at write time; the pre-read may be stale.
-      completed: sql`CASE WHEN ${progress.completed} = 1 OR (
-        SELECT COUNT(DISTINCT exercise_id) FROM exercise_attempts
-        WHERE user_id = ${user.id} AND lesson_id = ${lesson.id} AND correct = 1
-      ) >= ${lesson.exercises.length} THEN 1 ELSE 0 END`,
       score: sql`MAX(${progress.score}, CAST(ROUND((
         SELECT COUNT(DISTINCT exercise_id) FROM exercise_attempts
         WHERE user_id = ${user.id} AND lesson_id = ${lesson.id} AND correct = 1
       ) * 100.0 / ${lesson.exercises.length}) AS INTEGER))`,
-      completedAt: sql`CASE
-        WHEN ${progress.completedAt} IS NOT NULL THEN ${progress.completedAt}
-        WHEN ${progress.completed} = 1 THEN NULL
-        WHEN (SELECT COUNT(DISTINCT exercise_id) FROM exercise_attempts
-          WHERE user_id = ${user.id} AND lesson_id = ${lesson.id} AND correct = 1
-        ) >= ${lesson.exercises.length} THEN ${now}
-        ELSE NULL
-      END`,
       attempts: sql`${progress.attempts} + 1`,
       updatedAt: now,
     },
