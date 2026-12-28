@@ -103,12 +103,10 @@ export default async function (input = {}, ctx) {
     target: [progress.userId, progress.lessonId],
     set: {
       // Recompute from attempts at write time; the pre-read may be stale.
-      completed: progress.completed,
       score: sql`MAX(${progress.score}, CAST(ROUND((
         SELECT COUNT(DISTINCT exercise_id) FROM exercise_attempts
         WHERE user_id = ${user.id} AND lesson_id = ${lesson.id} AND correct = 1
       ) * 100.0 / ${lesson.exercises.length}) AS INTEGER))`,
-      completedAt: progress.completedAt,
       attempts: sql`${progress.attempts} + 1`,
       updatedAt: now,
     },
