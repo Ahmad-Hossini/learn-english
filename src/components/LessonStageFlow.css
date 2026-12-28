@@ -36,3 +36,20 @@
 .lesson-pronunciation{display:inline-flex;align-items:center;align-self:start;margin-top:3px;padding:5px 9px;border:1px solid color-mix(in srgb,var(--le-gold-500) 35%,var(--le-line));border-radius:9px;color:var(--le-text)!important;background:var(--le-soft);font-size:13px!important;font-weight:850!important;line-height:1.8!important}
 .lesson-flow-rtl .lesson-stage-eyebrow{font-size:11px;letter-spacing:0}
 .lesson-flow-rtl .lesson-pattern{font-size:18px;line-height:1.9}
+
+
+/* Shared multimodal learning layer: present in every lesson stage. */
+.lesson-media-strip{padding:14px;border:1px solid var(--le-line);border-radius:17px;background:var(--le-surface)}
+.lesson-media-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
+.lesson-media-heading b{font-size:11px;letter-spacing:.04em;color:var(--le-accent)}
+.lesson-media-heading small{font-size:9px;color:var(--le-muted)}
+.lesson-media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.lesson-media-card{min-width:0;padding:11px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid var(--le-line);border-radius:13px;background:var(--le-bg);text-align:center}
+.lesson-media-visual{width:62px;height:58px;display:grid;place-items:center;border-radius:13px;background:var(--le-soft);font-size:34px}
+.lesson-media-card>b{font-size:13px;overflow-wrap:anywhere}
+.lesson-media-card>small{font-size:11px;color:var(--le-muted)}
+.lesson-media-card>em{font-size:11px;font-style:normal;font-weight:800;color:var(--le-accent);line-height:1.6}
+.lesson-media-card .audio-control{margin-top:2px}
+.lesson-media-card .audio-button{min-height:31px;padding:5px 8px;border-radius:9px;font-size:10px}
+.lesson-flow-rtl .lesson-media-heading{direction:rtl}
+@media(min-width:480px){.lesson-media-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
