@@ -12,7 +12,7 @@ function speak(text){
  window.speechSynthesis.speak(utterance); return true;
 }
 
-export default function AlphabetFoundation({ stage='learn', fa=true }){
+export default function AlphabetFoundation({ stage='learn', fa=true, practice=null }){
  const [selected,setSelected]=useState(LETTERS[0]);
  const [quizIndex,setQuizIndex]=useState(0);
  const [choice,setChoice]=useState('');
@@ -77,6 +77,7 @@ export default function AlphabetFoundation({ stage='learn', fa=true }){
    {checked&&<p className={choice===question.a?'alphabet-correct':'alphabet-wrong'}>{choice===question.a?(fa?'آفرین! پاسخ درست است.':'Correct! Well done.'):(fa?'هنوز درست نیست؛ دوباره تلاش کن.':'Not quite. Try again.')}</p>}
    <div className="alphabet-quiz-actions">{checked&&choice===question.a?<button type="button" className="alphabet-play" onClick={()=>{setQuizIndex(v=>v+1);setChoice('');setChecked(false);}}>{fa?'سؤال بعدی':'Next question'} →</button>:<button type="button" className="alphabet-play" disabled={!choice} onClick={()=>setChecked(true)}>{fa?'بررسی پاسخ':'Check answer'}</button>}</div>
   </div>}
+  {stage==='practice'&&practice&&<div className="alphabet-server-practice"><h3>{fa?'تمرین اصلی و ثبت نتیجه':'Scored lesson exercise'}</h3>{practice}</div>}
   {stage==='practice'&&practice&&<div className="alphabet-server-practice"><h3>{fa?'تمرین اصلی و ثبت نتیجه':'Scored lesson exercise'}</h3>{practice}</div>}
  </section>;
 }
