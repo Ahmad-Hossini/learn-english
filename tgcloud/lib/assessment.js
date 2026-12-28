@@ -59,7 +59,7 @@ const STAGES = {
     ],
   },
   'a1-objects-and-things': {
-    createTask: { prompt: 'Write a sentence about an object you use every day.', instructionFa: 'درباره وسیله‌ای که هر روز استفاده می‌کنی یک جمله بنویس.', acceptedAnswers: ['This is my phone.', 'I use my phone every day.', 'I have a book.', 'My bag is blue.'] },
+    createTask: { prompt: 'Write a sentence naming one object or several objects. Use an article or a demonstrative, not possessive words.', instructionFa: 'با a/an یا this/that/these/those یک یا چند وسیله را معرفی کن؛ در این تمرین از واژه‌های مالکیت مثل my و his استفاده نکن.', acceptedAnswers: ['This is a phone.', 'That is a book.', 'I have a book.', 'These are keys.', 'Those are chairs.'] },
     assessmentExercises: [
       { id: 'eo-t1', prompt: 'Complete: This is ___ umbrella.', options: ['a', 'an', 'the'], acceptedAnswers: ['an'] },
       { id: 'eo-t2', prompt: 'Choose the correct sentence.', options: ['I have a phone.', 'I has a phone.'], acceptedAnswers: ['I have a phone.'] },
