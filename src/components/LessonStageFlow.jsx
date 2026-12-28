@@ -69,7 +69,7 @@ export default function LessonStageFlow({
 
       {!isAlphabetLesson && <LessonMediaStrip vocabulary={vocabulary} examples={examples} fa={fa}/>} 
 
-      {isAlphabetLesson && ['learn','examples','listen','practice'].includes(activeStage) && <AlphabetFoundation stage={activeStage} fa={fa}/>}
+      {isAlphabetLesson && ['learn','examples','listen','practice'].includes(activeStage) && <AlphabetFoundation stage={activeStage} fa={fa} practice={practice}/>}
 
       {!isAlphabetLesson && activeStage === 'learn' && <section className="lesson-stage-panel">
         <small className="lesson-stage-eyebrow">{fa ? 'یاد بگیر' : 'LEARN'}</small>
