@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import './AlphabetFoundation.css';
 import { ALPHABET_LETTERS as LETTERS, getAlphabetAudioFallback } from '../lib/alphabet.js';
 
@@ -62,8 +62,8 @@ export default function AlphabetFoundation({ stage='learn', fa=true, practice=nu
      <h3>{selected.word} <small>({selected.meaning})</small></h3>
      <p>{fa?'نام حرف:':'Letter name:'} <b>{selected.name}</b></p>
      <p>{fa?'صدای آغازین این کلمه:':'First sound in this word:'} <b dir="ltr">{selected.sound}</b></p>
-     <button type="button" className="alphabet-play" onClick={()=>play(selected.letter,'letter')>▶ {fa?'شنیدن نام حرف':'Hear letter name'}</button>
-     <button type="button" className="alphabet-play secondary" onClick={()=>play(selected.word,'word')>▶ {fa?'شنیدن کلمه نمونه':'Hear example word'}</button>
+     <button type="button" className="alphabet-play" onClick={()=>play(selected.letter,'letter')}>▶ {fa?'شنیدن نام حرف':'Hear letter name'}</button>
+     <button type="button" className="alphabet-play secondary" onClick={()=>play(selected.word,'word')}>▶ {fa?'شنیدن کلمه نمونه':'Hear example word'}</button>
     </div>
     <div className="alphabet-picture" aria-label={selected.meaning}>{selected.visual}</div>
    </div>
@@ -86,7 +86,7 @@ export default function AlphabetFoundation({ stage='learn', fa=true, practice=nu
   {stage==='listen'&&<div className="alphabet-listen">
    <h3>{fa?'گوش کن و تشخیص بده':'Listen and identify'}</h3>
    <p>{fa?'نام هر حرف را پخش کن، سپس همان حرف را در جدول پیدا کن.':'Play a letter name, then find that letter in the grid.'}</p>
-   <div className="alphabet-listen-current"><strong>{selected.letter}</strong><button type="button" className="alphabet-play" onClick={()=>play(selected.letter)}>▶ {fa?'پخش نام حرف':'Play letter name'}</button></div>
+   <div className="alphabet-listen-current"><strong>{selected.letter}</strong><button type="button" className="alphabet-play" onClick={()=>play(selected.letter,'letter')}>▶ {fa?'پخش نام حرف':'Play letter name'}</button></div>
    {audioMessage&&<p className="alphabet-hint" role="status">{audioMessage}</p>}
    <div className="alphabet-grid compact">{LETTERS.map(item=><button type="button" key={item.letter} className={'alphabet-tile'+(selected.letter===item.letter?' active':'')} onClick={()=>setSelected(item)}><b>{item.letter}</b></button>)}</div>
    <p className="alphabet-hint">{fa?'پس از شنیدن، روی حرف درست بزن. برای تمرین بیشتر چند بار پخش کن.':'After listening, tap the matching letter. Replay as often as you need.'}</p>
