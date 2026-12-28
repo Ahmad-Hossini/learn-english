@@ -21,14 +21,14 @@ test('the five English vowel letters are explicitly identified', () => {
   assert.deepEqual(ALPHABET_LETTERS.filter(item => item.vowel).map(item => item.letter), ['A','E','I','O','U']);
 });
 
-test('recorded alphabet fallback maps every letter to an existing alphabet audio group', () => {
+test('recorded alphabet fallback maps every letter to its own individual audio file', () => {
   for (const letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
-    assert.ok(getAlphabetAudioFallback(letter)?.endsWith('.wav'));
+    assert.equal(getAlphabetAudioFallback(letter), `alphabet-letter-${letter.toLowerCase()}.wav`);
   }
 });
 
 test('recorded word examples use the individual A-E clips when available', () => {
   assert.equal(getAlphabetAudioFallback('A', 'word'), 'a-is-for-apple.wav');
   assert.equal(getAlphabetAudioFallback('E', 'word'), 'e-is-for-egg.wav');
-  assert.equal(getAlphabetAudioFallback('Z', 'word'), 'u-v-w-x-y-z.wav');
+  assert.equal(getAlphabetAudioFallback('Z', 'word'), null);
 });
