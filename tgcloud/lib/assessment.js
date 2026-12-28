@@ -10,6 +10,30 @@ const STAGES = {
       { id: 'al-t5', prompt: 'Which word starts with the letter B?', options: ['Cat', 'Book', 'Dog'], acceptedAnswers: ['Book'] },
     ],
   },
+  'pre-a1-greetings': {
+    createTask: { prompt: 'Write a greeting and ask someone how they are.', instructionFa: 'یک سلام انگلیسی بنویس و حال طرف مقابل را بپرس.', acceptedAnswers: ['Hello. How are you?', 'Hi. How are you?', 'Good morning. How are you?'] },
+    assessmentExercises: [
+      { id: 'gr-t1', prompt: 'Choose a common greeting.', options: ['Hello', 'Goodbye', 'Sorry'], acceptedAnswers: ['Hello'] },
+      { id: 'gr-t2', prompt: 'How do you answer “How are you?”', options: ['I am fine, thank you.', 'My name is Ali.', 'Good night.'], acceptedAnswers: ['I am fine, thank you.'] },
+      { id: 'gr-t3', prompt: 'Which phrase is used when leaving?', options: ['Good morning', 'Goodbye', 'Hello'], acceptedAnswers: ['Goodbye'] },
+    ],
+  },
+  'pre-a1-introductions': {
+    createTask: { prompt: 'Introduce yourself with your name and where you are from.', instructionFa: 'خودت را با نام و محل زندگی‌ات معرفی کن.', acceptedAnswers: ['My name is Ali. I am from Iran.', 'I am Ahmad. I am from Afghanistan.', 'My name is Sara. I am from Iran.'] },
+    assessmentExercises: [
+      { id: 'in-t1', prompt: 'Complete: My ___ is Sara.', options: ['name', 'hello', 'good'], acceptedAnswers: ['name'] },
+      { id: 'in-t2', prompt: 'Choose the correct way to say your origin.', options: ['I from Iran.', 'I am from Iran.', 'I is from Iran.'], acceptedAnswers: ['I am from Iran.'] },
+      { id: 'in-t3', prompt: 'Which question asks for a person’s name?', options: ['How old are you?', 'What is your name?', 'Where are you?'], acceptedAnswers: ['What is your name?'] },
+    ],
+  },
+  'pre-a1-pronouns-to-be': {
+    createTask: { prompt: 'Write a sentence using a subject pronoun and am, is or are.', instructionFa: 'با یکی از ضمیرهای فاعلی و am یا is یا are یک جمله بساز.', acceptedAnswers: ['I am a student.', 'She is happy.', 'They are friends.', 'He is a teacher.'] },
+    assessmentExercises: [
+      { id: 'pt-t1', prompt: 'I ___ a student.', options: ['am', 'is', 'are'], acceptedAnswers: ['am'] },
+      { id: 'pt-t2', prompt: 'She ___ happy.', options: ['am', 'is', 'are'], acceptedAnswers: ['is'] },
+      { id: 'pt-t3', prompt: 'Choose the correct pronoun for Ali.', options: ['He', 'She', 'They'], acceptedAnswers: ['He'] },
+    ],
+  },
   'a1-sentence-basics': {
     createTask: { prompt: 'Write an original sentence using Subject + Verb + Object. Use a different verb or object from the examples.', instructionFa: 'با ساختار فاعل + فعل + مفعول، یک جمله تازه بنویس.', acceptedAnswers: ['I eat an apple.', 'I read a book.', 'I drink milk.', 'We play football.', 'They like music.'] },
     assessmentExercises: [
@@ -34,7 +58,7 @@ const STAGES = {
       { id: 'nq-t3', prompt: 'Translate: «آیا تو موسیقی دوست داری؟»', acceptedAnswers: ['Do you like music?'] },
     ],
   },
-  'a1-everyday-objects': {
+  'a1-objects-and-things': {
     createTask: { prompt: 'Write a sentence about an object you use every day.', instructionFa: 'درباره وسیله‌ای که هر روز استفاده می‌کنی یک جمله بنویس.', acceptedAnswers: ['This is my phone.', 'I use my phone every day.', 'I have a book.', 'My bag is blue.'] },
     assessmentExercises: [
       { id: 'eo-t1', prompt: 'Complete: This is ___ umbrella.', options: ['a', 'an', 'the'], acceptedAnswers: ['an'] },
@@ -42,7 +66,7 @@ const STAGES = {
       { id: 'eo-t3', prompt: 'Complete: These ___ my keys.', options: ['is', 'are'], acceptedAnswers: ['are'] },
     ],
   },
-  'a1-family-possessions': {
+  'a1-family-and-possessives': {
     createTask: { prompt: 'Write a sentence about a family member or something that belongs to someone.', instructionFa: 'درباره یکی از اعضای خانواده یا وسیله متعلق به کسی جمله بساز.', acceptedAnswers: ['This is my mother.', 'Her name is Sara.', 'This is his bag.', 'My brother is kind.'] },
     assessmentExercises: [
       { id: 'fp-t1', prompt: 'Mina has a sister. ___ sister is kind.', options: ['His', 'Her', 'Your'], acceptedAnswers: ['Her'] },
@@ -64,8 +88,8 @@ const CREATE_RULES = {
   'a1-sentence-basics': /^(i|you|we|they|he|she) (drink|read|eat|play|like|use|have|watch|study|work|speak) [a-z]+(?: [a-z]+){0,3}[.!?]?$/i,
   'a1-present-simple': /^(i|you|we|they|he|she) (work|study|read|drink|play|watch|like|use|go|have)(s|es)? (?:every day|at home|english|here|tea|coffee|books|music|to school)[.!?]?$/i,
   'a1-negatives-questions': /^(do you|does he|does she|i do not|i don't|he does not|she does not) (like|work|study|drink|play|watch|use|have) [a-z]+[.!?]?$/i,
-  'a1-everyday-objects': /^(this is my|i have a|i use my|my) [a-z]+(?: [a-z]+){0,3}[.!?]?$/i,
-  'a1-family-possessions': /^(this is my|my|his|her) (mother|father|brother|sister|family|bag|phone|book)(?: is [a-z]+)?[.!?]?$/i,
+  'a1-objects-and-things': /^(this is my|i have a|i use my|my) [a-z]+(?: [a-z]+){0,3}[.!?]?$/i,
+  'a1-family-and-possessives': /^(this is my|my|his|her) (mother|father|brother|sister|family|bag|phone|book)(?: is [a-z]+)?[.!?]?$/i,
   'a1-home-and-places': /^(the [a-z]+ is (in|on|under|next to) the [a-z]+|there is a [a-z]+ in the [a-z]+|there are [a-z]+ [a-z]+)[.!?]?$/i,
 };
 
