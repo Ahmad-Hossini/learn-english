@@ -41,7 +41,11 @@ export default function App(){
  }
  useEffect(()=>{refresh();},[]);
  useEffect(()=>{const tg=window.Telegram&&window.Telegram.WebApp,back=tg&&tg.BackButton;if(!back)return;const handleBack=()=>{if(tab==='onboarding')return;if(tab==='lesson')setTab('learn');else if(tab!=='home'&&tab!=='admin')setTab('home');else back.hide();};if(tab==='home')back.hide();else back.show();back.onClick(handleBack);return()=>{back.offClick(handleBack);};},[tab]);
- const nextLesson=lessons.find(x=>x.unlocked!==false&&!completed.has(x.id))||lessons.find(x=>x.unlocked!==false);
+ const learningPlan=dashboard&&dashboard.learningPlan;
+ const dueReviewCount=Number((learningPlan&&learningPlan.dueReviewCount)||(dashboard&&dashboard.stats&&dashboard.stats.dueMistakes)||0);
+ const plannedLesson=learningPlan&&learningPlan.nextLesson?lessons.find(x=>x.id===learningPlan.nextLesson.id):null;
+ const nextLesson=dueReviewCount?null:(plannedLesson&&plannedLesson.unlocked!==false?plannedLesson:lessons.find(x=>x.unlocked!==false&&!completed.has(x.id))||lessons.find(x=>x.unlocked!==false));
+ const firstDueMistake=mistakes.find(item=>item.due)||mistakes[0]||null;
  async function changeLevel(value){if(!availableLevels.includes(value)){setError(t.courseUnavailable.replace('{level}',levelLabel(value)));return;}try{await callEndpoint('setLevel',{level:value});const result=await callEndpoint('getLessons',{level:value});setLessons(result.lessons);setLevel(result.level||value);setAvailableLevels(result.availableLevels||availableLevels);setLesson(null);setTab('learn');}catch(e){setError(e.message);}}
  async function finishOnboarding(){setBusy(true);try{await callEndpoint('setLevel',{level:onboardingLevel});const result=await callEndpoint('getLessons',{level:onboardingLevel});setLessons(result.lessons);setLevel(result.level||onboardingLevel);setAvailableLevels(result.availableLevels||availableLevels);try{window.localStorage.setItem('learn-english:onboarding:v1','complete');}catch{}setError('');setTab('learn');}catch(e){setError(e.message);}finally{setBusy(false);}}
  function openLesson(item){if(item.unlocked===false){setError(lang==='fa'?'برای باز شدن این درس، ابتدا درس قبلی را کامل کنید.':'Complete the previous lesson to unlock this one.');return;}setError('');setLesson(item);setStep(0);setAnswer('');setFeedback(null);setCreateDraft('');setStageAnswer('');setStageFeedback(null);setStageData(null);setTestIndex(0);setActiveStage('learn');setTab('lesson');callEndpoint('getLessonStage',{lessonId:item.id}).then(data=>{if(!data.error)setStageData(data);}).catch(e=>setError(e.message));}
@@ -59,7 +63,14 @@ export default function App(){
    {tab==='onboarding'&&<section className="onboarding"><div className="onboarding-mark">L</div><small className="eyebrow">{t.firstSteps}</small><h1>{t.welcomeTitle}</h1><p className="muted">{t.welcomeDescription}</p><div className="onboarding-panel"><h2>{t.chooseStartingLevel}</h2><p>{t.levelChoiceHint}</p>{availableLevels.map(value=><button type="button" key={value} className={'level-choice '+(onboardingLevel===value?'selected':'')} onClick={()=>setOnboardingLevel(value)}><span className="level-choice-check">{onboardingLevel===value?'✓':''}</span><span className="grow"><b>{levelLabel(value)}</b><small>{value==='PRE-A1'?t.preA1Available:value==='A1'?t.a1Available:t.levelAvailable}</small></span></button>)}</div><div className="onboarding-note"><b>{t.placementTitle}</b><p>{t.placementDescription}</p></div><button className="primary" disabled={busy} onClick={finishOnboarding}>{busy?t.checking:t.startLearning} →</button></section>}
     {tab==='home'&&<section className="home-screen">
      <div className="home-welcome"><small>{lang==='fa'?'خوش آمدی':'WELCOME BACK'}</small><h1>{lang==='fa'?'امروز کمی انگلیسی یاد بگیریم':'Ready for a little English?'}</h1><p>{lang==='fa'?'هر روز یک قدم کوچک؛ همین کافی است.':'One small step every day is enough.'}</p></div>
-     {nextLesson
+     {dueReviewCount>0
+       ? <button className="home-next-lesson home-review-hero" onClick={()=>firstDueMistake?openMistake(firstDueMistake):setTab('review')}>
+          <span className="home-next-top"><small>{lang==='fa'?'اولویت امروز':'TODAY’S PRIORITY'}</small><b>{dueReviewCount} {lang==='fa'?'مرور':'reviews'}</b></span>
+          <strong>{lang==='fa'?'دانسته‌هایت را محکم کن':'Strengthen what you have learned'}</strong>
+          <span className="home-next-description">{lang==='fa'?'مرور کوتاهِ موارد سررسیدشده، قبل از درس تازه.':'A short review is ready before your next new lesson.'}</span>
+          <span className="home-next-footer"><span>{lang==='fa'?'مرور هوشمند':'SMART REVIEW'}</span><span className="home-next-action">{t.startReview} →</span></span>
+        </button>
+       : nextLesson
        ? <button className="home-next-lesson" onClick={()=>openLesson(nextLesson)}>
           <span className="home-next-top"><small>{lang==='fa'?'ادامه مسیر یادگیری':'CONTINUE LEARNING'}</small><b>{levelLabel(level)}</b></span>
           <strong>{lang==='fa'?(nextLesson.titleFa||nextLesson.title):nextLesson.title}</strong>
@@ -67,6 +78,17 @@ export default function App(){
           <span className="home-next-footer"><span>{lang==='fa'?'درس':'LESSON'} {nextLesson.order} · {nextLesson.duration} {t.mins}</span><span className="home-next-action">{lang==='fa'?'شروع درس':'Start lesson'} →</span></span>
         </button>
        : <div className="home-empty"><b>{t.noLessons}</b><button className="primary" onClick={()=>setTab('learn')}>{lang==='fa'?'دیدن مسیر یادگیری':'View learning path'}</button></div>}
+     <div className="home-quick-stats">
+       <div><span aria-hidden="true">🔥</span><b>{Number(dashboard&&dashboard.streak&&dashboard.streak.currentDays||0)}</b><small>{lang==='fa'?'روز متوالی':'day streak'}</small></div>
+       <button type="button" onClick={()=>setTab('review')}><span aria-hidden="true">↻</span><b>{dueReviewCount}</b><small>{lang==='fa'?'مرور آماده':'reviews due'}</small></button>
+     </div>
+     {dueReviewCount>0&&<div className="plan-card home-review-plan">
+       <small className="eyebrow">{t.todayPlan}</small>
+       <h2>{t.reviewDue}</h2>
+       <p>{t.reviewDueDescription.replace('{count}',String(dueReviewCount))}</p>
+       {learningPlan&&learningPlan.focusErrorType&&<p className="plan-focus"><b>{t.focusArea}:</b> {learningPlan.focusErrorType.replaceAll('_',' ')}</p>}
+       <button className="primary" onClick={()=>firstDueMistake?openMistake(firstDueMistake):setTab('review')}>{t.startReview} →</button>
+     </div>}
      <div className="home-progress">
        <div className="home-progress-heading"><b>{lang==='fa'?'پیشرفت دوره':'COURSE PROGRESS'}</b><span>{completed.size} / {lessons.length}</span></div>
        <div className="home-progress-track"><span style={{width:(Math.min(100,(completed.size/Math.max(lessons.length,1))*100))+'%'}}/></div>
@@ -86,6 +108,6 @@ export default function App(){
    {tab==='profile'&&<section><small className="eyebrow">{t.yourAccount}</small><h1>{t.profile}</h1><div className="profile"><div className="profile-avatar">{photoUrl?<img src={photoUrl} alt=""/>:displayName.slice(0,1)}</div><h2>{displayName} <span className="member-check" title="Learn English member" aria-label="Learn English member">✓</span></h2><p>{dashboard&&dashboard.user.username?'@'+dashboard.user.username:(user&&user.username?'@'+user.username:t.telegramLearner)}</p><span>{levelLabel(level)}</span></div><div className="settings"><h2>{t.settings}</h2><label>{t.level}<select value={level} onChange={e=>changeLevel(e.target.value)}>{availableLevels.map(x=><option key={x} value={x}>{levelLabel(x)}</option>)}</select></label><label>{t.goal}<select value={goal} onChange={e=>setGoal(Number(e.target.value))}>{[5,10,15,20,30,45,60].map(x=><option key={x} value={x}>{levelLabel(x)}</option>)}</select></label><label>{t.language}<select value={lang} onChange={e=>setLang(e.target.value)}><option value="en">English</option><option value="fa">فارسی</option></select></label><label>{lang==='fa'?'نمایش':'Appearance'}<select value={theme} onChange={e=>setTheme(e.target.value)}><option value="auto">{lang==='fa'?'خودکار':'System / Telegram'}</option><option value="light">{lang==='fa'?'روشن':'Light'}</option><option value="dark">{lang==='fa'?'تیره':'Dark'}</option></select></label><button className="primary" onClick={save}>{t.save}</button>{isOwnerAccount&&<button className="admin-entry" onClick={openOwnerDashboard}>{lang==='fa'?'داشبورد مالک':'Owner dashboard'} →</button>}</div></section>}
    {tab==='admin'&&ownerDashboard&&<OwnerDashboard data={ownerDashboard} lang={lang} onPeriodChange={changeOwnerPeriod} onBack={()=>setTab('profile')}/> }
   </main>
-  {tab!=='lesson'&&tab!=='admin'&&<nav className="nav">{[['home','⌂',t.home],['learn','▤',t.learn],['review','↻',t.review],['profile','○',t.profile]].map(([id,icon,label])=><button key={id} className={tab===id?'active':''} onClick={()=>setTab(id)}><span>{icon}</span><small>{label}</small></button>)}</nav>}
+  {tab!=='lesson'&&tab!=='admin'&&<nav className="nav">{[['home','⌂',t.home],['learn','▤',t.learn],['review','↻',t.review],['progress','▥',t.progress],['profile','○',t.profile]].map(([id,icon,label])=><button key={id} className={tab===id?'active':''} onClick={()=>setTab(id)}><span>{icon}</span><small>{label}</small></button>)}</nav>}
  </div>;
 }
