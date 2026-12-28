@@ -110,7 +110,7 @@ export const LESSONS = [
     id: 'pre-a1-introductions', level: 'PRE-A1', order: 3, title: 'Introduce yourself',
     titleFa: 'خودت را معرفی کن', description: 'Say your name, age, country, city, and what you do.', descriptionFa: 'نام، سن، کشور، شهر و شغل یا وضعیت تحصیلی خود را بیان کن.',
     duration: 8, pattern: 'My name is… / I am… / I live in…', patternFa: 'اسم من… است / من… هستم / من در… زندگی می‌کنم',
-    explanation: 'Use My name is to say your name. Use I am … years old to say your age. Use I am from to say your country and I live in to say your city.', explanationFa: 'برای گفتن نام از My name is استفاده کن. برای سن بگو I am … years old. برای کشور از I am from و برای شهر محل زندگی از I live in استفاده کن.',
+    explanation: 'Learn these useful self-introduction phrases as complete expressions: My name is…, I am … years old, I am from…, and I live in…. Use them to share basic information. The next lesson explains subject pronouns and the am/is/are grammar behind some of these phrases.', explanationFa: 'این عبارت‌های کاربردی معرفی خود را به شکل یک الگوی کامل یاد بگیر: My name is…، I am … years old، I am from… و I live in…. در این درس از آن‌ها برای معرفی اطلاعات ساده استفاده کن؛ درس بعدی ضمیرهای فاعلی و دستور am/is/are را جداگانه توضیح می‌دهد.',
     examples: [
       { en: 'My name is Sara.', fa: 'اسم من سارا است.', pronunciationFa: 'مای نِیم ایز سارا' },
       { en: 'I am 20 years old.', fa: 'من ۲۰ ساله هستم.', pronunciationFa: 'آی اَم توئنتی ییرز اُلد' },
