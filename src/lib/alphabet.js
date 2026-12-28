@@ -9,13 +9,6 @@ export const ALPHABET_LETTERS = [
  ['V','وی','van','ون','🚐','/v/'],['W','دابِل‌یو','water','آب','💧','/w/'],['X','اِکس','box','جعبه','📦','/ks/'],
  ['Y','وای','yo-yo','یویو','🪀','/j/'],['Z','زی','zebra','گورخر','🦓','/z/'],
 ] .map(([letter,name,word,meaning,visual,sound])=>({letter,name,word,meaning,visual,sound,vowel:'AEIOU'.includes(letter)}));
-const LETTER_AUDIO_GROUPS = [
-  ['ABCDE', 'a-b-c-d-e.wav'],
-  ['FGHIJ', 'f-g-h-i-j.wav'],
-  ['KLMNO', 'k-l-m-n-o.wav'],
-  ['PQRST', 'p-q-r-s-t.wav'],
-  ['UVWXYZ', 'u-v-w-x-y-z.wav'],
-];
 const INDIVIDUAL_WORD_AUDIO = {
   A: 'a-is-for-apple.wav',
   B: 'b-is-for-book.wav',
@@ -26,6 +19,7 @@ const INDIVIDUAL_WORD_AUDIO = {
 
 export function getAlphabetAudioFallback(letter, kind = 'letter') {
   const key = String(letter || '').toUpperCase();
-  if (kind === 'word' && INDIVIDUAL_WORD_AUDIO[key]) return INDIVIDUAL_WORD_AUDIO[key];
-  return LETTER_AUDIO_GROUPS.find(([letters]) => letters.includes(key))?.[1] || null;
+  if (!/^[A-Z]$/.test(key)) return null;
+  if (kind === 'word') return INDIVIDUAL_WORD_AUDIO[key] || null;
+  return `alphabet-letter-${key.toLowerCase()}.wav`;
 }
