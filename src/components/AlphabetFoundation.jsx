@@ -1,15 +1,33 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import './AlphabetFoundation.css';
-import { ALPHABET_LETTERS as LETTERS } from '../lib/alphabet.js';
+import { ALPHABET_LETTERS as LETTERS, getAlphabetAudioFallback } from '../lib/alphabet.js';
 
 
 
-function speak(text){
- if(typeof window==='undefined'||!window.speechSynthesis)return false;
- window.speechSynthesis.cancel();
- const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang='en-US'; utterance.rate=.78;
- window.speechSynthesis.speak(utterance); return true;
+function speak(text, letter, kind, setMessage, audioRef){
+ const supported=typeof window!=='undefined'&&'speechSynthesis' in window&&typeof window.SpeechSynthesisUtterance!=='undefined';
+ if(supported){
+  try{
+   window.speechSynthesis.cancel();
+   const utterance=new window.SpeechSynthesisUtterance(text);
+   utterance.lang='en-US';utterance.rate=.78;
+   utterance.onerror=()=>playRecorded(letter,kind,setMessage,audioRef);
+   window.speechSynthesis.speak(utterance);setMessage('');return;
+  }catch{/* Fall back to bundled audio. */}
+ }
+ playRecorded(letter,kind,setMessage,audioRef);
+}
+function playRecorded(letter,kind,setMessage,audioRef){
+ const file=getAlphabetAudioFallback(letter,kind);
+ if(!file){setMessage('فایل صوتی این حرف هنوز آماده نیست.');return;}
+ try{
+  if(audioRef.current){audioRef.current.pause();audioRef.current=null;}
+  const audio=new window.Audio('/audio/'+file);audioRef.current=audio;
+  audio.onended=()=>{setMessage('');audioRef.current=null;};
+  audio.onerror=()=>setMessage('بارگذاری فایل صوتی ناموفق بود؛ دوباره تلاش کن.');
+  setMessage('در حال پخش صدای ضبط‌شده…');
+  audio.play().catch(()=>setMessage('پخش صدا انجام نشد؛ دوباره لمس کن.'));
+ }catch{setMessage('پخش صدا در این دستگاه ممکن نیست.');}
 }
 
 export default function AlphabetFoundation({ stage='learn', fa=true, practice=null }){
@@ -17,6 +35,8 @@ export default function AlphabetFoundation({ stage='learn', fa=true, practice=nu
  const [quizIndex,setQuizIndex]=useState(0);
  const [choice,setChoice]=useState('');
  const [checked,setChecked]=useState(false);
+ const [audioMessage,setAudioMessage]=useState('');
+ const audioRef=useRef(null);
  const questions=useMemo(()=>[
   {q:'Which letter starts the word APPLE?',a:'A',opts:['A','E','P']},
   {q:'Which word begins with the /b/ sound?',a:'book',opts:['cat','book','sun']},
@@ -24,7 +44,7 @@ export default function AlphabetFoundation({ stage='learn', fa=true, practice=nu
   {q:'Choose the letter that starts the word FISH.',a:'F',opts:['V','F','S']},
  ],[]);
  const question=questions[quizIndex%questions.length];
- const play=(text)=>{if(!speak(text))window.alert(fa?'مرورگر این دستگاه پخش گفتار را پشتیبانی نمی‌کند.':'Speech playback is not supported on this device.');};
+ const play=(text,kind='letter')=>speak(text,selected.letter,kind,setAudioMessage,audioRef);
 
  return <section className="alphabet-foundation" dir={fa?'rtl':'ltr'}>
   <header className="alphabet-intro">
@@ -42,11 +62,12 @@ export default function AlphabetFoundation({ stage='learn', fa=true, practice=nu
      <h3>{selected.word} <small>({selected.meaning})</small></h3>
      <p>{fa?'نام حرف:':'Letter name:'} <b>{selected.name}</b></p>
      <p>{fa?'صدای آغازین این کلمه:':'First sound in this word:'} <b dir="ltr">{selected.sound}</b></p>
-     <button type="button" className="alphabet-play" onClick={()=>play(selected.letter)}>▶ {fa?'شنیدن نام حرف':'Hear letter name'}</button>
-     <button type="button" className="alphabet-play secondary" onClick={()=>play(selected.word)}>▶ {fa?'شنیدن کلمه نمونه':'Hear example word'}</button>
+     <button type="button" className="alphabet-play" onClick={()=>play(selected.letter,'letter')}>▶ {fa?'شنیدن نام حرف':'Hear letter name'}</button>
+     <button type="button" className="alphabet-play secondary" onClick={()=>play(selected.word,'word')}>▶ {fa?'شنیدن کلمه نمونه':'Hear example word'}</button>
     </div>
     <div className="alphabet-picture" aria-label={selected.meaning}>{selected.visual}</div>
    </div>
+   {audioMessage&&<p className="alphabet-hint" role="status">{audioMessage}</p>}
    <p className="alphabet-hint">{fa?'یک حرف را انتخاب کن تا شکل بزرگ، نام، صدای نمونه و تصویر آن را ببینی.':'Select a letter to explore its name, example sound, and picture.'}</p>
    <div className="alphabet-grid" aria-label={fa?'همه حروف الفبا':'Alphabet letters'}>
     {LETTERS.map(item=><button type="button" key={item.letter} className={'alphabet-tile'+(selected.letter===item.letter?' active':'')+(item.vowel?' vowel':'')} onClick={()=>setSelected(item)} aria-pressed={selected.letter===item.letter}>
@@ -57,7 +78,7 @@ export default function AlphabetFoundation({ stage='learn', fa=true, practice=nu
   </>}
 
   {stage==='examples'&&<div className="alphabet-picture-grid">
-   {LETTERS.map(item=><button type="button" className="alphabet-picture-card" key={item.letter} onClick={()=>{setSelected(item);play(item.word);}}>
+   {LETTERS.map(item=><button type="button" className="alphabet-picture-card" key={item.letter} onClick={()=>{setSelected(item);speak(item.word,item.letter,'word',setAudioMessage,audioRef);}}>
     <span>{item.visual}</span><b>{item.letter} · {item.word}</b><small>{item.meaning} · {item.sound}</small>
    </button>)}
   </div>}
@@ -65,7 +86,8 @@ export default function AlphabetFoundation({ stage='learn', fa=true, practice=nu
   {stage==='listen'&&<div className="alphabet-listen">
    <h3>{fa?'گوش کن و تشخیص بده':'Listen and identify'}</h3>
    <p>{fa?'نام هر حرف را پخش کن، سپس همان حرف را در جدول پیدا کن.':'Play a letter name, then find that letter in the grid.'}</p>
-   <div className="alphabet-listen-current"><strong>{selected.letter}</strong><button type="button" className="alphabet-play" onClick={()=>play(selected.letter)}>▶ {fa?'پخش نام حرف':'Play letter name'}</button></div>
+   <div className="alphabet-listen-current"><strong>{selected.letter}</strong><button type="button" className="alphabet-play" onClick={()=>play(selected.letter,'letter')}>▶ {fa?'پخش نام حرف':'Play letter name'}</button></div>
+   {audioMessage&&<p className="alphabet-hint" role="status">{audioMessage}</p>}
    <div className="alphabet-grid compact">{LETTERS.map(item=><button type="button" key={item.letter} className={'alphabet-tile'+(selected.letter===item.letter?' active':'')} onClick={()=>setSelected(item)}><b>{item.letter}</b></button>)}</div>
    <p className="alphabet-hint">{fa?'پس از شنیدن، روی حرف درست بزن. برای تمرین بیشتر چند بار پخش کن.':'After listening, tap the matching letter. Replay as often as you need.'}</p>
   </div>}
