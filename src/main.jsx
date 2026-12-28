@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App.jsx';
 import './styles/tokens.css';
 import './styles.css';
+import './styles/premium.css';
 
 const webApp = window.Telegram?.WebApp;
 if (webApp) {
