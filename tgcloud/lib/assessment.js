@@ -35,10 +35,10 @@ const STAGES = {
     ],
   },
   'a1-sentence-basics': {
-    createTask: { prompt: 'Write an original sentence using Subject + Verb + Object. Use a different verb or object from the examples.', instructionFa: 'با ساختار فاعل + فعل + مفعول، یک جمله تازه بنویس.', acceptedAnswers: ['I eat an apple.', 'I read a book.', 'I drink milk.', 'We play football.', 'They like music.'] },
+    createTask: { prompt: 'Write a new action sentence using Subject + base Verb + Object. Do not use a third-person subject (he/she/it) yet.', instructionFa: 'با فاعل I یا you یا we یا they یک جمله تازه با فعل ساده و مفعول بساز.', acceptedAnswers: ['I eat an apple.', 'I read a book.', 'I drink milk.', 'We play football.', 'They like music.'] },
     assessmentExercises: [
       { id: 'sb-t1', prompt: 'Choose the correct sentence.', options: ['Water I drink.', 'I drink water.', 'Drink water I.'], acceptedAnswers: ['I drink water.'] },
-      { id: 'sb-t2', prompt: 'Complete: She ___ books.', options: ['read', 'reads', 'reading'], acceptedAnswers: ['reads'] },
+      { id: 'sb-t2', prompt: 'Complete: We ___ books.', options: ['read', 'reads', 'reading'], acceptedAnswers: ['read'] },
       { id: 'sb-t3', prompt: 'Translate: «من شیر می‌نوشم.»', acceptedAnswers: ['I drink milk.'] },
     ],
   },
@@ -59,7 +59,7 @@ const STAGES = {
     ],
   },
   'a1-objects-and-things': {
-    createTask: { prompt: 'Write a sentence about an object you use every day.', instructionFa: 'درباره وسیله‌ای که هر روز استفاده می‌کنی یک جمله بنویس.', acceptedAnswers: ['This is my phone.', 'I use my phone every day.', 'I have a book.', 'My bag is blue.'] },
+    createTask: { prompt: 'Write a sentence naming one object or several objects. Use an article or a demonstrative, not possessive words.', instructionFa: 'با a/an یا this/that/these/those یک یا چند وسیله را معرفی کن؛ در این تمرین از واژه‌های مالکیت مثل my و his استفاده نکن.', acceptedAnswers: ['This is a phone.', 'That is a book.', 'I have a book.', 'These are keys.', 'Those are chairs.'] },
     assessmentExercises: [
       { id: 'eo-t1', prompt: 'Complete: This is ___ umbrella.', options: ['a', 'an', 'the'], acceptedAnswers: ['an'] },
       { id: 'eo-t2', prompt: 'Choose the correct sentence.', options: ['I have a phone.', 'I has a phone.'], acceptedAnswers: ['I have a phone.'] },
@@ -85,11 +85,11 @@ const STAGES = {
 };
 
 const CREATE_RULES = {
-  'a1-sentence-basics': /^(i|you|we|they|he|she) (drink|read|eat|play|like|use|have|watch|study|work|speak) [a-z]+(?: [a-z]+){0,3}[.!?]?$/i,
-  'a1-present-simple': /^(i|you|we|they|he|she) (work|study|read|drink|play|watch|like|use|go|have)(s|es)? (?:every day|at home|english|here|tea|coffee|books|music|to school)[.!?]?$/i,
+  'a1-sentence-basics': /^(i|you|we|they) (drink|read|eat|play|like|use|have|watch|study|work|speak) (?:a|an|the|my|your|our|their)? ?[a-z]+(?: [a-z]+){0,3}[.!?]?$/i,
+  'a1-present-simple': /^(?:(?:i|you|we|they) (?:work|study|read|drink|play|watch|like|use|go|have)|(?:he|she|it) (?:works|studies|reads|drinks|plays|watches|likes|uses|goes|has)) (?:every day|at home|english|here|tea|coffee|books|music|to school)[.!?]?$/i,
   'a1-negatives-questions': /^(do you|does he|does she|i do not|i don't|he does not|she does not) (like|work|study|drink|play|watch|use|have) [a-z]+[.!?]?$/i,
-  'a1-objects-and-things': /^(this is my|i have a|i use my|my) [a-z]+(?: [a-z]+){0,3}[.!?]?$/i,
-  'a1-family-and-possessives': /^(this is my|my|his|her) (mother|father|brother|sister|family|bag|phone|book)(?: is [a-z]+)?[.!?]?$/i,
+  'a1-objects-and-things': /^(?:this is (?:a|an|the)|that is (?:a|an|the)|i have (?:a|an)|these are|those are) [a-z]+(?: [a-z]+){0,3}[.!?]?$/i,
+  'a1-family-and-possessives': /^(?:(?:this is|that is) (?:my|your|his|her|our|their) (?:mother|father|brother|sister|family|bag|phone|book)|(?:my|your|his|her|our|their) (?:mother|father|brother|sister|family) is [a-z]+|(?:sara|ali|mina)'s (?:bag|phone|book))[.!?]?$/i,
   'a1-home-and-places': /^(the [a-z]+ is (in|on|under|next to) the [a-z]+|there is a [a-z]+ in the [a-z]+|there are [a-z]+ [a-z]+)[.!?]?$/i,
 };
 

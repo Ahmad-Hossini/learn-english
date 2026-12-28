@@ -5,10 +5,10 @@ export const LEVELS = ['PRE-A1', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 export const LESSONS = [
   {
     id: 'a1-sentence-basics', level: 'A1', order: 1, title: 'Build your first sentence',
-    titleFa: 'اولین جمله‌ات را بساز', description: 'Learn the pattern: subject + verb + object.',
+    titleFa: 'اولین جمله‌ات را بساز', description: 'Learn English word order: who + action + what. Focus on the basic sentence pattern.',
     duration: 5, pattern: 'Subject + Verb + Object',
-    explanation: 'A simple English sentence usually starts with the subject, then the verb, then the object.',
-    examples: [{ en: 'I drink water.', fa: 'من آب می‌نوشم.', pronunciationFa: 'آی درینک واتِر' }, { en: 'She reads books.', fa: 'او کتاب می‌خواند.', pronunciationFa: 'شی ریدز بوکس' }],
+    explanation: 'A basic action sentence follows this order: subject (who) + base verb (action) + object (what). Keep the verb in its base form in this lesson. Verb changes for he, she and it are taught in the next lesson.',
+    examples: [{ en: 'I drink water.', fa: 'من آب می‌نوشم.', pronunciationFa: 'آی درینک واتِر' }, { en: 'We read books.', fa: 'ما کتاب می‌خوانیم.', pronunciationFa: 'وی رید بوکس' }],
     vocabulary: [{ word: 'drink', meaning: 'نوشیدن', example: 'I drink water.', examplePronunciationFa: 'آی درینک واتِر' }, { word: 'read', meaning: 'خواندن', example: 'I read a book.', examplePronunciationFa: 'آی رید اَ بوک' }, { word: 'water', meaning: 'آب', example: 'We need water.', examplePronunciationFa: 'وی نید واتِر' }],
     exercises: [
       { id: 'a1-sb-01', type: 'word_order', prompt: 'Put the words in the correct order.', instructionFa: 'کلمات را به ترتیب درست بچین.', words: ['water', 'I', 'drink'], acceptedAnswers: ['I drink water.'], explanation: 'Start with I, then drink, and finish with water.' },
@@ -18,7 +18,7 @@ export const LESSONS = [
   },
   {
     id: 'a1-present-simple', level: 'A1', order: 2, title: 'Talk about daily life',
-    titleFa: 'درباره زندگی روزمره صحبت کن', description: 'Use the present simple for habits and facts.',
+    titleFa: 'درباره زندگی روزمره صحبت کن', description: 'Talk about routines and repeated actions; practise the present simple and verb forms.',
     duration: 6, pattern: 'Subject + Verb (+ s/es for he, she, it)',
     explanation: 'Use the present simple for routines. With he, she or it, most verbs take -s or -es.',
     examples: [{ en: 'I work every day.', fa: 'من هر روز کار می‌کنم.', pronunciationFa: 'آی وِرک اِوری دِی' }, { en: 'She works every day.', fa: 'او هر روز کار می‌کند.', pronunciationFa: 'شی وِرکس اِوری دِی' }],
@@ -110,7 +110,7 @@ export const LESSONS = [
     id: 'pre-a1-introductions', level: 'PRE-A1', order: 3, title: 'Introduce yourself',
     titleFa: 'خودت را معرفی کن', description: 'Say your name, age, country, city, and what you do.', descriptionFa: 'نام، سن، کشور، شهر و شغل یا وضعیت تحصیلی خود را بیان کن.',
     duration: 8, pattern: 'My name is… / I am… / I live in…', patternFa: 'اسم من… است / من… هستم / من در… زندگی می‌کنم',
-    explanation: 'Use My name is to say your name. Use I am … years old to say your age. Use I am from to say your country and I live in to say your city.', explanationFa: 'برای گفتن نام از My name is استفاده کن. برای سن بگو I am … years old. برای کشور از I am from و برای شهر محل زندگی از I live in استفاده کن.',
+    explanation: 'Learn these useful self-introduction phrases as complete expressions: My name is…, I am … years old, I am from…, and I live in…. Use them to share basic information. The next lesson explains subject pronouns and the am/is/are grammar behind some of these phrases.', explanationFa: 'این عبارت‌های کاربردی معرفی خود را به شکل یک الگوی کامل یاد بگیر: My name is…، I am … years old، I am from… و I live in…. در این درس از آن‌ها برای معرفی اطلاعات ساده استفاده کن؛ درس بعدی ضمیرهای فاعلی و دستور am/is/are را جداگانه توضیح می‌دهد.',
     examples: [
       { en: 'My name is Sara.', fa: 'اسم من سارا است.', pronunciationFa: 'مای نِیم ایز سارا' },
       { en: 'I am 20 years old.', fa: 'من ۲۰ ساله هستم.', pronunciationFa: 'آی اَم توئنتی ییرز اُلد' },
@@ -163,7 +163,7 @@ export const LESSONS = [
   {
     id: 'a1-objects-and-things', level: 'A1', order: 4, title: 'Talk about everyday objects',
     titleFa: 'درباره وسایل روزمره صحبت کن',
-    description: 'Name everyday objects, use a or an, make simple plurals, and point to things.',
+    description: 'Name countable objects, use a or an, form plurals, and point to near or distant things.',
     descriptionFa: 'نام وسایل روزمره را بگو، از a و an استفاده کن، جمع بساز و به اشیا اشاره کن.',
     duration: 9, pattern: 'a / an + singular noun · plural noun · this / that / these / those',
     patternFa: 'a / an + اسم مفرد · اسم جمع · this / that / these / those',
@@ -172,14 +172,14 @@ export const LESSONS = [
     examples: [
       { en: 'This is a bag.', fa: 'این یک کیف است.', pronunciationFa: 'ذیس ایز اَ بَگ' },
       { en: 'That is an apple.', fa: 'آن یک سیب است.', pronunciationFa: 'ذَت ایز اَن اَپِل' },
-      { en: 'These are my keys.', fa: 'این‌ها کلیدهای من هستند.', pronunciationFa: 'ذیز آر مای کیز' },
+      { en: 'These are keys.', fa: 'این‌ها کلید هستند.', pronunciationFa: 'ذیز آر کیز' },
       { en: 'Those are big boxes.', fa: 'آن‌ها جعبه‌های بزرگی هستند.', pronunciationFa: 'ذوز آر بیگ باکسِز' },
       { en: 'I have two books.', fa: 'من دو کتاب دارم.', pronunciationFa: 'آی هَو تو بوکس' }
     ],
     vocabulary: [
-      { word: 'bag', meaning: 'کیف', example: 'This is my bag.', examplePronunciationFa: 'ذیس ایز مای بَگ' },
+      { word: 'bag', meaning: 'کیف', example: 'This is a bag.', examplePronunciationFa: 'ذیس ایز اَ بَگ' },
       { word: 'apple', meaning: 'سیب', example: 'I eat an apple.', examplePronunciationFa: 'آی ایت اَن اَپِل' },
-      { word: 'key', meaning: 'کلید', example: 'These are my keys.', examplePronunciationFa: 'ذیز آر مای کیز' },
+      { word: 'key', meaning: 'کلید', example: 'These are keys.', examplePronunciationFa: 'ذیز آر کیز' },
       { word: 'box', meaning: 'جعبه', example: 'The boxes are small.', examplePronunciationFa: 'ذِ باکسِز آر اِسمال' },
       { word: 'chair', meaning: 'صندلی', example: 'That is a chair.', examplePronunciationFa: 'ذَت ایز اَ چِر' }
     ],
@@ -187,7 +187,7 @@ export const LESSONS = [
       { id: 'a1-ot-01', type: 'fill', prompt: 'I eat ___ orange. (a / an)', instructionFa: 'حرف تعریف درست را بنویس.', acceptedAnswers: ['an'], explanation: 'Orange begins with a vowel sound, so use an.' },
       { id: 'a1-ot-02', type: 'fill', prompt: 'One box, two ___.', instructionFa: 'شکل جمع box را بنویس.', acceptedAnswers: ['boxes'], explanation: 'Add -es to box: boxes.' },
       { id: 'a1-ot-03', type: 'choice', prompt: 'The keys are here, near me. ___ are my keys.', instructionFa: 'برای چند چیز نزدیک از کدام واژه استفاده می‌کنیم؟', options: [{ value: 'Those', label: 'Those' }, { value: 'These', label: 'These' }, { value: 'That', label: 'That' }], acceptedAnswers: ['These'], explanation: 'Use these for plural things that are near you.' },
-      { id: 'a1-ot-04', type: 'word_order', prompt: 'Make a correct sentence.', instructionFa: 'کلمات را به ترتیب درست بچین.', words: ['keys.', 'These', 'my', 'are'], acceptedAnswers: ['These are my keys.'], explanation: 'Use These + are + my + plural noun.' },
+      { id: 'a1-ot-04', type: 'word_order', prompt: 'Make a correct sentence.', instructionFa: 'کلمات را به ترتیب درست بچین.', words: ['keys.', 'These', 'are'], acceptedAnswers: ['These are keys.'], explanation: 'Use These + are + plural noun.' },
       { id: 'a1-ot-05', type: 'translate', prompt: 'Translate: «این یک کیف است.»', instructionFa: 'جمله را به انگلیسی ترجمه کن.', acceptedAnswers: ['This is a bag.'], explanation: 'Use this for one thing near you: This is a bag.' }
     ]
   },
