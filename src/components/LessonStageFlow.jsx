@@ -1,5 +1,6 @@
 import AudioButton from './AudioButton.jsx';
 import LessonMediaStrip from './LessonMediaStrip.jsx';
+import AlphabetFoundation from './AlphabetFoundation.jsx';
 import { getLessonSkillFocus } from '../lib/skillMap.js';
 import './LessonStageFlow.css';
 
@@ -19,6 +20,7 @@ export default function LessonStageFlow({
   stageFeedback, onSubmitStage, onContinueStage, testIndex = 0, busy = false,
 }) {
   const fa = lang === 'fa';
+  const isAlphabetLesson = lesson.id === 'pre-a1-alphabet-sounds';
   const examples = lesson.examples || [];
   const vocabulary = lesson.vocabulary || [];
   const title = fa ? (lesson.titleFa || lesson.title) : lesson.title;
@@ -65,15 +67,17 @@ export default function LessonStageFlow({
         ))}
       </nav>
 
-      <LessonMediaStrip vocabulary={vocabulary} examples={examples} fa={fa}/> 
+      {!isAlphabetLesson && <LessonMediaStrip vocabulary={vocabulary} examples={examples} fa={fa}/>} 
 
-      {activeStage === 'learn' && <section className="lesson-stage-panel">
+      {isAlphabetLesson && ['learn','examples','listen','practice'].includes(activeStage) && <AlphabetFoundation stage={activeStage} fa={fa}/>}
+
+      {!isAlphabetLesson && activeStage === 'learn' && <section className="lesson-stage-panel">
         <small className="lesson-stage-eyebrow">{fa ? 'یاد بگیر' : 'LEARN'}</small>
         {pattern && <div className="lesson-pattern" dir="auto">{pattern}</div>}
         {explanation && <p>{explanation}</p>}
       </section>}
 
-      {activeStage === 'examples' && <section className="lesson-stage-panel">
+      {!isAlphabetLesson && activeStage === 'examples' && <section className="lesson-stage-panel">
         <small className="lesson-stage-eyebrow">{fa ? 'مثال‌ها' : 'EXAMPLES'}</small>
         <h2>{fa ? 'نمونه جمله‌ها' : 'Example sentences'}</h2>
         <div className="lesson-learn-examples">
@@ -87,7 +91,7 @@ export default function LessonStageFlow({
         </div>
       </section>}
 
-      {activeStage === 'listen' && <section className="lesson-stage-panel">
+      {!isAlphabetLesson && activeStage === 'listen' && <section className="lesson-stage-panel">
         <small className="lesson-stage-eyebrow">{fa ? 'شنیداری' : 'LISTEN'}</small>
         <h2>{fa ? 'گوش بده و تکرار کن' : 'Listen and repeat'}</h2>
         <p>{fa ? 'هر جمله را گوش بده، معنی را درک کن و سپس با صدای بلند تکرار کن.' : 'Listen to each sentence, understand it, then repeat it aloud.'}</p>
@@ -99,7 +103,7 @@ export default function LessonStageFlow({
         </div>
       </section>}
 
-      {activeStage === 'practice' && <section className="lesson-stage-panel">
+      {!isAlphabetLesson && activeStage === 'practice' && <section className="lesson-stage-panel">
         <small className="lesson-stage-eyebrow">{fa ? 'تمرین' : 'PRACTICE'}</small>
         {practice}
       </section>}
