@@ -2,7 +2,9 @@ import AudioButton from './AudioButton.jsx';
 import './LessonStageFlow.css';
 
 const STAGES = [
-  ['learn', 'Learn', 'یادگیری'],
+  ['learn', 'Learn', 'آموزش'],
+  ['examples', 'Examples', 'مثال‌ها'],
+  ['listen', 'Listen', 'شنیداری'],
   ['practice', 'Practice', 'تمرین'],
   ['create', 'Create', 'ساخت جمله'],
   ['test', 'Test', 'آزمون'],
@@ -21,7 +23,9 @@ export default function LessonStageFlow({
   const explanation = fa ? (lesson.explanationFa || lesson.explanation) : lesson.explanation;
   const pattern = fa ? (lesson.patternFa || lesson.pattern) : lesson.pattern;
   const stageReady = {
-    learn: Boolean(explanation || pattern || examples.length),
+    learn: Boolean(explanation || pattern),
+    examples: examples.length > 0,
+    listen: examples.some((item) => typeof item.en === 'string' && item.en.trim()),
     practice: Array.isArray(lesson.exercises) && lesson.exercises.length > 0,
     create: Boolean(stageData?.createTask),
     test: Boolean(stageData?.assessmentExercises?.length),
@@ -51,16 +55,32 @@ export default function LessonStageFlow({
         <small className="lesson-stage-eyebrow">{fa ? 'یاد بگیر' : 'LEARN'}</small>
         {pattern && <div className="lesson-pattern" dir="auto">{pattern}</div>}
         {explanation && <p>{explanation}</p>}
-        {examples.length > 0 && <div className="lesson-learn-examples">
+      </section>}
+
+      {activeStage === 'examples' && <section className="lesson-stage-panel">
+        <small className="lesson-stage-eyebrow">{fa ? 'مثال‌ها' : 'EXAMPLES'}</small>
+        <h2>{fa ? 'نمونه جمله‌ها' : 'Example sentences'}</h2>
+        <div className="lesson-learn-examples">
           {examples.map((item, index) => <article className="lesson-example" key={index}>
             <div>
               <b dir="ltr">{item.en}</b>
               {item.fa && <p className="lesson-translation">{item.fa}</p>}
               {item.pronunciationFa && fa && <small className="lesson-pronunciation" dir="rtl">{item.pronunciationFa}</small>}
             </div>
-            <AudioButton text={item.en} label={fa ? 'گوش کن' : 'Listen'}/>
           </article>)}
-        </div>}
+        </div>
+      </section>}
+
+      {activeStage === 'listen' && <section className="lesson-stage-panel">
+        <small className="lesson-stage-eyebrow">{fa ? 'شنیداری' : 'LISTEN'}</small>
+        <h2>{fa ? 'گوش بده و تکرار کن' : 'Listen and repeat'}</h2>
+        <p>{fa ? 'هر جمله را گوش بده و با صدای بلند تکرار کن.' : 'Listen to each sentence and repeat it aloud.'}</p>
+        <div className="lesson-learn-examples">
+          {examples.map((item, index) => <article className="lesson-example" key={index}>
+            <div><b dir="ltr">{item.en}</b>{item.fa && <p className="lesson-translation">{item.fa}</p>}</div>
+            <AudioButton text={item.en} label={fa ? 'پخش صوت' : 'Play audio'}/>
+          </article>)}
+        </div>
       </section>}
 
       {activeStage === 'practice' && <section className="lesson-stage-panel">
