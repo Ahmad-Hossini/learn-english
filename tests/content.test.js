@@ -107,7 +107,7 @@ test('publishes explicit stage availability without exposing assessment answers'
   const lesson = published.find((item) => item.id === 'a1-sentence-basics');
   assert.deepEqual(lesson.stageAvailability, {
     learn: true, examples: true, listen: true, practice: true,
-    create: false, test: false, review: true,
+    create: true, test: true, review: true,
   });
   assert.equal(Object.hasOwn(lesson, 'assessmentExercises'), false);
 });
