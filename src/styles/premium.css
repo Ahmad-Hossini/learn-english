@@ -155,3 +155,17 @@ body{background:var(--le-premium-paper)}
 .onboarding:before{content:"";position:absolute;z-index:-1;top:0;right:-12px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--le-premium-gold) 18%,transparent),transparent 68%);pointer-events:none}
 .onboarding:after{content:"";position:absolute;z-index:-1;top:45px;right:25px;width:92px;height:92px;border:1px solid color-mix(in srgb,var(--le-premium-gold) 24%,transparent);border-radius:50%;box-shadow:0 0 0 15px color-mix(in srgb,var(--le-premium-gold) 5%,transparent),0 0 0 32px color-mix(in srgb,var(--le-premium-gold) 3%,transparent);pointer-events:none}
 .onboarding-mark{box-shadow:0 12px 26px rgba(179,135,49,.24)}
+
+/* Home: visible learning rhythm and review-first daily priority */
+.home-quick-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.home-quick-stats>div,.home-quick-stats>button{min-width:0;min-height:72px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:9px;border:1px solid var(--le-premium-line);border-radius:16px;color:var(--le-premium-ink);background:var(--le-premium-card);text-align:start;box-shadow:var(--le-premium-shadow)}
+.home-quick-stats>button{cursor:pointer}
+.home-quick-stats>div>span,.home-quick-stats>button>span{grid-row:1 / 3;font-size:22px}
+.home-quick-stats b{font-size:19px;line-height:1.1;font-variant-numeric:tabular-nums}
+.home-quick-stats small{color:var(--le-premium-ink-soft);font-size:10px;line-height:1.4}
+.home-review-plan{margin:0;padding:17px;border-color:color-mix(in srgb,var(--le-premium-gold) 35%,var(--le-premium-line))}
+.home-review-plan h2{font-size:16px}
+.home-review-plan .primary{width:100%}
+.home-review-hero{background:radial-gradient(circle at 88% 10%,rgba(229,191,112,.24),transparent 30%),linear-gradient(135deg,#21344f,#344b70)}
+.rtl .home-quick-stats>div,.rtl .home-quick-stats>button{direction:rtl;text-align:right}
+@media(max-width:350px){.home-quick-stats>div,.home-quick-stats>button{padding:10px;column-gap:6px}.home-quick-stats b{font-size:17px}}
