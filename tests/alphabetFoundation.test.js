@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ALPHABET_LETTERS } from '../src/lib/alphabet.js';
+import { ALPHABET_LETTERS, getAlphabetAudioFallback } from '../src/lib/alphabet.js';
 
 test('visual alphabet foundation contains all 26 letters in correct order', () => {
   assert.equal(ALPHABET_LETTERS.length, 26);
@@ -21,11 +21,9 @@ test('the five English vowel letters are explicitly identified', () => {
   assert.deepEqual(ALPHABET_LETTERS.filter(item => item.vowel).map(item => item.letter), ['A','E','I','O','U']);
 });
 
-import { getAlphabetAudioFallback } from '../src/lib/alphabet.js';
-
 test('recorded alphabet fallback maps every letter to an existing alphabet audio group', () => {
   for (const letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
-    assert.match(getAlphabetAudioFallback(letter), /\\.wav$/);
+    assert.ok(getAlphabetAudioFallback(letter)?.endsWith('.wav'));
   }
 });
 
