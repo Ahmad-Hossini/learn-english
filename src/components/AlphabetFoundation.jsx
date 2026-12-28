@@ -1,17 +1,8 @@
 import { useMemo, useState } from 'react';
 import './AlphabetFoundation.css';
+import { ALPHABET_LETTERS as LETTERS } from '../lib/alphabet.js';
 
-const LETTERS = [
- ['A','اِی','apple','سیب','🍎','/æ/'],['B','بی','book','کتاب','📘','/b/'],['C','سی','cat','گربه','🐱','/k/'],
- ['D','دی','dog','سگ','🐶','/d/'],['E','ای','egg','تخم‌مرغ','🥚','/ɛ/'],['F','اِف','fish','ماهی','🐟','/f/'],
- ['G','جی','goat','بز','🐐','/g/'],['H','اِیچ','hat','کلاه','🧢','/h/'],['I','آی','insect','حشره','🦋','/ɪ/'],
- ['J','جِی','juice','آب‌میوه','🧃','/dʒ/'],['K','کِی','kite','بادبادک','🪁','/k/'],['L','اِل','lion','شیر','🦁','/l/'],
- ['M','اِم','moon','ماه','🌙','/m/'],['N','اِن','nest','لانه','🪺','/n/'],['O','اُو','octopus','اختاپوس','🐙','/ɑː/'],
- ['P','پی','pizza','پیتزا','🍕','/p/'],['Q','کیو','queen','ملکه','👑','/kw/'],['R','آر','rabbit','خرگوش','🐰','/r/'],
- ['S','اِس','sun','خورشید','☀️','/s/'],['T','تی','tiger','ببر','🐯','/t/'],['U','یو','umbrella','چتر','☂️','/ʌ/'],
- ['V','وی','van','ون','🚐','/v/'],['W','دابِل‌یو','water','آب','💧','/w/'],['X','اِکس','box','جعبه','📦','/ks/'],
- ['Y','وای','yo-yo','یویو','🪀','/j/'],['Z','زِد','zebra','گورخر','🦓','/z/'],
-].map(([letter,name,word,meaning,visual,sound])=>({letter,name,word,meaning,visual,sound,vowel:'AEIOU'.includes(letter)}));
+
 
 function speak(text){
  if(typeof window==='undefined'||!window.speechSynthesis)return false;
