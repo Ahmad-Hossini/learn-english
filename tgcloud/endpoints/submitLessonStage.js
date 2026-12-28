@@ -61,6 +61,20 @@ export default async function (input = {}, ctx) {
     .map((row) => row.exerciseId.slice(`stage:test:${lessonId}:`.length));
   const createPassed = attempts.some((row) => row.exerciseId === `stage:create:${lessonId}` && row.correct);
   const mastery = calculateMasteryResult(correctIds, ids, createPassed, 80);
+  if (mastery.passed) {
+    await db.insert(progress).values({
+      userId: user.id, lessonId, completed: true, score: mastery.score,
+      attempts: 0, completedAt: now, updatedAt: now,
+    }).onConflictDoUpdate({
+      target: [progress.userId, progress.lessonId],
+      set: {
+        completed: true,
+        score: sql`MAX(${progress.score}, ${mastery.score})`,
+        completedAt: sql`COALESCE(${progress.completedAt}, ${now})`,
+        updatedAt: now,
+      },
+    }).run();
+  }
   return {
     correct: result.correct,
     feedback: result.correct ? 'Correct! Your answer has been saved.' : 'Not quite. Review the example and try again.',
