@@ -1,4 +1,5 @@
 import AudioButton from './AudioButton.jsx';
+import { getLessonSkillFocus } from '../lib/skillMap.js';
 import './LessonStageFlow.css';
 
 const STAGES = [
@@ -32,6 +33,8 @@ export default function LessonStageFlow({
     review: vocabulary.length > 0 || Boolean(practice),
   };
   const visibleStages = STAGES.filter((stage) => stageReady[stage[0]]);
+  const activeStageIndex = Math.max(0, visibleStages.findIndex((stage) => stage[0] === activeStage));
+  const skillFocus = getLessonSkillFocus(lesson.id);
 
   return (
     <div className={'lesson-flow' + (rtl ? ' lesson-flow-rtl' : '')} dir={rtl ? 'rtl' : 'ltr'}>
@@ -39,12 +42,22 @@ export default function LessonStageFlow({
         <small>{fa ? 'درس' : 'LESSON'}</small>
         <h1>{title}</h1>
         <p>{fa ? (lesson.descriptionFa || lesson.description) : lesson.description}</p>
+        {!!skillFocus.length && <div className="lesson-skill-focus">
+          <span>{fa ? 'تمرکز این درس' : 'SKILL FOCUS'}</span>
+          {skillFocus.map((skill) => <em key={skill.key}>{fa ? skill.fa : skill.en}</em>)}
+        </div>}
       </header>
+
+      <div className="lesson-stage-progress">
+        <div><small>{fa ? 'مرحله' : 'STEP'} {activeStageIndex + 1} {fa ? 'از' : 'OF'} {visibleStages.length}</small><b>{fa ? visibleStages[activeStageIndex]?.[2] : visibleStages[activeStageIndex]?.[1]}</b></div>
+        <div className="lesson-stage-progress-track"><span style={{ width: (((activeStageIndex + 1) / Math.max(visibleStages.length, 1)) * 100) + '%' }} /></div>
+      </div>
       <nav className="lesson-stage-tabs" aria-label={fa ? 'مراحل درس' : 'Lesson stages'}>
-        {visibleStages.map((stage) => (
+        {visibleStages.map((stage, index) => (
           <button key={stage[0]} type="button"
             className={activeStage === stage[0] ? 'selected' : ''}
             aria-current={activeStage === stage[0] ? 'step' : undefined}
+            aria-label={(fa ? stage[2] : stage[1]) + ' ' + (index + 1)}
             onClick={() => onStageChange(stage[0])}>
             <small>{fa ? stage[2] : stage[1]}</small>
           </button>
@@ -74,7 +87,7 @@ export default function LessonStageFlow({
       {activeStage === 'listen' && <section className="lesson-stage-panel">
         <small className="lesson-stage-eyebrow">{fa ? 'شنیداری' : 'LISTEN'}</small>
         <h2>{fa ? 'گوش بده و تکرار کن' : 'Listen and repeat'}</h2>
-        <p>{fa ? 'هر جمله را گوش بده و با صدای بلند تکرار کن.' : 'Listen to each sentence and repeat it aloud.'}</p>
+        <p>{fa ? 'هر جمله را گوش بده، معنی را درک کن و سپس با صدای بلند تکرار کن.' : 'Listen to each sentence, understand it, then repeat it aloud.'}</p>
         <div className="lesson-learn-examples">
           {examples.map((item, index) => <article className="lesson-example" key={index}>
             <div><b dir="ltr">{item.en}</b>{item.fa && <p className="lesson-translation">{item.fa}</p>}</div>
@@ -90,11 +103,11 @@ export default function LessonStageFlow({
 
       {activeStage === 'create' && <section className="lesson-stage-panel">
         <small className="lesson-stage-eyebrow">{fa ? 'خودت بساز' : 'CREATE'}</small>
-        <h2>{fa ? 'یک جمله از خودت بساز' : 'Create your own sentence'}</h2>
+        <h2>{fa ? 'یک پاسخ از خودت بساز' : 'Create your own response'}</h2>
         {stageData?.createTask ? <>
           <p>{stageData.createTask.instructionFa && fa ? stageData.createTask.instructionFa : stageData.createTask.prompt}</p>
           <textarea className="lesson-create-input" value={stageAnswer} onChange={(event) => onStageAnswer(event.target.value)}
-            rows={3} maxLength={300} placeholder={fa ? 'جمله انگلیسی خودت را بنویس…' : 'Write your own English sentence…'} dir="auto"/>
+            rows={3} maxLength={300} placeholder={fa ? 'پاسخ انگلیسی خودت را بنویس…' : 'Write your own English response…'} dir="auto"/>
           {stageFeedback && <div className={'feedback '+(stageFeedback.correct?'good':'bad')}>
             <b>{stageFeedback.correct ? (fa?'آفرین!':'Saved successfully!') : (fa?'دوباره تلاش کن':'Try again')}</b>
             <p>{stageFeedback.feedback}</p>
