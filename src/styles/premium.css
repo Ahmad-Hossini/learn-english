@@ -143,3 +143,15 @@ body{background:var(--le-premium-paper)}
   .home-next-lesson,.learning-next-card,.primary{transition:transform .18s ease,box-shadow .18s ease}
   .home-next-lesson:active,.learning-next-card:active,.primary:active{transform:translateY(1px) scale(.995)}
 }
+
+/* Respect Telegram's selected palette when appearance follows the system. */
+:root{--le-premium-paper:color-mix(in srgb,var(--le-bg) 94%,#edf1fa);--le-premium-action:#315bd6}
+:root[data-theme="dark"]{--le-premium-paper:color-mix(in srgb,var(--le-bg) 94%,#101827);--le-premium-action:#3f62d0}
+@media(prefers-color-scheme:dark){
+  :root[data-theme="auto"]{--le-premium-paper:color-mix(in srgb,var(--le-bg) 94%,#101827);--le-premium-blue:#8ba8ff;--le-premium-blue-soft:#202d4c;--le-premium-gold:#e5bf70;--le-premium-action:#3f62d0}
+}
+.primary{background:linear-gradient(135deg,var(--le-premium-action),#5278e8)}
+.onboarding{position:relative;isolation:isolate}
+.onboarding:before{content:"";position:absolute;z-index:-1;top:0;right:-12px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--le-premium-gold) 18%,transparent),transparent 68%);pointer-events:none}
+.onboarding:after{content:"";position:absolute;z-index:-1;top:45px;right:25px;width:92px;height:92px;border:1px solid color-mix(in srgb,var(--le-premium-gold) 24%,transparent);border-radius:50%;box-shadow:0 0 0 15px color-mix(in srgb,var(--le-premium-gold) 5%,transparent),0 0 0 32px color-mix(in srgb,var(--le-premium-gold) 3%,transparent);pointer-events:none}
+.onboarding-mark{box-shadow:0 12px 26px rgba(179,135,49,.24)}
