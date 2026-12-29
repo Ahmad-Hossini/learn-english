@@ -53,3 +53,30 @@
 .lesson-media-card .audio-button{min-height:31px;padding:5px 8px;border-radius:9px;font-size:10px}
 .lesson-flow-rtl .lesson-media-heading{direction:rtl}
 @media(min-width:480px){.lesson-media-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Lesson experience v2: explicit outcomes, visual concept map and stage coaching. */
+.lesson-outcome{display:flex;align-items:flex-start;gap:10px;margin-top:14px;padding:12px;border:1px solid color-mix(in srgb,var(--le-accent) 20%,var(--le-line));border-radius:13px;background:var(--le-soft)}
+.lesson-outcome>span{width:28px;height:28px;flex:0 0 auto;display:grid;place-items:center;border-radius:9px;color:var(--le-accent);background:var(--le-surface);font-size:18px}
+.lesson-outcome>div{min-width:0}
+.lesson-outcome b{display:block;color:var(--le-accent);font-size:10px;font-weight:850;letter-spacing:.04em}
+.lesson-outcome p{margin:4px 0 0;color:var(--le-text);font-size:12px;line-height:1.7;font-weight:650}
+.lesson-stage-guidance{display:flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid var(--le-line);border-radius:12px;background:var(--le-surface)}
+.lesson-stage-guidance>span{width:25px;height:25px;flex:0 0 auto;display:grid;place-items:center;border-radius:8px;color:var(--le-accent);background:var(--le-soft);font-weight:900}
+.lesson-stage-guidance p{margin:0;color:var(--le-muted);font-size:11px;line-height:1.65;font-weight:650}
+.lesson-concept-visual{margin:13px 0;padding:14px;border:1px solid var(--le-line);border-radius:14px;background:var(--le-bg)}
+.lesson-concept-visual>small{display:block;margin-bottom:11px;color:var(--le-muted);font-size:9px;font-weight:850;letter-spacing:.07em}
+.lesson-concept-flow{display:flex;align-items:stretch;gap:7px}
+.lesson-concept-part{min-width:0;flex:1;padding:12px 6px;display:grid;align-content:center;gap:6px;border:1px solid color-mix(in srgb,var(--le-accent) 25%,var(--le-line));border-radius:11px;background:var(--le-surface);text-align:center}
+.lesson-concept-part b{font-size:clamp(11px,3vw,15px);overflow-wrap:anywhere}
+.lesson-concept-part span{color:var(--le-muted);font-size:10px;line-height:1.45}
+.lesson-concept-visual>p{margin:10px 0 0;color:var(--le-muted);font-size:11px;line-height:1.7}
+.lesson-example-copy{flex:1;min-width:0;display:grid;gap:6px}
+.lesson-example-number{color:var(--le-muted);font-size:9px;font-weight:850;letter-spacing:.06em}
+.lesson-example .audio-control{flex:0 0 auto}
+.lesson-finish-note{margin-top:15px;padding:13px;border-radius:12px;background:var(--le-soft)}
+.lesson-finish-note b{color:var(--le-accent);font-size:10px;font-weight:850}
+.lesson-finish-note p{margin:5px 0 0;color:var(--le-text);font-size:12px;line-height:1.8}
+.lesson-flow-rtl .lesson-outcome p,.lesson-flow-rtl .lesson-stage-guidance p,.lesson-flow-rtl .lesson-concept-visual>p,.lesson-flow-rtl .lesson-finish-note p{font-size:14px;line-height:1.9}
+.lesson-flow-rtl .lesson-concept-flow{direction:rtl}
+@media(max-width:360px){.lesson-concept-flow{gap:4px}.lesson-concept-part{padding:10px 3px}.lesson-concept-part span{font-size:9px}}
+@media(prefers-reduced-motion:no-preference){.lesson-concept-part{transition:border-color .16s ease,transform .16s ease}.lesson-concept-part:active{transform:scale(.98)}}

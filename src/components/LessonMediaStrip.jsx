@@ -1,10 +1,10 @@
 import AudioButton from './AudioButton.jsx';
 
 const VISUALS = {
-  apple: '🍎', book: '📘', cat: '🐈', dog: '🐕', egg: '🥚', water: '💧', drink: '🥤', read: '📖',
+  apple: '🍎', book: '📘', cat: '🐈', dog: '🐕', egg: '🥚', water: '💧', drink: '🥤', read: '📖', map: '🗺️', sun: '☀️', sit: '🪑', pen: '🖊️', pin: '📌', pan: '🍳', man: '🧍', bag: '🎒',
   work: '💼', study: '📚', 'every day': '📅', coffee: '☕', live: '🏠', like: '❤️', family: '👨‍👩‍👧',
   mother: '👩', father: '👨', sister: '👧', brother: '👦', house: '🏡', home: '🏠', room: '🛋️',
-  table: '🪑', chair: '🪑', pen: '🖊️', pencil: '✏️', phone: '📱', school: '🏫', car: '🚗',
+  table: '🪑', chair: '🪑', pencil: '✏️', phone: '📱', school: '🏫', car: '🚗',
 };
 
 export default function LessonMediaStrip({ vocabulary = [], examples = [], fa = false }) {
