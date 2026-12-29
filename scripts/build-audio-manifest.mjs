@@ -16,7 +16,7 @@ function add(value, preferredName) {
   if (!existing) phrases.set(file, text);
 }
 for (const lesson of LESSONS) {
-  add(lesson.title); add(lesson.description); add(lesson.pattern); add(lesson.explanation);
+  add(lesson.title); add(lesson.description); add(lesson.outcome); add(lesson.pattern); add(lesson.explanation);
   for (const example of lesson.examples || []) add(example.en);
   for (const item of lesson.vocabulary || []) { add(item.word); add(item.example); }
   for (const exercise of lesson.exercises || []) {
@@ -33,6 +33,19 @@ for (const lesson of LESSONS) {
 for (const item of ALPHABET_LETTERS) {
   add(item.letter, 'alphabet-letter-' + item.letter.toLowerCase() + '.wav');
   add(item.word);
+}
+const alphabetQuestions = [
+  { prompt: 'Which letter starts the word APPLE?', options: ['A', 'E', 'P'] },
+  { prompt: 'Which word begins with the /b/ sound?', options: ['cat', 'book', 'sun'] },
+  { prompt: 'Which one is a vowel letter?', options: ['T', 'O', 'M'] },
+  { prompt: 'Choose the letter that starts the word FISH.', options: ['V', 'F', 'S'] },
+];
+for (const question of alphabetQuestions) {
+  add(question.prompt);
+  for (const option of question.options) {
+    if (/^[A-Z]$/.test(option)) add(option, 'alphabet-letter-' + option.toLowerCase() + '.wav');
+    else add(option);
+  }
 }
 const manifest = [...phrases.entries()].map(([file, text]) => ({ file, text })).sort((a, b) => a.file.localeCompare(b.file));
 const outputDir = join(process.cwd(), '.audio-build');

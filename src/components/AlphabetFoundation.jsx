@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import './AlphabetFoundation.css';
 import AudioButton from './AudioButton.jsx';
+import { audioUrl } from '../lib/audio.js';
 import { ALPHABET_LETTERS as LETTERS, getAlphabetAudioFallback } from '../lib/alphabet.js';
 export default function AlphabetFoundation({ stage='learn', fa=true, practice=null }) {
   const [selected,setSelected]=useState(LETTERS[0]);
@@ -15,6 +16,7 @@ export default function AlphabetFoundation({ stage='learn', fa=true, practice=nu
   ],[]);
   const question=questions[quizIndex%questions.length];
   const audio=(kind,letter=selected.letter)=>'/audio/'+getAlphabetAudioFallback(letter,kind);
+  const optionAudio=value=>/^[A-Z]$/.test(value)?audio('letter',value):audioUrl(value);
   return <section className="alphabet-foundation" dir={fa?'rtl':'ltr'}>
     <header className="alphabet-intro">
       <div className="alphabet-kicker">{fa?'اولین قدم تو در انگلیسی':'YOUR FIRST STEP IN ENGLISH'}</div>
@@ -61,7 +63,11 @@ export default function AlphabetFoundation({ stage='learn', fa=true, practice=nu
     {stage==='practice'&&<div className="alphabet-quiz">
       <div className="alphabet-quiz-top"><span>{fa?'تمرین تشخیص':'IDENTIFY THE LETTER'}</span><b>{quizIndex+1} / {questions.length}</b></div>
       <h3>{fa?['کدام حرف اول کلمه APPLE است؟','کدام کلمه با صدای /b/ شروع می‌شود؟','کدام گزینه حرف صدادار است؟','کدام حرف اول کلمه FISH است؟'][quizIndex%4]:question.q}</h3>
-      <div className="alphabet-options">{question.opts.map(option=><button type="button" key={option} className={choice===option?'chosen':''} onClick={()=>{setChoice(option);setChecked(false);}}>{option}</button>)}</div>
+      <div className="alphabet-stage-question-audio"><AudioButton text={question.q} label={fa?'شنیدن پرسش':'Hear question'}/></div>
+      <div className="alphabet-options">{question.opts.map(option=><div className="alphabet-option-item" key={option}>
+        <button type="button" className={choice===option?'chosen':''} onClick={()=>{setChoice(option);setChecked(false);}}>{option}</button>
+        <AudioButton text={option} src={optionAudio(option)} label={fa?'گوش کن':'Listen'}/>
+      </div>)}</div>
       {checked&&<p className={choice===question.a?'alphabet-correct':'alphabet-wrong'}>{choice===question.a?(fa?'آفرین! پاسخ درست است.':'Correct! Well done.'):(fa?'هنوز درست نیست؛ دوباره تلاش کن.':'Not quite. Try again.')}</p>}
       <div className="alphabet-quiz-actions">{checked&&choice===question.a
         ? <button type="button" className="alphabet-play" onClick={()=>{setQuizIndex(v=>v+1);setChoice('');setChecked(false);}}>{fa?'سؤال بعدی':'Next question'} →</button>

@@ -7,6 +7,7 @@ export default function AudioButton({ text, label, src }) {
   async function play(rate = 1) {
     const audio = audioRef.current;
     if (!audio) return;
+    if (audio.error) audio.load();
     audio.playbackRate = rate;
     if (audio.ended) audio.currentTime = 0;
     setStatus('loading');
