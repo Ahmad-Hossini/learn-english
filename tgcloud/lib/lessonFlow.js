@@ -30,6 +30,34 @@ export function getMissingLessonStages(lesson) {
   return LESSON_STAGES.filter((stage) => !availability[stage.id]).map((stage) => stage.id);
 }
 
+
+/**
+ * Enforce server-side stage order using persisted, correct attempts only.
+ * Practice and assessment retries are allowed; later stages cannot be submitted
+ * until their prerequisites have been passed.
+ */
+export function getStageSubmissionGate({ lesson, stage, questionId, attempts = [], assessmentIds = [] }) {
+  const passed = new Set(attempts.filter((item) => item.correct).map((item) => item.exerciseId));
+  const missingPractice = (lesson?.exercises || [])
+    .filter((item) => !passed.has(item.id)).map((item) => item.id);
+  if (missingPractice.length) {
+    return { allowed: false, code: 'PRACTICE_INCOMPLETE', missingPracticeCount: missingPractice.length };
+  }
+  if (stage === 'create') return { allowed: true };
+  if (stage !== 'test') return { allowed: false, code: 'INVALID_STAGE' };
+  if (!passed.has(`stage:create:${lesson.id}`)) {
+    return { allowed: false, code: 'CREATE_REQUIRED' };
+  }
+  const currentIndex = assessmentIds.indexOf(questionId);
+  if (currentIndex < 0) return { allowed: false, code: 'ASSESSMENT_NOT_FOUND' };
+  const missingPrevious = assessmentIds.slice(0, currentIndex)
+    .filter((id) => !passed.has(`stage:test:${lesson.id}:${id}`));
+  if (missingPrevious.length) {
+    return { allowed: false, code: 'ASSESSMENT_SEQUENCE', missingQuestionIds: missingPrevious };
+  }
+  return { allowed: true };
+}
+
 export function calculateMasteryResult(correctAssessmentIds = [], assessmentIds = [], createPassed = false, threshold = 80) {
   const required = [...new Set(assessmentIds)];
   const correct = new Set(correctAssessmentIds);
