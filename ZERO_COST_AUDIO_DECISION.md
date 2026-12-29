@@ -1,41 +1,47 @@
 # Zero-Cost Audio Architecture Decision
 
-Status: approved product decision for Learn English.
+Status: approved implementation decision for Learn English.
 
 ## Decision
 
-Use **eSpeak NG locally** as the first audio engine. Do not use paid TTS APIs, cloud speech generation, API keys, or per-character billing for the published curriculum.
+Use **Piper TTS** locally with the **en_US-ljspeech-high** voice. The voice is American English, single-speaker, high quality, and 22,050 Hz. Its model card identifies the underlying LJ Speech dataset as public domain. Do not use paid TTS APIs, cloud speech generation, API keys, or per-character billing.
 
 ## Pipeline
 
-1. English phrases are authored in `tgcloud/lib/content.js`.
-2. `npm run audio:generate` runs eSpeak NG on the developer's machine.
-3. One WAV file is generated per unique phrase in `public/audio/`.
-4. The generated WAV files are committed with the curriculum update.
-5. The Telegram Mini App plays the static files; no TTS request is made at runtime.
+1. English phrases are authored in the canonical server-side curriculum and alphabet content.
+2. The Node manifest builder collects lesson titles, descriptions, outcomes, explanations, examples, vocabulary, exercise prompts/options, Create/Test prompts, and alphabet letter/word/practice audio.
+3. Piper loads the voice model once and generates one MP3 file per unique phrase in public/audio/, then FFmpeg encodes it at 64 kbps mono.
+4. The generator verifies each MP3 and removes obsolete files not present in the current manifest.
+5. The generated MP3 files are committed with the curriculum update. The Telegram Mini App plays static assets; no TTS request is made at runtime.
+
+Current verified asset baseline: 944 unique English phrases and 944 MP3 files (about 15.14 MB total at this revision).
 
 ## Product requirements
 
 - Every core example and vocabulary phrase displays English, a prominent Persian translation, and an approximate Persian-script pronunciation guide.
-- Every core example and vocabulary phrase has a play control.
+- Every lesson stage that needs spoken input uses the shared local AudioButton.
+- Normal and slower playback are available; replay starts from the beginning.
+- Loading, playing, and unavailable/error states are visible and user-friendly.
 - Persian pronunciation is explicitly approximate; the English audio remains the source of truth.
 - Audio controls must not block lesson reading or exercise submission.
 - Keep generated assets deterministic and reuse the same file for repeated phrases.
-- New content must include a reviewed Persian translation and pronunciation guide, then have audio generated before publication.
+- New content must include a reviewed Persian translation and pronunciation guide, then have audio generated and verified before publication.
 
 ## Constraints and honest trade-offs
 
-- eSpeak NG is fully offline and free, but its voice is synthetic and less natural than a human recording or commercial neural TTS.
-- WAV files are larger than compressed MP3 files. Keep the first A1 set small and check repository size as the curriculum grows.
-- Generation is a maintainer/build-time task. Telegram users do not need eSpeak installed.
-- Hosting and Mini App platform limits are separate from audio generation; this decision removes paid TTS/API costs, not every possible hosting or platform cost.
-- Do not silently fall back to a paid provider. If an audio file is missing, show a clear unavailable state.
+- Piper is a neural offline TTS engine; synthesis happens at maintenance/build time, not on learners' devices.
+- The Piper model is downloaded separately and is not committed to the repository. FFmpeg is used only during generation to create compact MP3 files.
+- MP3 keeps the stable phrase-based filenames while changing the extension from WAV to MP3. It is substantially smaller than WAV, improving mobile downloads.
+- GitHub Actions minutes, repository storage, and Mini App hosting limits are separate from TTS API charges; the pipeline uses no paid TTS provider.
+- The voice model and engine have separate licenses. Keep the LJSpeech model card and public-domain dataset reference with project records.
+- Do not silently fall back to browser speech synthesis or a paid provider. If an audio file is missing, show a clear unavailable state.
 
 ## Commands
 
-```bash
-pkg install espeak-ng
+python -m pip install piper-tts
+# Install FFmpeg with your package manager (Termux: pkg install ffmpeg)
+mkdir -p .piper-voices
+python -m piper_tts.download_voices en_US-ljspeech-high --data-dir .piper-voices
 npm run audio:generate
-```
 
-See `scripts/README-espeak-audio.md` for publishing generated files.
+See scripts/README-piper-audio.md for setup, generation, verification, and publishing instructions.

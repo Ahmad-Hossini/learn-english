@@ -273,3 +273,15 @@
 :root[data-theme="dark"] .nav button:nth-child(5) span{color:#ff9fbd;background:#492b3a}
 @media(prefers-color-scheme:dark){:root[data-theme="auto"] .nav button:nth-child(5) span{color:#ff9fbd;background:#492b3a}}
 .nav button:nth-child(5) span svg{display:block;width:21px;height:21px}
+
+.audio-control{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.audio-slow-button{min-height:36px;padding:7px 10px;border:1px solid var(--le-line);border-radius:11px;color:var(--le-text);background:var(--le-surface);font-size:10px;font-weight:800}
+.lesson-stage-audio-reference{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 0 13px;padding:10px;border:1px solid var(--le-line);border-radius:12px;background:var(--le-soft)}
+.lesson-stage-audio-reference>small{width:100%;color:var(--le-muted);font-size:9px;font-weight:850}
+.alphabet-picture-select{display:grid;justify-items:start;gap:6px;padding:0;border:0;background:transparent;color:inherit;text-align:start}
+
+.alphabet-options{align-items:start}
+.alphabet-option-item{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.alphabet-option-item>button:first-child{width:100%}
+.alphabet-stage-question-audio{margin:8px 0}
+.alphabet-option-item .audio-control{justify-content:center}
