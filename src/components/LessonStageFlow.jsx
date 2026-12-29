@@ -160,12 +160,14 @@ export default function LessonStageFlow({
       {!isAlphabetLesson && activeStage === 'practice' && <section className="lesson-stage-panel">
         <small className="lesson-stage-eyebrow">{fa ? '۴ · تمرین هدایت‌شده' : '04 · GUIDED PRACTICE'}</small>
         <h2>{fa ? 'حالا با راهنمایی تمرین کن' : 'Now practise with guidance'}</h2>
+        {examples.length > 0 && <div className="lesson-stage-audio-reference"><small>{fa ? 'پیش از پاسخ، دوباره گوش کن' : 'LISTEN TO THE EXAMPLES AGAIN'}</small>{examples.slice(0, 3).map((item, index) => <AudioButton key={index} text={item.en} label={fa ? 'گوش کن' : 'Listen'}/>)}</div>}
         {practice}
       </section>}
 
       {activeStage === 'create' && <section className="lesson-stage-panel">
         <small className="lesson-stage-eyebrow">{fa ? '۵ · خودت تولید کن' : '05 · CREATE INDEPENDENTLY'}</small>
         <h2>{fa ? 'بدون کپی‌کردن، خودت بساز' : 'Make a new answer yourself'}</h2>
+        {stageData?.createTask?.prompt && <div className="lesson-stage-audio-reference"><small>{fa ? 'به دستور تمرین گوش کن' : 'LISTEN TO THE TASK'}</small><AudioButton text={stageData.createTask.prompt} label={fa ? 'گوش کن' : 'Listen'}/></div>}
         {stageData?.createTask ? <>
           <p>{stageData.createTask.instructionFa && fa ? stageData.createTask.instructionFa : stageData.createTask.prompt}</p>
           <textarea className="lesson-create-input" value={stageAnswer} onChange={(event) => onStageAnswer(event.target.value)}
@@ -190,7 +192,7 @@ export default function LessonStageFlow({
           return <>
             <div className="bar"><span style={{width:(((testIndex+1)/stageData.assessmentExercises.length)*100)+'%'}}/></div>
             <small>{fa?'پرسش':'Question'} {testIndex+1} / {stageData.assessmentExercises.length}</small>
-            <h3>{question.prompt}</h3>
+            <h3>{question.prompt}</h3><div className="lesson-stage-audio-reference"><AudioButton text={question.prompt} label={fa ? 'شنیدن پرسش' : 'Hear question'}/></div>
             {question.options?.length
               ? <div className="options">{question.options.map(option=><button type="button" key={option} className={stageAnswer===option?'selected':''} onClick={()=>onStageAnswer(option)}>{option}</button>)}</div>
               : <input className="lesson-create-input" value={stageAnswer} onChange={event=>onStageAnswer(event.target.value)} placeholder={fa?'پاسخ انگلیسی':'Your English answer'} dir="auto"/>}

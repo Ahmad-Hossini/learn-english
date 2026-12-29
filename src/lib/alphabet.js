@@ -1,3 +1,5 @@
+import { audioFileName } from './audio.js';
+
 export const ALPHABET_LETTERS = [
  ['A','اِی','apple','سیب','🍎','/æ/'],['B','بی','book','کتاب','📘','/b/'],['C','سی','cat','گربه','🐱','/k/'],
  ['D','دی','dog','سگ','🐶','/d/'],['E','ای','egg','تخم‌مرغ','🥚','/ɛ/'],['F','اِف','fish','ماهی','🐟','/f/'],
@@ -9,17 +11,12 @@ export const ALPHABET_LETTERS = [
  ['V','وی','van','ون','🚐','/v/'],['W','دابِل‌یو','water','آب','💧','/w/'],['X','اِکس','box','جعبه','📦','/ks/'],
  ['Y','وای','yo-yo','یویو','🪀','/j/'],['Z','زی','zebra','گورخر','🦓','/z/'],
 ] .map(([letter,name,word,meaning,visual,sound])=>({letter,name,word,meaning,visual,sound,vowel:'AEIOU'.includes(letter)}));
-const INDIVIDUAL_WORD_AUDIO = {
-  A: 'a-is-for-apple.wav',
-  B: 'b-is-for-book.wav',
-  C: 'c-is-for-cat.wav',
-  D: 'd-is-for-dog.wav',
-  E: 'e-is-for-egg.wav',
-};
-
 export function getAlphabetAudioFallback(letter, kind = 'letter') {
   const key = String(letter || '').toUpperCase();
   if (!/^[A-Z]$/.test(key)) return null;
-  if (kind === 'word') return INDIVIDUAL_WORD_AUDIO[key] || null;
-  return `alphabet-letter-${key.toLowerCase()}.wav`;
+  if (kind === 'word') {
+    const item = ALPHABET_LETTERS.find(entry => entry.letter === key);
+    return item ? audioFileName(item.word) : null;
+  }
+  return 'alphabet-letter-' + key.toLowerCase() + '.wav';
 }

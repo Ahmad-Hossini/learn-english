@@ -28,7 +28,7 @@ test('recorded alphabet fallback maps every letter to its own individual audio f
 });
 
 test('recorded word examples use the individual A-E clips when available', () => {
-  assert.equal(getAlphabetAudioFallback('A', 'word'), 'a-is-for-apple.wav');
-  assert.equal(getAlphabetAudioFallback('E', 'word'), 'e-is-for-egg.wav');
-  assert.equal(getAlphabetAudioFallback('Z', 'word'), null);
+  assert.equal(getAlphabetAudioFallback('A', 'word'), 'apple.wav');
+  assert.equal(getAlphabetAudioFallback('E', 'word'), 'egg.wav');
+  assert.equal(getAlphabetAudioFallback('Z', 'word'), 'zebra.wav');
 });
