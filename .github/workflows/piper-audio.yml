@@ -1,0 +1,43 @@
+name: Piper audio generation
+on:
+  push:
+    branches: [feat/piper-natural-audio]
+    paths-ignore: ['public/audio/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Piper TTS
+        run: python -m pip install --upgrade pip piper-tts
+      - name: Download US English voice
+        run: |
+          mkdir -p models docs/audio
+          BASE='https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/kristin/medium'
+          curl -fL "$BASE/en_US-kristin-medium.onnx" -o models/en_US-kristin-medium.onnx
+          curl -fL "$BASE/en_US-kristin-medium.onnx.json" -o models/en_US-kristin-medium.onnx.json
+          curl -fL "$BASE/MODEL_CARD" -o docs/audio/en_US-kristin-medium-MODEL_CARD.md
+      - name: Generate complete audio catalogue
+        run: npm run audio:generate
+      - name: Verify generated WAV assets
+        run: |
+          node --input-type=module -e "import fs from 'node:fs'; const m=JSON.parse(fs.readFileSync('public/audio/audio-manifest.json')); const rows=Object.entries(m.files); if(!rows.length)process.exit(1); for(const [f] of rows){const b=fs.readFileSync('public/audio/'+f);if(b.length<=44||b.toString('ascii',0,4)!=='RIFF'||b.toString('ascii',8,12)!=='WAVE')throw new Error('Invalid WAV: '+f);} console.log('Verified '+rows.length+' Piper WAV files');"
+      - name: Commit generated audio
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add public/audio docs/audio/en_US-kristin-medium-MODEL_CARD.md
+          if ! git diff --cached --quiet; then git commit -m "Generate lesson audio with Piper TTS"; git push; fi
