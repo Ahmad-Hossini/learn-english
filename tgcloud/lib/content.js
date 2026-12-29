@@ -95,7 +95,7 @@ export const LESSONS = [
       { en: 'A says /æ/ as in map.', fa: 'حرف A در map صدای کوتاه /æ/ می‌دهد.', pronunciationFa: 'اِی سِز اَ در مَپ' },
       { en: 'Blend: /m/ + /æ/ + /p/ = map.', fa: 'صداها را وصل کن: م + اَ + پ = map (نقشه).', pronunciationFa: 'مَپ' },
       { en: 'Blend: /s/ + /ɪ/ + /t/ = sit.', fa: 'صداها را وصل کن: س + اِ کوتاه + ت = sit (نشستن).', pronunciationFa: 'سیت' },
-      { en: 'Blend: /p/ + /e/ + /n/ = pen.', fa: 'صداها را وصل کن: پ + اِ کوتاه + ن = pen (قلم).', pronunciationFa: 'پِن' }
+      { en: 'Blend: /p/ + /ɛ/ + /n/ = pen.', fa: 'صداها را وصل کن: پ + اِ کوتاه + ن = pen (قلم).', pronunciationFa: 'پِن' }
     ],
     vocabulary: [
       { word: 'map', meaning: 'نقشه', example: 'This is a map.', examplePronunciationFa: 'ذیس ایز اَ مَپ' },
@@ -108,7 +108,7 @@ export const LESSONS = [
       { id: 'pre-a1-ph-01', type: 'choice', prompt: 'What is the common sound of M in map?', instructionFa: 'حرف M در کلمه map چه صدایی دارد؟', options: [{ value: '/m/', label: '/m/' }, { value: '/s/', label: '/s/' }, { value: '/t/', label: '/t/' }], acceptedAnswers: ['/m/'], explanation: 'The letter name is “em”; its sound in map is /m/.' },
       { id: 'pre-a1-ph-02', type: 'choice', prompt: 'Which word begins with /s/?', instructionFa: 'کدام کلمه با صدای /s/ آغاز می‌شود؟', options: [{ value: 'sun', label: 'sun' }, { value: 'map', label: 'map' }, { value: 'pen', label: 'pen' }], acceptedAnswers: ['sun'], explanation: 'Sun begins with the /s/ sound.' },
       { id: 'pre-a1-ph-03', type: 'choice', prompt: 'Which short vowel sound do you hear in sit?', instructionFa: 'در کلمه sit کدام واکه کوتاه را می‌شنوی؟', options: [{ value: '/æ/', label: '/æ/' }, { value: '/ɪ/', label: '/ɪ/' }, { value: '/ʌ/', label: '/ʌ/' }], acceptedAnswers: ['/ɪ/'], explanation: 'The middle vowel in sit is the short /ɪ/ sound.' },
-      { id: 'pre-a1-ph-04', type: 'fill', prompt: 'Blend /p/ + /e/ + /n/. Type the word.', instructionFa: 'صداها را ترکیب کن و کلمه را بنویس.', acceptedAnswers: ['pen'], explanation: '/p/ + /e/ + /n/ makes pen.' },
+      { id: 'pre-a1-ph-04', type: 'fill', prompt: 'Blend /p/ + /ɛ/ + /n/. Type the word.', instructionFa: 'صداها را ترکیب کن و کلمه را بنویس.', acceptedAnswers: ['pen'], explanation: '/p/ + /ɛ/ + /n/ makes pen.' },
       { id: 'pre-a1-ph-05', type: 'choice', prompt: 'Which word has the same middle vowel sound as map?', instructionFa: 'کدام کلمه واکه میانی مشابه map دارد؟', options: [{ value: 'sit', label: 'sit' }, { value: 'cat', label: 'cat' }, { value: 'pen', label: 'pen' }], acceptedAnswers: ['cat'], explanation: 'Map and cat both use the short /æ/ vowel sound.' }
     ]
   },
