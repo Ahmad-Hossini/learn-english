@@ -33,7 +33,7 @@ audio:alphabet is retained as a compatibility alias for the unified Piper genera
 - Engine: Piper TTS (piper-tts Python package; GPL-3.0-or-later).
 - Voice: en_US-ljspeech-high, US English, one speaker, high quality, 22,050 Hz.
 - The Piper voice catalog is MIT-licensed. The LJSpeech model card identifies the underlying LJ Speech dataset as public domain. Keep the model card and attribution/source reference with project records.
-- Model card: https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/medium/MODEL_CARD
+- Model card: https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/high/MODEL_CARD
 - Dataset: https://keithito.com/LJ-Speech-Dataset/
 
 ## GitHub Actions
