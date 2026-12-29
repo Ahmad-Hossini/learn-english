@@ -2,7 +2,9 @@ name: Piper audio generation
 on:
   push:
     branches:
-      - feat/piper-offline-audio
+      - main
+      - 'feat/**'
+      - 'fix/**'
     paths:
       - 'tgcloud/lib/content.js'
       - 'tgcloud/lib/expandedCurriculum.js'
@@ -24,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: feat/piper-offline-audio
+          ref: ${{ github.ref }}
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
@@ -45,7 +47,8 @@ jobs:
         run: |
           mkdir -p /tmp/piper-audio
           cp public/audio/*.wav /tmp/piper-audio/
-          git fetch origin feat/piper-offline-audio
+          branch="${GITHUB_REF#refs/heads/}"
+          git fetch origin "$branch"
           git reset --hard FETCH_HEAD
           mkdir -p public/audio
           rm -f public/audio/*.wav
@@ -57,5 +60,5 @@ jobs:
             echo "Piper audio assets are already up to date."
           else
             git commit -m "Generate Piper offline lesson audio"
-            git push origin HEAD:feat/piper-offline-audio
+            git push origin "HEAD:$branch"
           fi

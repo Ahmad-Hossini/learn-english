@@ -37,7 +37,7 @@ audio:alphabet is retained as a compatibility alias for the unified Piper genera
 
 ## GitHub Actions
 
-The Piper audio generation workflow installs Piper on Ubuntu, downloads the selected voice, regenerates the complete library, verifies the files, and commits the resulting WAV files to the feature branch. This avoids requiring a local Piper installation on the Android phone. GitHub Actions minutes and repository storage remain subject to GitHub plan limits; there is no paid TTS provider.
+The Piper audio generation workflow installs Piper on Ubuntu, downloads the selected voice, regenerates the complete library, verifies the files, and commits the resulting WAV files back to the same source branch. This avoids requiring a local Piper installation on the Android phone. GitHub Actions minutes and repository storage remain subject to GitHub plan limits; there is no paid TTS provider.
 
 ## Notes
 
