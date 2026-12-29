@@ -44,7 +44,12 @@ export default async function (input = {}, ctx) {
         userAnswer: answer, expectedAnswer: result.expectedAnswer || 'Review the lesson pattern.',
         errorType: stage === 'create' ? 'independent_writing' : 'lesson_assessment',
         repetitions: sql`${mistakes.repetitions} + 1`,
-        dueAt: now + reviewInterval(1), resolved: false,
+        dueAt: sql`${now} + CASE
+          WHEN ${mistakes.repetitions} = 1 THEN 259200
+          WHEN ${mistakes.repetitions} = 2 THEN 604800
+          WHEN ${mistakes.repetitions} = 3 THEN 1209600
+          ELSE 2592000
+        END`, resolved: false,
       },
     }).run();
   } else {
