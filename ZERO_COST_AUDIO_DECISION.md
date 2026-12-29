@@ -14,6 +14,8 @@ Use **Piper TTS** locally with the **en_US-ljspeech-medium** voice. The voice is
 4. The generator verifies each MP3 and removes obsolete files not present in the current manifest.
 5. The generated MP3 files are committed with the curriculum update. The Telegram Mini App plays static assets; no TTS request is made at runtime.
 
+Current verified asset baseline: 944 unique English phrases and 944 MP3 files (about 15.14 MB total at this revision).
+
 ## Product requirements
 
 - Every core example and vocabulary phrase displays English, a prominent Persian translation, and an approximate Persian-script pronunciation guide.
