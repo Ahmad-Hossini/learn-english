@@ -1,5 +1,4 @@
 // Shared contract for the seven-part lesson experience.
-// Optional lesson fields are introduced additively; legacy lessons remain valid.
 export const LESSON_STAGES = Object.freeze([
   { id: 'learn', order: 1, title: 'Learn', titleFa: 'آموزش' },
   { id: 'examples', order: 2, title: 'Examples', titleFa: 'مثال‌ها' },
@@ -10,8 +9,6 @@ export const LESSON_STAGES = Object.freeze([
   { id: 'review', order: 7, title: 'Review', titleFa: 'مرور' },
 ]);
 
-// This is availability, not completion: a stage is never marked passed merely
-// because its content exists. In particular, legacy practice is not a test.
 export function getLessonStageAvailability(lesson = {}) {
   const examples = Array.isArray(lesson.examples) ? lesson.examples : [];
   const vocabulary = Array.isArray(lesson.vocabulary) ? lesson.vocabulary : [];
@@ -33,8 +30,6 @@ export function getMissingLessonStages(lesson) {
   return LESSON_STAGES.filter((stage) => !availability[stage.id]).map((stage) => stage.id);
 }
 
-// Mastery requires BOTH a separately authored assessment and a successful
-// independent-production task. Existing lesson completion is not redefined.
 export function calculateMasteryResult(correctAssessmentIds = [], assessmentIds = [], createPassed = false, threshold = 80) {
   const required = [...new Set(assessmentIds)];
   const correct = new Set(correctAssessmentIds);
@@ -48,4 +43,28 @@ export function calculateMasteryResult(correctAssessmentIds = [], assessmentIds 
     createPassed: Boolean(createPassed),
     passed: required.length > 0 && score >= validThreshold && Boolean(createPassed),
   };
+}
+
+// Keep feedback useful in both supported lesson languages without exposing answer keys.
+export function buildStageFeedback(stage, correct) {
+  if (correct) {
+    return stage === 'create'
+      ? {
+          en: 'Well done. You created an answer that matches the lesson goal. Continue and check whether you can apply the same idea in a new question.',
+          fa: 'آفرین! پاسخ مستقلی ساختی که با هدف درس مطابقت دارد. حالا در آزمون بررسی می‌کنیم که آیا می‌توانی همین مفهوم را در پرسشی تازه هم به‌کار ببری.',
+        }
+      : {
+          en: 'Correct. Notice why this answer works, then use the same idea on the next question.',
+          fa: 'درست است. دقت کن چرا این پاسخ درست است؛ سپس همین نکته را در پرسش بعدی به‌کار ببر.',
+        };
+  }
+  return stage === 'create'
+    ? {
+        en: 'Not quite yet. Compare your answer with the lesson pattern and example. Check the word order and try to build a new answer—not just copy the example.',
+        fa: 'هنوز کاملاً درست نیست. پاسخ خود را با الگو و مثال درس مقایسه کن. ترتیب واژه‌ها را بررسی کن و یک پاسخ تازه بساز؛ فقط مثال را کپی نکن.',
+      }
+    : {
+        en: 'Not quite. Read the question again, compare each option with the lesson example, and look for the word or sound that changes the meaning.',
+        fa: 'هنوز درست نیست. پرسش را دوباره بخوان، گزینه‌ها را با مثال درس مقایسه کن و به واژه یا صدایی توجه کن که معنی را تغییر می‌دهد.',
+      };
 }
