@@ -82,7 +82,7 @@ export default function AlphabetFoundation({ stage='learn', fa=true, practice=nu
    {LETTERS.map(item=><button type="button" className="alphabet-picture-card" key={item.letter} onClick={()=>{setSelected(item);playRecorded(item.word,item.letter,'word',setAudioMessage,audioRef);}}>
     <span>{item.visual}</span><b>{item.letter} · {item.word}</b><small>{item.meaning} · {item.sound}</small>
    </button>)}
-  </div>}
+  </div>{audioMessage&&<p className="alphabet-hint" role="status">{audioMessage}</p>}</>}
 
   {stage==='listen'&&<div className="alphabet-listen">
    <h3>{fa?'گوش کن و تشخیص بده':'Listen and identify'}</h3>
@@ -100,7 +100,6 @@ export default function AlphabetFoundation({ stage='learn', fa=true, practice=nu
    {checked&&<p className={choice===question.a?'alphabet-correct':'alphabet-wrong'}>{choice===question.a?(fa?'آفرین! پاسخ درست است.':'Correct! Well done.'):(fa?'هنوز درست نیست؛ دوباره تلاش کن.':'Not quite. Try again.')}</p>}
    <div className="alphabet-quiz-actions">{checked&&choice===question.a?<button type="button" className="alphabet-play" onClick={()=>{setQuizIndex(v=>v+1);setChoice('');setChecked(false);}}>{fa?'سؤال بعدی':'Next question'} →</button>:<button type="button" className="alphabet-play" disabled={!choice} onClick={()=>setChecked(true)}>{fa?'بررسی پاسخ':'Check answer'}</button>}</div>
   </div>}
-  {stage==='practice'&&practice&&<div className="alphabet-server-practice"><h3>{fa?'تمرین اصلی و ثبت نتیجه':'Scored lesson exercise'}</h3>{practice}</div>}
   {stage==='practice'&&practice&&<div className="alphabet-server-practice"><h3>{fa?'تمرین اصلی و ثبت نتیجه':'Scored lesson exercise'}</h3>{practice}</div>}
  </section>;
 }
