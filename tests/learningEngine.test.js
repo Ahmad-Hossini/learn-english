@@ -96,3 +96,14 @@ test('daily plan reports completion only when every published lesson is complete
   assert.equal(plan.action, 'complete');
   assert.equal(plan.nextLesson, null);
 });
+
+test('smart review puts due items first and harder items first within each group', async () => {
+  const { sortMistakesForReview } = await import('../tgcloud/lib/learningEngine.js');
+  const ordered = sortMistakesForReview([
+    { id: 1, dueAt: 50, repetitions: 1 },
+    { id: 2, dueAt: 200, repetitions: 5 },
+    { id: 3, dueAt: 40, repetitions: 3 },
+    { id: 4, dueAt: 60, repetitions: 2 },
+  ], 100);
+  assert.deepEqual(ordered.map((item) => item.id), [3, 1, 2, 4]);
+});
