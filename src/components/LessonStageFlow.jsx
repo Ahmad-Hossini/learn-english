@@ -172,7 +172,7 @@ export default function LessonStageFlow({
             rows={3} maxLength={300} placeholder={fa ? 'پاسخ انگلیسی خودت را بنویس…' : 'Write your own English response…'} dir="auto"/>
           {stageFeedback && <div className={'feedback '+(stageFeedback.correct?'good':'bad')}>
             <b>{stageFeedback.correct ? (fa?'آفرین!':'Good work!') : (fa?'دوباره تلاش کن':'Try again')}</b>
-            <p>{stageFeedback.feedback}</p>
+            <p>{fa ? (stageFeedback.feedbackFa || stageFeedback.feedback) : stageFeedback.feedback}</p>
             {stageFeedback.correctAnswer && <small>{fa?'نمونه پاسخ: ':'Example: '}{stageFeedback.correctAnswer}</small>}
           </div>}
           {stageFeedback?.correct
@@ -196,7 +196,7 @@ export default function LessonStageFlow({
               : <input className="lesson-create-input" value={stageAnswer} onChange={event=>onStageAnswer(event.target.value)} placeholder={fa?'پاسخ انگلیسی':'Your English answer'} dir="auto"/>}
             {stageFeedback && <div className={'feedback '+(stageFeedback.correct?'good':'bad')}>
               <b>{stageFeedback.correct?(fa?'درست است':'Correct'):(fa?'دوباره تلاش کن':'Try again')}</b>
-              <p>{stageFeedback.feedback}</p>
+              <p>{fa ? (stageFeedback.feedbackFa || stageFeedback.feedback) : stageFeedback.feedback}</p>
               {stageFeedback.correctAnswer && <small>{fa?'پاسخ درست: ':'Correct answer: '}{stageFeedback.correctAnswer}</small>}
               {stageFeedback.mastery && <p>{fa?'نتیجه آزمون: ':'Test score: '}{stageFeedback.mastery.score}% · {stageFeedback.mastery.passed?(fa?'تسلط تأیید شد':'Mastery achieved'):(fa?'هنوز به حد نصاب نرسیده‌ای':'Mastery not reached yet')}</p>}
             </div>}

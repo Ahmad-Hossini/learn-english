@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  LESSON_STAGES, getLessonStageAvailability, getMissingLessonStages, calculateMasteryResult,
+  LESSON_STAGES, getLessonStageAvailability, getMissingLessonStages, calculateMasteryResult, buildStageFeedback,
 } from '../tgcloud/lib/lessonFlow.js';
 
 test('defines the seven lesson stages in the agreed order', () => {
@@ -38,6 +38,15 @@ test('mastery requires a separately authored assessment and a passed create task
   });
   assert.equal(calculateMasteryResult(['t1'], ['t1', 't2'], true).passed, false);
   assert.equal(calculateMasteryResult(['t1', 't2'], ['t1', 't2'], true).passed, true);
+});
+
+test('stage feedback is actionable and available in Persian and English', () => {
+  const wrongCreate = buildStageFeedback('create', false);
+  assert.match(wrongCreate.en, /word order/i);
+  assert.match(wrongCreate.fa, /ترتیب واژه‌ها/);
+  const correctTest = buildStageFeedback('test', true);
+  assert.match(correctTest.en, /Correct/);
+  assert.match(correctTest.fa, /درست است/);
 });
 
 test('mastery threshold is configurable and bounded', () => {

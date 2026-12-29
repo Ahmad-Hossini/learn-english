@@ -4,7 +4,7 @@ import { exerciseAttempts, mistakes, progress } from '../schema.js';
 import { ensureUser } from '../lib/user.js';
 import { LESSONS, isLessonUnlocked } from '../lib/content.js';
 import { evaluateCreate, evaluateAssessment, getAssessmentIds } from '../lib/assessment.js';
-import { calculateMasteryResult } from '../lib/lessonFlow.js';
+import { calculateMasteryResult, buildStageFeedback } from '../lib/lessonFlow.js';
 import { reviewInterval } from '../lib/learningEngine.js';
 
 export default async function (input = {}, ctx) {
@@ -75,9 +75,11 @@ export default async function (input = {}, ctx) {
       },
     }).run();
   }
+  const feedback = buildStageFeedback(stage, result.correct);
   return {
     correct: result.correct,
-    feedback: result.correct ? 'Correct! Your answer has been saved.' : 'Not quite. Review the example and try again.',
+    feedback: feedback.en,
+    feedbackFa: feedback.fa,
     correctAnswer: result.correct ? null : result.expectedAnswer,
     stage,
     mastery,
