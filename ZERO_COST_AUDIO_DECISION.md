@@ -10,9 +10,9 @@ Use **Piper TTS** locally with the **en_US-ljspeech-medium** voice. The voice is
 
 1. English phrases are authored in the canonical server-side curriculum and alphabet content.
 2. The Node manifest builder collects lesson titles, descriptions, outcomes, explanations, examples, vocabulary, exercise prompts/options, Create/Test prompts, and alphabet letter/word/practice audio.
-3. Piper loads the voice model once and generates one WAV file per unique phrase in public/audio/.
-4. The generator verifies each WAV and removes obsolete files not present in the current manifest.
-5. The generated WAV files are committed with the curriculum update. The Telegram Mini App plays static assets; no TTS request is made at runtime.
+3. Piper loads the voice model once and generates one MP3 file per unique phrase in public/audio/, then FFmpeg encodes it at 64 kbps mono.
+4. The generator verifies each MP3 and removes obsolete files not present in the current manifest.
+5. The generated MP3 files are committed with the curriculum update. The Telegram Mini App plays static assets; no TTS request is made at runtime.
 
 ## Product requirements
 
@@ -28,8 +28,8 @@ Use **Piper TTS** locally with the **en_US-ljspeech-medium** voice. The voice is
 ## Constraints and honest trade-offs
 
 - Piper is a neural offline TTS engine; synthesis happens at maintenance/build time, not on learners' devices.
-- The Piper model is downloaded separately and is not committed to the repository.
-- WAV preserves the existing /audio/*.wav URL convention and avoids extra encoders, but uses more storage than compressed audio.
+- The Piper model is downloaded separately and is not committed to the repository. FFmpeg is used only during generation to create compact MP3 files.
+- MP3 preserves the existing /audio/*.mp3 URL convention and avoids extra encoders, but uses more storage than compressed audio.
 - GitHub Actions minutes, repository storage, and Mini App hosting limits are separate from TTS API charges; the pipeline uses no paid TTS provider.
 - The voice model and engine have separate licenses. Keep the LJSpeech model card and public-domain dataset reference with project records.
 - Do not silently fall back to browser speech synthesis or a paid provider. If an audio file is missing, show a clear unavailable state.

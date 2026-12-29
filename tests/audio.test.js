@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { audioFileName, audioUrl } from '../src/lib/audio.js';
 import { LESSONS } from '../tgcloud/lib/content.js';
 test('audio asset names are stable and URL-safe', () => {
-  assert.equal(audioFileName('I drink water.'), 'i-drink-water.wav');
-  assert.equal(audioUrl('Does she work here?'), '/audio/does-she-work-here.wav');
+  assert.equal(audioFileName('I drink water.'), 'i-drink-water.mp3');
+  assert.equal(audioUrl('Does she work here?'), '/audio/does-she-work-here.mp3');
 });
 test('long lesson sentences receive deterministic safe filenames', () => {
   const sentence = 'A very long instructional sentence '.repeat(12);

@@ -23,12 +23,12 @@ test('the five English vowel letters are explicitly identified', () => {
 
 test('recorded alphabet fallback maps every letter to its own individual audio file', () => {
   for (const letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
-    assert.equal(getAlphabetAudioFallback(letter), `alphabet-letter-${letter.toLowerCase()}.wav`);
+    assert.equal(getAlphabetAudioFallback(letter), `alphabet-letter-${letter.toLowerCase()}.mp3`);
   }
 });
 
 test('recorded word examples use the individual A-E clips when available', () => {
-  assert.equal(getAlphabetAudioFallback('A', 'word'), 'apple.wav');
-  assert.equal(getAlphabetAudioFallback('E', 'word'), 'egg.wav');
-  assert.equal(getAlphabetAudioFallback('Z', 'word'), 'zebra.wav');
+  assert.equal(getAlphabetAudioFallback('A', 'word'), 'apple.mp3');
+  assert.equal(getAlphabetAudioFallback('E', 'word'), 'egg.mp3');
+  assert.equal(getAlphabetAudioFallback('Z', 'word'), 'zebra.mp3');
 });

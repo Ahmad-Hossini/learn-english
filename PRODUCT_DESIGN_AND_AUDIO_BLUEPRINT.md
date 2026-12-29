@@ -320,13 +320,13 @@ This document does not implement TTS, generate audio files, change the database,
 
 ## 11. Approved zero-cost audio decision (supersedes the earlier provider comparison)
 
-The approved implementation uses Piper TTS with the en_US-ljspeech-medium American English voice. The voice is generated locally or in GitHub Actions and published as static WAV assets. Do not use paid TTS APIs, cloud speech generation, API keys, or per-character billing.
+The approved implementation uses Piper TTS with the en_US-ljspeech-medium American English voice. The voice is generated locally or in GitHub Actions and published as static MP3 assets. Do not use paid TTS APIs, cloud speech generation, API keys, or per-character billing.
 
 The workflow is:
 1. Author English phrases in the server-side curriculum and alphabet foundation.
 2. Build the complete phrase manifest from lessons, examples, vocabulary, exercise prompts/options, Create/Test prompts, and alphabet practice.
 3. Generate one local WAV file per unique phrase with Piper using npm run audio:generate.
-4. Verify the complete audio manifest and remove obsolete WAV assets.
+4. Verify the complete audio manifest and remove obsolete MP3 assets.
 5. Commit generated files under public/audio/ and play the static assets in the Telegram Mini App. Learners do not install Piper.
 
 The current implementation and maintainer instructions are in ZERO_COST_AUDIO_DECISION.md and scripts/README-piper-audio.md. The selected LJSpeech model card identifies the underlying dataset as public domain. Persian-script pronunciation remains an approximate guide and must not be presented as exact phonetics.

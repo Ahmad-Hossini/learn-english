@@ -31,7 +31,7 @@ for (const lesson of LESSONS) {
   }
 }
 for (const item of ALPHABET_LETTERS) {
-  add(item.letter, 'alphabet-letter-' + item.letter.toLowerCase() + '.wav');
+  add(item.letter, 'alphabet-letter-' + item.letter.toLowerCase() + '.mp3');
   add(item.word);
 }
 const alphabetQuestions = [
@@ -43,7 +43,7 @@ const alphabetQuestions = [
 for (const question of alphabetQuestions) {
   add(question.prompt);
   for (const option of question.options) {
-    if (/^[A-Z]$/.test(option)) add(option, 'alphabet-letter-' + option.toLowerCase() + '.wav');
+    if (/^[A-Z]$/.test(option)) add(option, 'alphabet-letter-' + option.toLowerCase() + '.mp3');
     else add(option);
   }
 }

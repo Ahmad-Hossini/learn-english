@@ -18,5 +18,5 @@ export function getAlphabetAudioFallback(letter, kind = 'letter') {
     const item = ALPHABET_LETTERS.find(entry => entry.letter === key);
     return item ? audioFileName(item.word) : null;
   }
-  return 'alphabet-letter-' + key.toLowerCase() + '.wav';
+  return 'alphabet-letter-' + key.toLowerCase() + '.mp3';
 }
