@@ -2,7 +2,7 @@ import { db } from 'sdk';
 import { eq, and, sql } from 'sdk/db';
 import { progress, exerciseAttempts, mistakes, streaks, badges } from '../schema.js';
 import { ensureUser } from '../lib/user.js';
-import { findExercise, isLessonUnlocked, LESSONS } from '../lib/content.js';
+import { findExercise, isLessonUnlocked } from '../lib/content.js';
 import { evaluateAnswer, reviewInterval, getUtcDayKey, getPreviousUtcDayKey, calculateLessonProgress } from '../lib/learningEngine.js';
 import { ensureXpLedger, awardExerciseXp } from '../lib/xpLedger.js';
 
@@ -47,6 +47,16 @@ export default async function (input = {}, ctx) {
   await ensureXpLedger(user);
 
   const result = evaluateAnswer(exercise, answer);
+  const feedbackFa = result.correct
+    ? 'درست است! الگوی این تمرین را به‌خوبی به‌کار بردی.'
+    : ({
+        empty_answer: 'هنوز پاسخی ننوشته‌ای. یک بار دیگر تلاش کن.',
+        word_order: 'معنی واژه‌ها درست است، اما ترتیب جمله را بررسی کن: فاعل، فعل، سپس مفعول.',
+        third_person_s: 'با he، she و it معمولاً به فعل s یا es اضافه می‌شود.',
+        do_does: 'برای he، she و it از does استفاده کن؛ بعد از does فعل ساده می‌آید.',
+        sentence_structure: 'ساختار جمله را بررسی کن؛ آیا همه بخش‌های لازم را نوشته‌ای؟',
+        grammar_or_word_choice: 'پاسخت را با الگوی درس مقایسه کن و به شکل فعل و انتخاب واژه‌ها دقت کن.',
+      }[result.errorType] || 'دوباره تلاش کن و به مثال درس توجه کن.');
   await db.insert(exerciseAttempts).values({
     userId: user.id, lessonId: lesson.id, exerciseId, answer,
     correct: result.correct, errorType: result.errorType,
@@ -122,7 +132,7 @@ export default async function (input = {}, ctx) {
   }
 
   return {
-    correct: result.correct, errorType: result.errorType, feedback: result.feedback,
+    correct: result.correct, errorType: result.errorType, feedback: result.feedback, feedbackFa,
     correctAnswer: result.correctAnswer, explanation: exercise.explanation,
     xpEarned, lessonCompleted: Boolean(persistedProgress.completed), lessonScore: persistedProgress.score, streak,
   };
