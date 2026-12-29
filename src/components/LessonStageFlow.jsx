@@ -119,7 +119,7 @@ export default function LessonStageFlow({
         <p>{fa ? guidance[1] : guidance[0]}</p>
       </aside>
 
-      {!isAlphabetLesson && <LessonMediaStrip vocabulary={vocabulary} examples={examples} fa={fa}/>}
+      {!isAlphabetLesson && ['learn','examples','listen'].includes(activeStage) && <LessonMediaStrip vocabulary={vocabulary} examples={examples} fa={fa}/>}
 
       {isAlphabetLesson && ['learn','examples','listen','practice'].includes(activeStage) && <AlphabetFoundation stage={activeStage} fa={fa} practice={practice}/>}
 
