@@ -1,6 +1,6 @@
 # Learn English — Curriculum Master Architecture
 
-Status: implementation baseline for the published curriculum.
+Status: implementation baseline; published content includes Pre-A1, A1, and initial B1/B2 sequences.
 Product: Learn English Telegram Mini App.
 Audience: Persian-speaking learners starting from zero; content remains useful to other learners.
 
@@ -79,24 +79,42 @@ Across a unit, balance four strands:
 
 Do not force all four strands into every tiny lesson if that overloads a beginner; balance them across a short sequence and unit.
 
-## 7. Beginner sequence — implementation order
+## 7. Beginner sequence — published implementation
 
 ### Pre-A1 foundation
-1. Alphabet: letter shapes, names, uppercase/lowercase, vowel-letter awareness.
-2. Letter sounds and blending: common consonant sounds, short vowels, CVC decoding.
-3. Short-vowel word families and phoneme segmentation.
-4. Common consonant digraphs and initial/final blends.
-5. Read and spell familiar words in short phrases.
-6. Classroom language and essential greetings.
-7. Personal information and simple supported exchanges.
-8. Subject pronouns and be-verb patterns in context.
-9. Numbers, dates, time, and everyday vocabulary.
-10. Consolidation unit with listening, reading, spelling, and speaking checks.
+1. Alphabet knowledge: uppercase/lowercase, letter names, vowel-letter awareness.
+2. Letter-sound connection and initial blending: common consonants, short vowels, CVC words.
+3. Greetings and basic social language.
+4. Personal introductions and essential personal information.
+5. Subject pronouns and be-verb patterns in context.
+6. Short-vowel discrimination and CVC decoding: map, men, sit, hot, sun.
+7. Common digraphs and initial consonant blends: sh, ch, th, st, fl.
 
-This is a sequence contract, not a promise that all ten units are already published. A lesson is inserted only when its content, audio, assessment, and tests are ready.
+Teaching boundary: alphabet knowledge, phonemic awareness and phonics are distinct. A letter name is not a phoneme; two-letter digraphs may represent one sound, while blends preserve multiple sounds. The course begins simple listening and speaking exchanges alongside decoding rather than postponing communication until phonics is complete.
 
-### A1 and beyond
-Continue with sentence structure, everyday vocabulary in context, routines, questions and negatives, descriptions, needs, directions, simple narratives, and progressively longer texts and interactions. Expand only after the Pre-A1 foundation and current A1 content pass the same quality gates.
+### A1 beginner
+1. Basic sentence word order.
+2. Daily routines and present simple.
+3. Questions and negatives with do/does.
+4. Objects, articles, plurals and demonstratives.
+5. Family and possessives.
+6. Home and location.
+7. Finished past events with regular and common irregular verbs.
+8. Future intentions and polite requests.
+
+### Intermediate B1 — published pilot sequence
+1. Life experiences: past simple vs present perfect.
+2. Opinions and reasons: because, for example, although, however.
+3. Everyday problem-solving: clarification, advice and suggestions.
+4. Goals and future plans: intention, arrangement and prediction.
+
+### Upper-intermediate B2 — published pilot sequence
+1. Balanced arguments: claims, evidence, concessions and counterarguments.
+2. Complex possibilities: second and third conditionals.
+3. Objective reporting: passive structures and attribution.
+4. Synthesis: summarising, comparing and connecting findings.
+
+The B1/B2 content is a first published sequence, not a claim that the entire CEFR level is covered. Each level needs additional units, varied authentic input, calibrated performance tasks and human content review before being described as a complete CEFR course.
 
 ## 8. Assessment and mastery
 

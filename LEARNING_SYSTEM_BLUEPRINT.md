@@ -1,6 +1,6 @@
 # Learning System Blueprint
 
-Status: product and engineering specification; not a claim that these capabilities are implemented.
+Status: evolving product and engineering specification. Initial Pre-A1/A1 plus B1/B2 lesson sequences are now authored; complete CEFR coverage and calibrated proficiency assessment are not yet claimed.
 Target branch: feat/premium-learning-experience
 Scope: English learning from Pre-A1 foundations through CEFR C2.
 
@@ -134,3 +134,14 @@ Store item-level outcomes, error categories, last practice time, next due time, 
 - Unit and level assessments cover all required skills.
 - Automated tests, build, and a real Telegram Mini App smoke test pass.
 - Human content review is complete.
+
+
+## Curriculum expansion implementation note (2026-12-29)
+
+The repository now contains:
+- Pre-A1: 7 lessons, including alphabet, letter-sound blending, short-vowel discrimination, and digraph/blend recognition.
+- A1: 8 lessons, adding past events and future plans/polite requests.
+- B1: 4 initial lessons on experiences, supported opinions, problem-solving, and future plans.
+- B2: 4 initial lessons on argumentation, conditionals, objective reporting, and synthesis.
+
+Every new lesson has bilingual instruction, examples, vocabulary, guided exercises, a server-side independent Create task, and a separate assessment bank. The public lesson endpoint must continue stripping answer keys. These are initial course sequences, not complete CEFR syllabi; further units, listening assets, speaking/writing performance rubrics, item calibration and learner pilots remain release requirements.
