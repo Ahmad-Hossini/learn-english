@@ -1,4 +1,5 @@
 // Server-only assessment catalogue. Never expose acceptedAnswers to clients.
+import { EXPANDED_STAGES } from './expandedCurriculum.js';
 const STAGES = {
   'pre-a1-alphabet-sounds': {
     createTask: { prompt: 'Write the English alphabet from A to Z in the correct order.', instructionFa: 'حروف الفبای انگلیسی را از A تا Z به ترتیب درست بنویس. می‌توانی بین حروف فاصله یا خط تیره بگذاری.', acceptedAnswers: ['ABCDEFGHIJKLMNOPQRSTUVWXYZ'] },
@@ -92,6 +93,7 @@ const STAGES = {
       { id: 'hp-t3', prompt: 'Choose the correct sentence.', options: ['There is two chairs.', 'There are two chairs.'], acceptedAnswers: ['There are two chairs.'] },
     ],
   },
+  ...EXPANDED_STAGES,
 };
 
 const CREATE_RULES = {
