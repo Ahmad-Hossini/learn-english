@@ -21,6 +21,18 @@ const LESSON_SKILLS = Object.freeze({
   'a1-objects-and-things': ['vocabulary', 'reading', 'listening', 'speaking'],
   'a1-family-and-possessives': ['vocabulary', 'grammar', 'reading', 'writing'],
   'a1-home-and-places': ['vocabulary', 'reading', 'speaking', 'writing'],
+  'pre-a1-short-vowels': ['pronunciation', 'listening', 'reading', 'writing'],
+  'pre-a1-digraphs-blends': ['pronunciation', 'listening', 'reading', 'writing'],
+  'a1-past-events': ['grammar', 'listening', 'speaking', 'writing', 'vocabulary'],
+  'a1-plans-requests': ['grammar', 'listening', 'speaking', 'vocabulary'],
+  'b1-experiences': ['grammar', 'listening', 'speaking', 'writing'],
+  'b1-opinions-reasons': ['speaking', 'writing', 'grammar', 'vocabulary'],
+  'b1-problem-solving': ['listening', 'speaking', 'vocabulary', 'grammar'],
+  'b1-plans-goals': ['speaking', 'listening', 'grammar', 'writing'],
+  'b2-arguments': ['speaking', 'writing', 'reading', 'vocabulary'],
+  'b2-conditionals': ['grammar', 'writing', 'reading', 'speaking'],
+  'b2-reports-passive': ['reading', 'writing', 'grammar', 'vocabulary'],
+  'b2-synthesis': ['reading', 'writing', 'vocabulary', 'speaking'],
 });
 
 export function getLessonSkillFocus(lessonId) {
