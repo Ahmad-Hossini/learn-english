@@ -4,7 +4,7 @@ import { exerciseAttempts, mistakes, progress } from '../schema.js';
 import { ensureUser } from '../lib/user.js';
 import { LESSONS, isLessonUnlocked } from '../lib/content.js';
 import { evaluateCreate, evaluateAssessment, getAssessmentIds } from '../lib/assessment.js';
-import { calculateMasteryResult, buildStageFeedback } from '../lib/lessonFlow.js';
+import { calculateMasteryResult, buildStageFeedback, getStageSubmissionGate } from '../lib/lessonFlow.js';
 import { reviewInterval } from '../lib/learningEngine.js';
 
 export default async function (input = {}, ctx) {
@@ -19,6 +19,23 @@ export default async function (input = {}, ctx) {
   const progressRows = await db.select().from(progress).where(eq(progress.userId, user.id)).all();
   const completed = new Set(progressRows.filter((row) => row.completed).map((row) => row.lessonId));
   if (!isLessonUnlocked(lesson, completed)) return { error: 'Complete the previous lesson first.', code: 'LESSON_LOCKED' };
+
+  const priorAttempts = await db.select().from(exerciseAttempts).where(and(
+    eq(exerciseAttempts.userId, user.id), eq(exerciseAttempts.lessonId, lessonId),
+  )).all();
+  const assessmentIds = getAssessmentIds(lessonId);
+  const gate = getStageSubmissionGate({ lesson, stage, questionId, attempts: priorAttempts, assessmentIds });
+  if (!gate.allowed) {
+    const messages = {
+      PRACTICE_INCOMPLETE: 'Complete every guided practice exercise correctly before continuing.',
+      CREATE_REQUIRED: 'Complete the independent Create task before starting the test.',
+      ASSESSMENT_SEQUENCE: 'Pass the previous assessment question before continuing.',
+      ASSESSMENT_NOT_FOUND: 'Assessment question not found.',
+      INVALID_STAGE: 'This lesson stage cannot be submitted.',
+    };
+    return { error: messages[gate.code] || 'Complete the previous learning step first.', code: gate.code,
+      missingPracticeCount: gate.missingPracticeCount };
+  }
 
   const result = stage === 'create'
     ? evaluateCreate(lessonId, answer)
