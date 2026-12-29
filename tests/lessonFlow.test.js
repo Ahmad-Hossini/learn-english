@@ -54,3 +54,27 @@ test('mastery threshold is configurable and bounded', () => {
   assert.equal(calculateMasteryResult(['t1'], ['t1', 't2'], true, 101).passed, false);
   assert.equal(calculateMasteryResult(['t1'], [], true).passed, false);
 });
+
+
+test('stage gate requires all guided practice answers before Create', async () => {
+  const { getStageSubmissionGate } = await import('../tgcloud/lib/lessonFlow.js');
+  const lesson = { id: 'lesson-1', exercises: [{ id: 'p1' }, { id: 'p2' }] };
+  assert.deepEqual(getStageSubmissionGate({
+    lesson, stage: 'create', attempts: [{ exerciseId: 'p1', correct: true }],
+  }), { allowed: false, code: 'PRACTICE_INCOMPLETE', missingPracticeCount: 1 });
+  assert.deepEqual(getStageSubmissionGate({
+    lesson, stage: 'create', attempts: [{ exerciseId: 'p1', correct: true }, { exerciseId: 'p2', correct: true }],
+  }), { allowed: true });
+});
+
+test('server stage gate requires Create and previous assessment answers before Test', async () => {
+  const { getStageSubmissionGate } = await import('../tgcloud/lib/lessonFlow.js');
+  const lesson = { id: 'lesson-1', exercises: [{ id: 'p1' }] };
+  const base = [{ exerciseId: 'p1', correct: true }];
+  const ids = ['q1', 'q2', 'q3'];
+  assert.equal(getStageSubmissionGate({ lesson, stage: 'test', questionId: 'q1', attempts: base, assessmentIds: ids }).code, 'CREATE_REQUIRED');
+  const afterCreate = [...base, { exerciseId: 'stage:create:lesson-1', correct: true }];
+  assert.equal(getStageSubmissionGate({ lesson, stage: 'test', questionId: 'q3', attempts: afterCreate, assessmentIds: ids }).code, 'ASSESSMENT_SEQUENCE');
+  const afterFirst = [...afterCreate, { exerciseId: 'stage:test:lesson-1:q1', correct: true }];
+  assert.deepEqual(getStageSubmissionGate({ lesson, stage: 'test', questionId: 'q2', attempts: afterFirst, assessmentIds: ids }), { allowed: true });
+});
