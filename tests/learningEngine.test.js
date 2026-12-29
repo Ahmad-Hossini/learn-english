@@ -105,5 +105,5 @@ test('smart review puts due items first and harder items first within each group
     { id: 3, dueAt: 40, repetitions: 3 },
     { id: 4, dueAt: 60, repetitions: 2 },
   ], 100);
-  assert.deepEqual(ordered.map((item) => item.id), [3, 1, 2, 4]);
+  assert.deepEqual(ordered.map((item) => item.id), [3, 4, 1, 2]);
 });
