@@ -2,7 +2,7 @@ import { db } from 'sdk';
 import { eq, and, sql } from 'sdk/db';
 import { progress, exerciseAttempts, mistakes, streaks, badges } from '../schema.js';
 import { ensureUser } from '../lib/user.js';
-import { findExercise, LESSONS, isLessonUnlocked } from '../lib/content.js';
+import { findExercise, isLessonUnlocked } from '../lib/content.js';
 import { evaluateAnswer, reviewInterval, getUtcDayKey, getPreviousUtcDayKey, calculateLessonProgress } from '../lib/learningEngine.js';
 import { ensureXpLedger, awardExerciseXp } from '../lib/xpLedger.js';
 
