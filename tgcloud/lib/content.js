@@ -306,8 +306,10 @@ export function findExercise(id) {
   return null;
 }
 
-export function isLessonUnlocked(lesson, completedLessonIds) {
+export function isLessonUnlocked(lesson, completedLessonIds = new Set()) {
+  if (!lesson || !(completedLessonIds instanceof Set)) return false;
   const ordered = LESSONS.filter((item) => item.level === lesson.level).sort((a, b) => a.order - b.order);
   const index = ordered.findIndex((item) => item.id === lesson.id);
-  return index <= 0 || completedLessonIds.has(ordered[index - 1].id);
+  if (index < 0) return false;
+  return index === 0 || completedLessonIds.has(ordered[index - 1].id);
 }
