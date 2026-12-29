@@ -45,7 +45,7 @@ jobs:
         run: npm ci
       - name: Generate and verify all audio
         run: npm run audio:generate
-      - name: Commit generated WAV assets
+      - name: Commit generated MP3 assets
         run: |
           mkdir -p /tmp/piper-audio
           cp public/audio/*.mp3 /tmp/piper-audio/

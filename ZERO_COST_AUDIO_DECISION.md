@@ -29,7 +29,7 @@ Use **Piper TTS** locally with the **en_US-ljspeech-medium** voice. The voice is
 
 - Piper is a neural offline TTS engine; synthesis happens at maintenance/build time, not on learners' devices.
 - The Piper model is downloaded separately and is not committed to the repository. FFmpeg is used only during generation to create compact MP3 files.
-- MP3 preserves the existing /audio/*.mp3 URL convention and avoids extra encoders, but uses more storage than compressed audio.
+- MP3 keeps the stable phrase-based filenames while changing the extension from WAV to MP3. It is substantially smaller than WAV, improving mobile downloads.
 - GitHub Actions minutes, repository storage, and Mini App hosting limits are separate from TTS API charges; the pipeline uses no paid TTS provider.
 - The voice model and engine have separate licenses. Keep the LJSpeech model card and public-domain dataset reference with project records.
 - Do not silently fall back to browser speech synthesis or a paid provider. If an audio file is missing, show a clear unavailable state.
@@ -37,6 +37,7 @@ Use **Piper TTS** locally with the **en_US-ljspeech-medium** voice. The voice is
 ## Commands
 
 python -m pip install piper-tts
+# Install FFmpeg with your package manager (Termux: pkg install ffmpeg)
 mkdir -p .piper-voices
 python -m piper_tts.download_voices en_US-ljspeech-medium --data-dir .piper-voices
 npm run audio:generate
