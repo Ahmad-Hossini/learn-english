@@ -107,7 +107,7 @@ export const LESSONS = [
     ]
   },
   {
-    id: 'pre-a1-introductions', level: 'PRE-A1', order: 3, title: 'Introduce yourself',
+    id: 'pre-a1-introductions', level: 'PRE-A1', order: 4, title: 'Introduce yourself',
     titleFa: 'خودت را معرفی کن', description: 'Say your name, age, country, city, and what you do.', descriptionFa: 'نام، سن، کشور، شهر و شغل یا وضعیت تحصیلی خود را بیان کن.',
     duration: 8, pattern: 'My name is… / I am… / I live in…', patternFa: 'اسم من… است / من… هستم / من در… زندگی می‌کنم',
     explanation: 'Learn these useful self-introduction phrases as complete expressions: My name is…, I am … years old, I am from…, and I live in…. Use them to share basic information. The next lesson explains subject pronouns and the am/is/are grammar behind some of these phrases.', explanationFa: 'این عبارت‌های کاربردی معرفی خود را به شکل یک الگوی کامل یاد بگیر: My name is…، I am … years old، I am from… و I live in…. در این درس از آن‌ها برای معرفی اطلاعات ساده استفاده کن؛ درس بعدی ضمیرهای فاعلی و دستور am/is/are را جداگانه توضیح می‌دهد.',
@@ -133,7 +133,7 @@ export const LESSONS = [
     ]
   },
   {
-    id: 'pre-a1-pronouns-to-be', level: 'PRE-A1', order: 4, title: 'Use pronouns and am, is, are',
+    id: 'pre-a1-pronouns-to-be', level: 'PRE-A1', order: 5, title: 'Use pronouns and am, is, are',
     titleFa: 'ضمیرها و am، is، are را یاد بگیر', description: 'Build simple positive, negative, and question sentences.', descriptionFa: 'جمله‌های ساده مثبت، منفی و سؤالی بساز.',
     duration: 9, pattern: 'Subject + am / is / are', patternFa: 'فاعل + am / is / are',
     explanation: 'Use am with I. Use is with he, she and it. Use are with you, we and they. To make a negative sentence, add not after am, is or are. To ask a question, move am, is or are to the beginning.', explanationFa: 'با I از am استفاده کن. با he، she و it از is و با you، we و they از are استفاده می‌شود. برای منفی کردن، not را بعد از فعل بیاور. برای ساخت سؤال، am یا is یا are را به ابتدای جمله منتقل کن.',
