@@ -4,9 +4,10 @@ import { LEVELS, LESSONS, getPublicLessons, isLessonUnlocked } from '../tgcloud/
 
 const foundation = LESSONS.filter((lesson) => lesson.level === 'PRE-A1');
 
-test('publishes the four ordered Pre-A1 foundation lessons and preserves the original A1 lessons', () => {
+test('publishes the five ordered Pre-A1 foundation lessons and preserves the original A1 lessons', () => {
   assert.deepEqual(foundation.map((lesson) => lesson.id), [
     'pre-a1-alphabet-sounds',
+    'pre-a1-letter-sounds',
     'pre-a1-greetings',
     'pre-a1-introductions',
     'pre-a1-pronouns-to-be',
@@ -31,7 +32,7 @@ test('every foundation lesson has bilingual examples, vocabulary, and guided exe
 
 test('public lesson payload never exposes answer keys', () => {
   const published = getPublicLessons().filter((lesson) => lesson.level === 'PRE-A1');
-  assert.equal(published.length, 4);
+  assert.equal(published.length, 5);
   for (const lesson of published) {
     for (const exercise of lesson.exercises) {
       assert.equal(Object.hasOwn(exercise, 'acceptedAnswers'), false);
