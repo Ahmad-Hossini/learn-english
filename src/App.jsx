@@ -53,8 +53,8 @@ export default function App(){
   const target=lessons.find(x=>x.id===item.lessonId);
   if(!target){setTab('review');return;}
   const index=target.exercises.findIndex(x=>x.id===item.exerciseId);
-  setLesson(target);setStep(Math.max(0,index));setAnswer(item.userAnswer||'');setFeedback(null);
-  setCreateDraft('');setStageAnswer(item.userAnswer||'');setStageFeedback(null);setTestIndex(0);
+  setLesson(target);setStep(Math.max(0,index));setAnswer('');setFeedback(null);
+  setCreateDraft('');setStageAnswer('');setStageFeedback(null);setTestIndex(0);
   setStageData(null);setActiveStage('practice');setError('');setTab('lesson');
   if(item.exerciseId.startsWith('stage:')){
     try{
