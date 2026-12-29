@@ -2,7 +2,7 @@ import { db } from 'sdk';
 import { eq, and, sql } from 'sdk/db';
 import { progress, exerciseAttempts, mistakes, streaks, badges } from '../schema.js';
 import { ensureUser } from '../lib/user.js';
-import { findExercise, LESSONS } from '../lib/content.js';
+import { findExercise, isLessonUnlocked } from '../lib/content.js';
 import { evaluateAnswer, reviewInterval, getUtcDayKey, getPreviousUtcDayKey, calculateLessonProgress } from '../lib/learningEngine.js';
 import { ensureXpLedger, awardExerciseXp } from '../lib/xpLedger.js';
 
@@ -39,16 +39,24 @@ export default async function (input = {}, ctx) {
   const found = findExercise(exerciseId);
   if (!found) return { error: 'Exercise not found.' };
   const { lesson, exercise } = found;
-  const orderedLessons = LESSONS.filter((item) => item.level === lesson.level).sort((a, b) => a.order - b.order);
-  const lessonIndex = orderedLessons.findIndex((item) => item.id === lesson.id);
-  if (lessonIndex > 0) {
-    const previousLesson = orderedLessons[lessonIndex - 1];
-    const previousProgress = await db.select().from(progress).where(and(eq(progress.userId, user.id), eq(progress.lessonId, previousLesson.id))).get();
-    if (!previousProgress?.completed) return { error: 'Complete the previous lesson before starting this one.', code: 'LESSON_LOCKED' };
+  const completedRows = await db.select().from(progress).where(eq(progress.userId, user.id)).all();
+  const completedLessonIds = new Set(completedRows.filter((row) => row.completed).map((row) => row.lessonId));
+  if (!isLessonUnlocked(lesson, completedLessonIds)) {
+    return { error: 'Complete the previous lesson before starting this one.', code: 'LESSON_LOCKED' };
   }
   await ensureXpLedger(user);
 
   const result = evaluateAnswer(exercise, answer);
+  const feedbackFa = result.correct
+    ? 'درست است! الگوی این تمرین را به‌خوبی به‌کار بردی.'
+    : ({
+        empty_answer: 'هنوز پاسخی ننوشته‌ای. یک بار دیگر تلاش کن.',
+        word_order: 'معنی واژه‌ها درست است، اما ترتیب جمله را بررسی کن: فاعل، فعل، سپس مفعول.',
+        third_person_s: 'با he، she و it معمولاً به فعل s یا es اضافه می‌شود.',
+        do_does: 'برای he، she و it از does استفاده کن؛ بعد از does فعل ساده می‌آید.',
+        sentence_structure: 'ساختار جمله را بررسی کن؛ آیا همه بخش‌های لازم را نوشته‌ای؟',
+        grammar_or_word_choice: 'پاسخت را با الگوی درس مقایسه کن و به شکل فعل و انتخاب واژه‌ها دقت کن.',
+      }[result.errorType] || 'دوباره تلاش کن و به مثال درس توجه کن.');
   await db.insert(exerciseAttempts).values({
     userId: user.id, lessonId: lesson.id, exerciseId, answer,
     correct: result.correct, errorType: result.errorType,
@@ -113,7 +121,7 @@ export default async function (input = {}, ctx) {
   }).run();
   const persistedProgress = (await db.select().from(progress).where(and(
     eq(progress.userId, user.id), eq(progress.lessonId, lesson.id),
-  )).get()) || { completed, score };
+  )).get()) || { completed: false, score: 0 };
 
   const xpEarned = result.correct ? await awardExerciseXp(user.id, exerciseId) : 0;
   const streak = await updateStreak(user.id);
@@ -124,7 +132,7 @@ export default async function (input = {}, ctx) {
   }
 
   return {
-    correct: result.correct, errorType: result.errorType, feedback: result.feedback,
+    correct: result.correct, errorType: result.errorType, feedback: result.feedback, feedbackFa,
     correctAnswer: result.correctAnswer, explanation: exercise.explanation,
     xpEarned, lessonCompleted: Boolean(persistedProgress.completed), lessonScore: persistedProgress.score, streak,
   };
