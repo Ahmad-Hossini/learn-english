@@ -16,7 +16,7 @@ const STAGES = {
       { id: 'ph-t1', prompt: 'The name of M is “em”. What sound does it make in map?', options: ['/m/', '/s/', '/t/'], acceptedAnswers: ['/m/'] },
       { id: 'ph-t2', prompt: 'Which word begins with /s/?', options: ['sun', 'map', 'pen'], acceptedAnswers: ['sun'] },
       { id: 'ph-t3', prompt: 'Which short vowel sound is in sit?', options: ['/æ/', '/ɪ/', '/ʌ/'], acceptedAnswers: ['/ɪ/'] },
-      { id: 'ph-t4', prompt: 'Blend /p/ + /e/ + /n/.', options: ['pan', 'pen', 'pin'], acceptedAnswers: ['pen'] },
+      { id: 'ph-t4', prompt: 'Blend /p/ + /ɛ/ + /n/.', options: ['pan', 'pen', 'pin'], acceptedAnswers: ['pen'] },
       { id: 'ph-t5', prompt: 'Which word has the same middle vowel sound as map?', options: ['sit', 'cat', 'pen'], acceptedAnswers: ['cat'] },
     ],
   },
