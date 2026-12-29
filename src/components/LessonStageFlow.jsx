@@ -9,10 +9,50 @@ const STAGES = [
   ['examples', 'Examples', 'مثال‌ها'],
   ['listen', 'Listen', 'شنیداری'],
   ['practice', 'Practice', 'تمرین'],
-  ['create', 'Create', 'ساخت جمله'],
+  ['create', 'Create', 'ساخت مستقل'],
   ['test', 'Test', 'آزمون'],
   ['review', 'Review', 'مرور'],
 ];
+
+const STAGE_GUIDANCE = {
+  learn: ['Understand one new idea before moving on.', 'اول مفهوم اصلی را بفهم؛ هنوز لازم نیست چیزی را حفظ کنی.'],
+  examples: ['Notice how the new idea works in real examples.', 'در مثال‌ها ببین مفهوم تازه چطور استفاده می‌شود.'],
+  listen: ['Listen more than once. Then repeat aloud.', 'چند بار گوش بده؛ بعد با صدای بلند تکرار کن.'],
+  practice: ['Try each small task. Read the feedback before continuing.', 'تمرین‌ها را یکی‌یکی حل کن و بازخورد را بخوان.'],
+  create: ['Use what you learned to make a new answer yourself.', 'با آموخته‌هایت یک پاسخ تازه و مستقل بساز.'],
+  test: ['Answer without copying the examples.', 'بدون نگاه‌کردن به مثال‌ها پاسخ بده.'],
+  review: ['Check what you can now understand and use.', 'بررسی کن اکنون چه چیزی را می‌توانی بفهمی و به‌کار ببری.'],
+};
+
+const PART_LABELS = {
+  subject: ['Who?', 'چه کسی؟'],
+  verb: ['Action', 'چه کاری؟'],
+  object: ['What?', 'چه چیزی؟'],
+  'am / is / are': ['Be verb', 'فعل بودن'],
+  'do / does': ['Question helper', 'کمک‌فعل سؤال'],
+  'not': ['Negative', 'منفی‌ساز'],
+};
+
+function ConceptVisual({ pattern, fa }) {
+  if (!pattern) return null;
+  const parts = pattern.split(/\s*\+\s*/).filter(Boolean);
+  return (
+    <div className="lesson-concept-visual" aria-label={fa ? 'نمای تصویری مفهوم درس' : 'Visual lesson concept'}>
+      <small>{fa ? 'نقشهٔ مفهوم' : 'THE IDEA, VISUALLY'}</small>
+      <div className="lesson-concept-flow">
+        {parts.map((part, index) => {
+          const key = part.toLowerCase().replace(/[()]/g, '').trim();
+          const label = PART_LABELS[key] || [part, 'بخش جمله'];
+          return <div className="lesson-concept-part" key={part + index}>
+            <b dir="auto">{part}</b>
+            <span>{fa ? label[1] : label[0]}</span>
+          </div>;
+        })}
+      </div>
+      <p>{fa ? 'ترتیب بخش‌ها مهم است. هر بخش را جداگانه تشخیص بده، سپس آن‌ها را کنار هم قرار بده.' : 'The order matters. Identify each part, then put the parts together.'}</p>
+    </div>
+  );
+}
 
 export default function LessonStageFlow({
   lesson, lang = 'en', rtl = false, activeStage, onStageChange,
@@ -38,6 +78,7 @@ export default function LessonStageFlow({
   const visibleStages = STAGES.filter((stage) => stageReady[stage[0]]);
   const activeStageIndex = Math.max(0, visibleStages.findIndex((stage) => stage[0] === activeStage));
   const skillFocus = getLessonSkillFocus(lesson.id);
+  const guidance = STAGE_GUIDANCE[activeStage] || STAGE_GUIDANCE.learn;
 
   return (
     <div className={'lesson-flow' + (rtl ? ' lesson-flow-rtl' : '')} dir={rtl ? 'rtl' : 'ltr'}>
@@ -45,14 +86,20 @@ export default function LessonStageFlow({
         <small>{fa ? 'درس' : 'LESSON'}</small>
         <h1>{title}</h1>
         <p>{fa ? (lesson.descriptionFa || lesson.description) : lesson.description}</p>
+        <div className="lesson-outcome">
+          <span aria-hidden="true">◎</span>
+          <div><b>{fa ? 'هدف این درس' : 'YOUR LEARNING GOAL'}</b>
+            <p>{fa ? (lesson.outcomeFa || lesson.descriptionFa || lesson.description) : (lesson.outcome || lesson.description)}</p>
+          </div>
+        </div>
         {!!skillFocus.length && <div className="lesson-skill-focus">
-          <span>{fa ? 'تمرکز این درس' : 'SKILL FOCUS'}</span>
+          <span>{fa ? 'مهارت‌هایی که تمرین می‌کنی' : 'SKILLS YOU WILL PRACTISE'}</span>
           {skillFocus.map((skill) => <em key={skill.key}>{fa ? skill.fa : skill.en}</em>)}
         </div>}
       </header>
 
-      <div className="lesson-stage-progress">
-        <div><small>{fa ? 'مرحله' : 'STEP'} {activeStageIndex + 1} {fa ? 'از' : 'OF'} {visibleStages.length}</small><b>{fa ? visibleStages[activeStageIndex]?.[2] : visibleStages[activeStageIndex]?.[1]}</b></div>
+      <div className="lesson-stage-progress" aria-live="polite">
+        <div><small>{fa ? 'پیشرفت درس' : 'LESSON PROGRESS'} · {activeStageIndex + 1} {fa ? 'از' : 'OF'} {visibleStages.length}</small><b>{fa ? visibleStages[activeStageIndex]?.[2] : visibleStages[activeStageIndex]?.[1]}</b></div>
         <div className="lesson-stage-progress-track"><span style={{ width: (((activeStageIndex + 1) / Math.max(visibleStages.length, 1)) * 100) + '%' }} /></div>
       </div>
       <nav className="lesson-stage-tabs" aria-label={fa ? 'مراحل درس' : 'Lesson stages'}>
@@ -67,56 +114,64 @@ export default function LessonStageFlow({
         ))}
       </nav>
 
-      {!isAlphabetLesson && <LessonMediaStrip vocabulary={vocabulary} examples={examples} fa={fa}/>} 
+      <aside className="lesson-stage-guidance">
+        <span aria-hidden="true">{activeStage === 'test' ? '✦' : activeStage === 'listen' ? '♫' : '→'}</span>
+        <p>{fa ? guidance[1] : guidance[0]}</p>
+      </aside>
+
+      {!isAlphabetLesson && <LessonMediaStrip vocabulary={vocabulary} examples={examples} fa={fa}/>}
 
       {isAlphabetLesson && ['learn','examples','listen','practice'].includes(activeStage) && <AlphabetFoundation stage={activeStage} fa={fa} practice={practice}/>}
 
       {!isAlphabetLesson && activeStage === 'learn' && <section className="lesson-stage-panel">
-        <small className="lesson-stage-eyebrow">{fa ? 'یاد بگیر' : 'LEARN'}</small>
-        {pattern && <div className="lesson-pattern" dir="auto">{pattern}</div>}
+        <small className="lesson-stage-eyebrow">{fa ? '۱ · مفهوم را یاد بگیر' : '01 · UNDERSTAND'}</small>
+        {pattern && <ConceptVisual pattern={pattern} fa={fa}/>}
         {explanation && <p>{explanation}</p>}
       </section>}
 
       {!isAlphabetLesson && activeStage === 'examples' && <section className="lesson-stage-panel">
-        <small className="lesson-stage-eyebrow">{fa ? 'مثال‌ها' : 'EXAMPLES'}</small>
-        <h2>{fa ? 'نمونه جمله‌ها' : 'Example sentences'}</h2>
+        <small className="lesson-stage-eyebrow">{fa ? '۲ · در مثال ببین' : '02 · SEE IT IN CONTEXT'}</small>
+        <h2>{fa ? 'نمونه‌های واقعی' : 'Examples in context'}</h2>
         <div className="lesson-learn-examples">
           {examples.map((item, index) => <article className="lesson-example" key={index}>
-            <div>
+            <div className="lesson-example-copy">
+              <small className="lesson-example-number">{fa ? 'مثال' : 'EXAMPLE'} {index + 1}</small>
               <b dir="ltr">{item.en}</b>
               {item.fa && <p className="lesson-translation">{item.fa}</p>}
               {item.pronunciationFa && fa && <small className="lesson-pronunciation" dir="rtl">{item.pronunciationFa}</small>}
             </div>
+            <AudioButton text={item.en} label={fa ? 'گوش کن' : 'Listen'}/>
           </article>)}
         </div>
       </section>}
 
       {!isAlphabetLesson && activeStage === 'listen' && <section className="lesson-stage-panel">
-        <small className="lesson-stage-eyebrow">{fa ? 'شنیداری' : 'LISTEN'}</small>
-        <h2>{fa ? 'گوش بده و تکرار کن' : 'Listen and repeat'}</h2>
-        <p>{fa ? 'هر جمله را گوش بده، معنی را درک کن و سپس با صدای بلند تکرار کن.' : 'Listen to each sentence, understand it, then repeat it aloud.'}</p>
+        <small className="lesson-stage-eyebrow">{fa ? '۳ · گوش بده و تکرار کن' : '03 · LISTEN & REPEAT'}</small>
+        <h2>{fa ? 'اول گوش کن، بعد تکرار کن' : 'Listen first. Then repeat.'}</h2>
+        <p>{fa ? 'به صدا دقت کن. معنی جمله را بفهم و سپس آن را با صدای بلند تکرار کن. لازم نیست سریع صحبت کنی.' : 'Notice the sounds, understand the meaning, then repeat aloud. There is no need to speak quickly.'}</p>
         <div className="lesson-learn-examples">
           {examples.map((item, index) => <article className="lesson-example" key={index}>
-            <div><b dir="ltr">{item.en}</b>{item.fa && <p className="lesson-translation">{item.fa}</p>}</div>
+            <div><small className="lesson-example-number">{fa ? 'جمله' : 'SENTENCE'} {index + 1}</small><b dir="ltr">{item.en}</b>{item.fa && <p className="lesson-translation">{item.fa}</p>}</div>
             <AudioButton text={item.en} label={fa ? 'پخش صوت' : 'Play audio'}/>
           </article>)}
         </div>
       </section>}
 
       {!isAlphabetLesson && activeStage === 'practice' && <section className="lesson-stage-panel">
-        <small className="lesson-stage-eyebrow">{fa ? 'تمرین' : 'PRACTICE'}</small>
+        <small className="lesson-stage-eyebrow">{fa ? '۴ · تمرین هدایت‌شده' : '04 · GUIDED PRACTICE'}</small>
+        <h2>{fa ? 'حالا با راهنمایی تمرین کن' : 'Now practise with guidance'}</h2>
         {practice}
       </section>}
 
       {activeStage === 'create' && <section className="lesson-stage-panel">
-        <small className="lesson-stage-eyebrow">{fa ? 'خودت بساز' : 'CREATE'}</small>
-        <h2>{fa ? 'یک پاسخ از خودت بساز' : 'Create your own response'}</h2>
+        <small className="lesson-stage-eyebrow">{fa ? '۵ · خودت تولید کن' : '05 · CREATE INDEPENDENTLY'}</small>
+        <h2>{fa ? 'بدون کپی‌کردن، خودت بساز' : 'Make a new answer yourself'}</h2>
         {stageData?.createTask ? <>
           <p>{stageData.createTask.instructionFa && fa ? stageData.createTask.instructionFa : stageData.createTask.prompt}</p>
           <textarea className="lesson-create-input" value={stageAnswer} onChange={(event) => onStageAnswer(event.target.value)}
             rows={3} maxLength={300} placeholder={fa ? 'پاسخ انگلیسی خودت را بنویس…' : 'Write your own English response…'} dir="auto"/>
           {stageFeedback && <div className={'feedback '+(stageFeedback.correct?'good':'bad')}>
-            <b>{stageFeedback.correct ? (fa?'آفرین!':'Saved successfully!') : (fa?'دوباره تلاش کن':'Try again')}</b>
+            <b>{stageFeedback.correct ? (fa?'آفرین!':'Good work!') : (fa?'دوباره تلاش کن':'Try again')}</b>
             <p>{stageFeedback.feedback}</p>
             {stageFeedback.correctAnswer && <small>{fa?'نمونه پاسخ: ':'Example: '}{stageFeedback.correctAnswer}</small>}
           </div>}
@@ -127,8 +182,8 @@ export default function LessonStageFlow({
       </section>}
 
       {activeStage === 'test' && <section className="lesson-stage-panel">
-        <small className="lesson-stage-eyebrow">{fa ? 'آزمون' : 'TEST'}</small>
-        <h2>{fa ? 'آزمون پایان درس' : 'Lesson test'}</h2>
+        <small className="lesson-stage-eyebrow">{fa ? '۶ · دانش خود را بسنج' : '06 · CHECK YOUR LEARNING'}</small>
+        <h2>{fa ? 'آزمون پایان درس' : 'Lesson check'}</h2>
         {stageData?.assessmentExercises?.length ? (() => {
           const question = stageData.assessmentExercises[testIndex];
           if (!question) return <p>{fa?'آزمون پایان یافت.':'Test complete.'}</p>;
@@ -153,12 +208,17 @@ export default function LessonStageFlow({
       </section>}
 
       {activeStage === 'review' && <section className="lesson-stage-panel">
-        <small className="lesson-stage-eyebrow">{fa ? 'مرور' : 'REVIEW'}</small>
-        <h2>{fa ? 'واژه‌های این درس' : 'Lesson vocabulary'}</h2>
+        <small className="lesson-stage-eyebrow">{fa ? '۷ · آنچه یاد گرفتی مرور کن' : '07 · REVIEW & REMEMBER'}</small>
+        <h2>{fa ? 'واژه‌ها و نکته‌های کلیدی' : 'Key words to remember'}</h2>
         {vocabulary.map((item, index) => <article className="lesson-review-word" key={index}>
-          <div><b>{item.word}</b><p>{item.meaning}</p><small dir="ltr">{item.example}</small></div>
+          <div><b dir="ltr">{item.word}</b><p>{item.meaning}</p><small dir="ltr">{item.example}</small>
+            {fa && item.examplePronunciationFa && <em className="lesson-pronunciation" dir="rtl">{item.examplePronunciationFa}</em>}
+          </div>
           {item.example && <AudioButton text={item.example} label={fa ? 'گوش کن' : 'Listen'}/>}
         </article>)}
+        <div className="lesson-finish-note"><b>{fa ? 'معیار یادگیری' : 'WHAT COUNTS AS LEARNING'}</b>
+          <p>{fa ? 'یادگیری زمانی ثابت می‌شود که بتوانی مفهوم را در یک مثال تازه به‌کار ببری؛ فقط دیدن یا تمام‌کردن درس کافی نیست.' : 'Learning is demonstrated when you can use the idea in a new example—not just when you finish the lesson.'}</p>
+        </div>
       </section>}
     </div>
   );
