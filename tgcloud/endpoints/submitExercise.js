@@ -2,7 +2,7 @@ import { db } from 'sdk';
 import { eq, and, sql } from 'sdk/db';
 import { progress, exerciseAttempts, mistakes, streaks, badges } from '../schema.js';
 import { ensureUser } from '../lib/user.js';
-import { findExercise, LESSONS } from '../lib/content.js';
+import { findExercise, isLessonUnlocked, LESSONS } from '../lib/content.js';
 import { evaluateAnswer, reviewInterval, getUtcDayKey, getPreviousUtcDayKey, calculateLessonProgress } from '../lib/learningEngine.js';
 import { ensureXpLedger, awardExerciseXp } from '../lib/xpLedger.js';
 
@@ -39,12 +39,10 @@ export default async function (input = {}, ctx) {
   const found = findExercise(exerciseId);
   if (!found) return { error: 'Exercise not found.' };
   const { lesson, exercise } = found;
-  const orderedLessons = LESSONS.filter((item) => item.level === lesson.level).sort((a, b) => a.order - b.order);
-  const lessonIndex = orderedLessons.findIndex((item) => item.id === lesson.id);
-  if (lessonIndex > 0) {
-    const previousLesson = orderedLessons[lessonIndex - 1];
-    const previousProgress = await db.select().from(progress).where(and(eq(progress.userId, user.id), eq(progress.lessonId, previousLesson.id))).get();
-    if (!previousProgress?.completed) return { error: 'Complete the previous lesson before starting this one.', code: 'LESSON_LOCKED' };
+  const completedRows = await db.select().from(progress).where(eq(progress.userId, user.id)).all();
+  const completedLessonIds = new Set(completedRows.filter((row) => row.completed).map((row) => row.lessonId));
+  if (!isLessonUnlocked(lesson, completedLessonIds)) {
+    return { error: 'Complete the previous lesson before starting this one.', code: 'LESSON_LOCKED' };
   }
   await ensureXpLedger(user);
 
@@ -113,7 +111,7 @@ export default async function (input = {}, ctx) {
   }).run();
   const persistedProgress = (await db.select().from(progress).where(and(
     eq(progress.userId, user.id), eq(progress.lessonId, lesson.id),
-  )).get()) || { completed, score };
+  )).get()) || { completed: false, score: 0 };
 
   const xpEarned = result.correct ? await awardExerciseXp(user.id, exerciseId) : 0;
   const streak = await updateStreak(user.id);
