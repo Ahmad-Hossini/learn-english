@@ -3,19 +3,47 @@ import { audioUrl } from '../lib/audio.js';
 
 export default function AudioButton({ text, label }) {
   const audioRef = useRef(null);
+  const utteranceRef = useRef(null);
   const [status, setStatus] = useState('idle');
+
+  function stopSpeech() {
+    if (typeof window !== 'undefined' && window.speechSynthesis) window.speechSynthesis.cancel();
+    utteranceRef.current = null;
+  }
+
+  function speakText() {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window) || !text) {
+      setStatus('unavailable');
+      return;
+    }
+    stopSpeech();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-US';
+    utterance.rate = 0.88;
+    utterance.pitch = 1;
+    utterance.onstart = () => setStatus('playing');
+    utterance.onend = () => setStatus('idle');
+    utterance.onerror = () => setStatus('unavailable');
+    utteranceRef.current = utterance;
+    setStatus('loading');
+    window.speechSynthesis.speak(utterance);
+  }
 
   async function togglePlayback() {
     const audio = audioRef.current;
-    if (!audio) return;
     if (status === 'playing') {
-      audio.pause();
+      if (audio && !audio.paused) audio.pause();
+      else stopSpeech();
+      setStatus('idle');
       return;
     }
-    if (status === 'missing') audio.load();
-    setStatus('loading');
-    try { await audio.play(); }
-    catch { setStatus('missing'); }
+    if (status === 'loading') return;
+    if (audio) {
+      setStatus('loading');
+      try { await audio.play(); return; }
+      catch { /* Missing lesson WAV files fall back to browser speech. */ }
+    }
+    speakText();
   }
 
   return (
@@ -24,12 +52,12 @@ export default function AudioButton({ text, label }) {
         onPlay={() => setStatus('playing')}
         onEnded={() => setStatus('idle')}
         onPause={() => setStatus(current => current === 'playing' ? 'idle' : current)}
-        onError={() => setStatus('missing')} />
+        onError={() => { if (status === 'loading') speakText(); }} />
       <button type="button" className="audio-button" onClick={togglePlayback}
-        aria-label={status === 'missing' ? label + ': audio unavailable, retry' : label}
-        title={status === 'missing' ? 'Audio could not be loaded. Tap to retry.' : label}>
-        <span className="audio-button-icon" aria-hidden="true">{status === 'playing' ? 'Ⅱ' : status === 'loading' ? '…' : status === 'missing' ? '↻' : '▶'}</span>
-        <span>{status === 'missing' ? (label === 'گوش کن' ? 'تلاش دوباره' : 'Retry audio') : status === 'loading' ? (label === 'گوش کن' ? 'در حال بارگذاری' : 'Loading') : label}</span>
+        aria-label={status === 'unavailable' ? label + ': audio unavailable' : label}
+        title={status === 'unavailable' ? 'Audio is not supported in this browser.' : label}>
+        <span className="audio-button-icon" aria-hidden="true">{status === 'playing' ? 'Ⅱ' : status === 'loading' ? '…' : status === 'unavailable' ? '!' : '▶'}</span>
+        <span>{status === 'unavailable' ? (label === 'گوش کن' ? 'صدا در دسترس نیست' : 'Audio unavailable') : status === 'loading' ? (label === 'گوش کن' ? 'در حال بارگذاری' : 'Loading') : label}</span>
       </button>
     </span>
   );
