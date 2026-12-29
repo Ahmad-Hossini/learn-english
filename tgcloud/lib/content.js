@@ -80,7 +80,40 @@ export const LESSONS = [
     ]
   },
   {
-    id: 'pre-a1-greetings', level: 'PRE-A1', order: 2, title: 'Say hello and goodbye',
+    id: 'pre-a1-letter-sounds', level: 'PRE-A1', order: 2,
+    title: 'Connect letters to sounds',
+    titleFa: 'حروف را به صداها وصل کن',
+    description: 'Hear common consonant sounds and blend short-vowel CVC words.',
+    descriptionFa: 'صدای چند حرف پرکاربرد را بشنو و صداها را به هم وصل کن تا کلمات کوتاه بخوانی.',
+    duration: 12, pattern: 'Sound → blend → word',
+    patternFa: 'صدا → ترکیب صداها → کلمه',
+    explanation: 'A letter name and a letter sound are not always the same. For example, the name of M is “em”, but its common sound in map is /m/. Blend the sounds from left to right: /m/ + /æ/ + /p/ makes map. In this lesson, practise a few common consonants and the short vowel sounds. English spelling has exceptions, so these are starter patterns, not rules for every word.',
+    explanationFa: 'نام حرف با صدای آن فرق دارد. مثلاً نام حرف M «اِم» است، اما صدای آن در کلمه map برابر /m/ است. صداها را از چپ به راست به هم وصل کن: /m/ + /æ/ + /p/ می‌شود map. در این درس چند صدای پرکاربرد و واکه‌های کوتاه را تمرین می‌کنی. املای انگلیسی استثنا دارد؛ پس این‌ها الگوهای آغازین هستند، نه قانون همه کلمات.',
+    examples: [
+      { en: 'M says /m/ as in map.', fa: 'حرف M در کلمه map صدای /m/ می‌دهد.', pronunciationFa: 'اِم سِز مَپ' },
+      { en: 'S says /s/ as in sun.', fa: 'حرف S در کلمه sun صدای /s/ می‌دهد.', pronunciationFa: 'اِس سِز سان' },
+      { en: 'A says /æ/ as in map.', fa: 'حرف A در map صدای کوتاه /æ/ می‌دهد.', pronunciationFa: 'اِی سِز اَ در مَپ' },
+      { en: 'Blend: /m/ + /æ/ + /p/ = map.', fa: 'صداها را وصل کن: م + اَ + پ = map (نقشه).', pronunciationFa: 'مَپ' },
+      { en: 'Blend: /s/ + /ɪ/ + /t/ = sit.', fa: 'صداها را وصل کن: س + اِ کوتاه + ت = sit (نشستن).', pronunciationFa: 'سیت' },
+      { en: 'Blend: /p/ + /ɛ/ + /n/ = pen.', fa: 'صداها را وصل کن: پ + اِ کوتاه + ن = pen (قلم).', pronunciationFa: 'پِن' }
+    ],
+    vocabulary: [
+      { word: 'map', meaning: 'نقشه', example: 'This is a map.', examplePronunciationFa: 'ذیس ایز اَ مَپ' },
+      { word: 'sit', meaning: 'نشستن', example: 'Sit here.', examplePronunciationFa: 'سیت هیر' },
+      { word: 'pen', meaning: 'قلم', example: 'I have a pen.', examplePronunciationFa: 'آی هَو اَ پِن' },
+      { word: 'sun', meaning: 'خورشید', example: 'The sun is hot.', examplePronunciationFa: 'ذِ سان ایز هات' },
+      { word: 'hot', meaning: 'گرم', example: 'It is hot.', examplePronunciationFa: 'ایت ایز هات' }
+    ],
+    exercises: [
+      { id: 'pre-a1-ph-01', type: 'choice', prompt: 'What is the common sound of M in map?', instructionFa: 'حرف M در کلمه map چه صدایی دارد؟', options: [{ value: '/m/', label: '/m/' }, { value: '/s/', label: '/s/' }, { value: '/t/', label: '/t/' }], acceptedAnswers: ['/m/'], explanation: 'The letter name is “em”; its sound in map is /m/.' },
+      { id: 'pre-a1-ph-02', type: 'choice', prompt: 'Which word begins with /s/?', instructionFa: 'کدام کلمه با صدای /s/ آغاز می‌شود؟', options: [{ value: 'sun', label: 'sun' }, { value: 'map', label: 'map' }, { value: 'pen', label: 'pen' }], acceptedAnswers: ['sun'], explanation: 'Sun begins with the /s/ sound.' },
+      { id: 'pre-a1-ph-03', type: 'choice', prompt: 'Which short vowel sound do you hear in sit?', instructionFa: 'در کلمه sit کدام واکه کوتاه را می‌شنوی؟', options: [{ value: '/æ/', label: '/æ/' }, { value: '/ɪ/', label: '/ɪ/' }, { value: '/ʌ/', label: '/ʌ/' }], acceptedAnswers: ['/ɪ/'], explanation: 'The middle vowel in sit is the short /ɪ/ sound.' },
+      { id: 'pre-a1-ph-04', type: 'fill', prompt: 'Blend /p/ + /ɛ/ + /n/. Type the word.', instructionFa: 'صداها را ترکیب کن و کلمه را بنویس.', acceptedAnswers: ['pen'], explanation: '/p/ + /ɛ/ + /n/ makes pen.' },
+      { id: 'pre-a1-ph-05', type: 'choice', prompt: 'Which word has the same middle vowel sound as map?', instructionFa: 'کدام کلمه واکه میانی مشابه map دارد؟', options: [{ value: 'sit', label: 'sit' }, { value: 'cat', label: 'cat' }, { value: 'pen', label: 'pen' }], acceptedAnswers: ['cat'], explanation: 'Map and cat both use the short /æ/ vowel sound.' }
+    ]
+  },
+  {
+    id: 'pre-a1-greetings', level: 'PRE-A1', order: 3, level: 'PRE-A1', order: 2, title: 'Say hello and goodbye',
     titleFa: 'سلام و خداحافظی کن', description: 'Use common greetings and answer a simple question about how you are.', descriptionFa: 'با عبارت‌های رایج سلام و احوالپرسی کن و به سؤال ساده درباره حالت پاسخ بده.',
     duration: 7, pattern: 'Greeting + short response', patternFa: 'سلام + پاسخ کوتاه',
     explanation: 'Use Hello or Hi to greet someone. Good morning is used in the morning. Good evening is used when you meet someone in the evening. Good night is usually used when leaving or going to sleep.', explanationFa: 'برای سلام کردن از Hello یا Hi استفاده کن. Good morning برای صبح است. Good evening هنگام دیدار در عصر استفاده می‌شود. Good night معمولاً هنگام خداحافظی در پایان شب یا پیش از خواب گفته می‌شود.',
@@ -107,7 +140,7 @@ export const LESSONS = [
     ]
   },
   {
-    id: 'pre-a1-introductions', level: 'PRE-A1', order: 3, title: 'Introduce yourself',
+    id: 'pre-a1-introductions', level: 'PRE-A1', order: 4, title: 'Introduce yourself',
     titleFa: 'خودت را معرفی کن', description: 'Say your name, age, country, city, and what you do.', descriptionFa: 'نام، سن، کشور، شهر و شغل یا وضعیت تحصیلی خود را بیان کن.',
     duration: 8, pattern: 'My name is… / I am… / I live in…', patternFa: 'اسم من… است / من… هستم / من در… زندگی می‌کنم',
     explanation: 'Learn these useful self-introduction phrases as complete expressions: My name is…, I am … years old, I am from…, and I live in…. Use them to share basic information. The next lesson explains subject pronouns and the am/is/are grammar behind some of these phrases.', explanationFa: 'این عبارت‌های کاربردی معرفی خود را به شکل یک الگوی کامل یاد بگیر: My name is…، I am … years old، I am from… و I live in…. در این درس از آن‌ها برای معرفی اطلاعات ساده استفاده کن؛ درس بعدی ضمیرهای فاعلی و دستور am/is/are را جداگانه توضیح می‌دهد.',
@@ -133,7 +166,7 @@ export const LESSONS = [
     ]
   },
   {
-    id: 'pre-a1-pronouns-to-be', level: 'PRE-A1', order: 4, title: 'Use pronouns and am, is, are',
+    id: 'pre-a1-pronouns-to-be', level: 'PRE-A1', order: 5, title: 'Use pronouns and am, is, are',
     titleFa: 'ضمیرها و am، is، are را یاد بگیر', description: 'Build simple positive, negative, and question sentences.', descriptionFa: 'جمله‌های ساده مثبت، منفی و سؤالی بساز.',
     duration: 9, pattern: 'Subject + am / is / are', patternFa: 'فاعل + am / is / are',
     explanation: 'Use am with I. Use is with he, she and it. Use are with you, we and they. To make a negative sentence, add not after am, is or are. To ask a question, move am, is or are to the beginning.', explanationFa: 'با I از am استفاده کن. با he، she و it از is و با you، we و they از are استفاده می‌شود. برای منفی کردن، not را بعد از فعل بیاور. برای ساخت سؤال، am یا is یا are را به ابتدای جمله منتقل کن.',

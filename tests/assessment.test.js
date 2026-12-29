@@ -30,3 +30,13 @@ test('mastery requires 80 percent and a passed create task', () => {
   assert.equal(calculateMasteryResult(ids, ids, false, 80).passed, false);
   assert.equal(calculateMasteryResult(ids, ids, true, 80).passed, true);
 });
+
+test('Pre-A1 phonics lesson teaches letter sounds and CVC blending with server-checked mastery', () => {
+  const data = getLessonStageData('pre-a1-letter-sounds');
+  assert.ok(data.createTask.prompt.includes('/m/'));
+  assert.equal(data.assessmentExercises.length, 5);
+  assert.equal(evaluateCreate('pre-a1-letter-sounds', 'map').correct, true);
+  assert.equal(evaluateCreate('pre-a1-letter-sounds', 'm-a-p').correct, false);
+  assert.equal(evaluateAssessment('pre-a1-letter-sounds', 'ph-t4', 'pen').correct, true);
+  assert.equal(evaluateAssessment('pre-a1-letter-sounds', 'ph-t4', 'pan').correct, false);
+});

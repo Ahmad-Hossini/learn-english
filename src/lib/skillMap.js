@@ -11,6 +11,7 @@ export const SKILL_LABELS = Object.freeze({
 
 const LESSON_SKILLS = Object.freeze({
   'pre-a1-alphabet-sounds': ['pronunciation', 'listening', 'reading', 'vocabulary'],
+  'pre-a1-letter-sounds': ['pronunciation', 'listening', 'reading', 'writing', 'vocabulary'],
   'pre-a1-greetings': ['listening', 'speaking', 'vocabulary', 'pronunciation'],
   'pre-a1-introductions': ['speaking', 'listening', 'writing', 'vocabulary'],
   'pre-a1-pronouns-to-be': ['grammar', 'reading', 'writing', 'speaking'],
