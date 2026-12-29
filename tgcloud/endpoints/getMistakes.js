@@ -1,5 +1,5 @@
 import { db } from 'sdk';
-import { eq, and } from 'sdk/db';
+import { eq, and, asc } from 'sdk/db';
 import { mistakes } from '../schema.js';
 import { findExercise } from '../lib/content.js';
 import { getStagePrompt } from '../lib/assessment.js';
@@ -19,7 +19,7 @@ export default async function (_input, ctx) {
   const user = await ensureUser(ctx.initData && ctx.initData.user);
   const rows = await db.select().from(mistakes)
     .where(and(eq(mistakes.userId, user.id), eq(mistakes.resolved, false)))
-    .limit(100).all();
+    .orderBy(asc(mistakes.dueAt)).limit(100).all();
   const now = Math.floor(Date.now() / 1000);
   return sortMistakesForReview(rows, now).map((row) => {
     const found = findExercise(row.exerciseId);
