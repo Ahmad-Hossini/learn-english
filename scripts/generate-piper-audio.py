@@ -59,6 +59,14 @@ def main() -> int:
         generated += 1
         if generated % 25 == 0 or index == len(phrases):
             print("Generated " + str(generated) + "/" + str(len(phrases)) + " Piper clips")
+    expected_files = {item["file"] for item in phrases}
+    removed = 0
+    for old_file in output_dir.glob("*.wav"):
+        if old_file.name not in expected_files:
+            old_file.unlink()
+            removed += 1
+    if removed:
+        print("Removed " + str(removed) + " obsolete audio files.")
     print("Audio generation complete. Generated: " + str(generated) + "; skipped: " + str(skipped) + "; total: " + str(len(phrases)) + ".")
     return 0
 if __name__ == "__main__":
