@@ -4,30 +4,31 @@ import { ALPHABET_LETTERS as LETTERS, getAlphabetAudioFallback } from '../lib/al
 
 
 
-function speak(text, letter, kind, setMessage, audioRef){
+function speakWithBrowser(text, setMessage){
  const supported=typeof window!=='undefined'&&'speechSynthesis' in window&&typeof window.SpeechSynthesisUtterance!=='undefined';
- if(supported){
-  try{
-   window.speechSynthesis.cancel();
-   const utterance=new window.SpeechSynthesisUtterance(text);
-   utterance.lang='en-US';utterance.rate=.78;
-   utterance.onerror=()=>playRecorded(letter,kind,setMessage,audioRef);
-   window.speechSynthesis.speak(utterance);setMessage('');return;
-  }catch{/* Fall back to bundled audio. */}
- }
- playRecorded(letter,kind,setMessage,audioRef);
-}
-function playRecorded(letter,kind,setMessage,audioRef){
- const file=getAlphabetAudioFallback(letter,kind);
- if(!file){setMessage('فایل صوتی این حرف هنوز آماده نیست.');return;}
+ if(!supported){setMessage('صدای این مورد در دسترس نیست.');return;}
  try{
-  if(audioRef.current){audioRef.current.pause();audioRef.current=null;}
-  const audio=new window.Audio('/audio/'+file);audioRef.current=audio;
-  audio.onended=()=>{setMessage('');audioRef.current=null;};
-  audio.onerror=()=>setMessage('بارگذاری فایل صوتی ناموفق بود؛ دوباره تلاش کن.');
-  setMessage('در حال پخش صدای ضبط‌شده…');
-  audio.play().catch(()=>setMessage('پخش صدا انجام نشد؛ دوباره لمس کن.'));
+  window.speechSynthesis.cancel();
+  const utterance=new window.SpeechSynthesisUtterance(text);
+  utterance.lang='en-US';
+  utterance.rate=.78;
+  utterance.onstart=()=>setMessage('');
+  utterance.onerror=()=>setMessage('پخش صدا انجام نشد؛ دوباره تلاش کن.');
+  window.speechSynthesis.speak(utterance);
  }catch{setMessage('پخش صدا در این دستگاه ممکن نیست.');}
+}
+function playRecorded(text,letter,kind,setMessage,audioRef){
+ const file=getAlphabetAudioFallback(letter,kind);
+ if(!file){speakWithBrowser(text,setMessage);return;}
+ try{
+  if(audioRef.current){audioRef.current.pause();audioRef.current.currentTime=0;audioRef.current=null;}
+  const audio=new window.Audio('/audio/'+file);
+  audioRef.current=audio;
+  audio.onended=()=>{setMessage('');audioRef.current=null;};
+  audio.onerror=()=>{audioRef.current=null;speakWithBrowser(text,setMessage);};
+  setMessage('در حال پخش صدا…');
+  audio.play().catch(()=>{audioRef.current=null;speakWithBrowser(text,setMessage);});
+ }catch{speakWithBrowser(text,setMessage);}
 }
 
 export default function AlphabetFoundation({ stage='learn', fa=true, practice=null }){
@@ -44,7 +45,7 @@ export default function AlphabetFoundation({ stage='learn', fa=true, practice=nu
   {q:'Choose the letter that starts the word FISH.',a:'F',opts:['V','F','S']},
  ],[]);
  const question=questions[quizIndex%questions.length];
- const play=(text,kind='letter')=>speak(text,selected.letter,kind,setAudioMessage,audioRef);
+ const play=(text,kind='letter')=>playRecorded(text,selected.letter,kind,setAudioMessage,audioRef);
 
  return <section className="alphabet-foundation" dir={fa?'rtl':'ltr'}>
   <header className="alphabet-intro">
@@ -77,11 +78,11 @@ export default function AlphabetFoundation({ stage='learn', fa=true, practice=nu
    <div className="alphabet-note"><b>{fa?'نکته مهم':'Important'}</b><p>{fa?'نام حرف با صدای آن در کلمه یکی نیست. مثلاً نام حرف A با صدای آن در apple فرق دارد. فعلاً نام حروف و صدای آغازین نمونه‌ها را یاد می‌گیریم؛ صداهای گوناگون هر حرف در درس‌های بعدی آموزش داده می‌شود.':'A letter name is not always the same as its sound in a word. For now, learn the letter names and the first sound in each example. More spelling sounds come in later lessons.'}</p></div>
   </>}
 
-  {stage==='examples'&&<div className="alphabet-picture-grid">
-   {LETTERS.map(item=><button type="button" className="alphabet-picture-card" key={item.letter} onClick={()=>{setSelected(item);speak(item.word,item.letter,'word',setAudioMessage,audioRef);}}>
+  {stage==='examples'&&<><div className="alphabet-picture-grid">
+   {LETTERS.map(item=><button type="button" className="alphabet-picture-card" key={item.letter} onClick={()=>{setSelected(item);playRecorded(item.word,item.letter,'word',setAudioMessage,audioRef);}}>
     <span>{item.visual}</span><b>{item.letter} · {item.word}</b><small>{item.meaning} · {item.sound}</small>
    </button>)}
-  </div>}
+  </div>{audioMessage&&<p className="alphabet-hint" role="status">{audioMessage}</p>}</>}
 
   {stage==='listen'&&<div className="alphabet-listen">
    <h3>{fa?'گوش کن و تشخیص بده':'Listen and identify'}</h3>
@@ -99,7 +100,6 @@ export default function AlphabetFoundation({ stage='learn', fa=true, practice=nu
    {checked&&<p className={choice===question.a?'alphabet-correct':'alphabet-wrong'}>{choice===question.a?(fa?'آفرین! پاسخ درست است.':'Correct! Well done.'):(fa?'هنوز درست نیست؛ دوباره تلاش کن.':'Not quite. Try again.')}</p>}
    <div className="alphabet-quiz-actions">{checked&&choice===question.a?<button type="button" className="alphabet-play" onClick={()=>{setQuizIndex(v=>v+1);setChoice('');setChecked(false);}}>{fa?'سؤال بعدی':'Next question'} →</button>:<button type="button" className="alphabet-play" disabled={!choice} onClick={()=>setChecked(true)}>{fa?'بررسی پاسخ':'Check answer'}</button>}</div>
   </div>}
-  {stage==='practice'&&practice&&<div className="alphabet-server-practice"><h3>{fa?'تمرین اصلی و ثبت نتیجه':'Scored lesson exercise'}</h3>{practice}</div>}
   {stage==='practice'&&practice&&<div className="alphabet-server-practice"><h3>{fa?'تمرین اصلی و ثبت نتیجه':'Scored lesson exercise'}</h3>{practice}</div>}
  </section>;
 }
