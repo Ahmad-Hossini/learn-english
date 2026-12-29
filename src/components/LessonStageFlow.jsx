@@ -126,7 +126,7 @@ export default function LessonStageFlow({
       {!isAlphabetLesson && activeStage === 'learn' && <section className="lesson-stage-panel">
         <small className="lesson-stage-eyebrow">{fa ? '۱ · مفهوم را یاد بگیر' : '01 · UNDERSTAND'}</small>
         {pattern && <ConceptVisual pattern={pattern} fa={fa}/>}
-        {explanation && <p>{explanation}</p>}
+        {explanation && <p>{explanation}</p>}{lesson.explanation && <AudioButton text={lesson.explanation} label={fa ? 'گوش کن' : 'Listen to explanation'}/>}
       </section>}
 
       {!isAlphabetLesson && activeStage === 'examples' && <section className="lesson-stage-panel">
@@ -167,7 +167,7 @@ export default function LessonStageFlow({
         <small className="lesson-stage-eyebrow">{fa ? '۵ · خودت تولید کن' : '05 · CREATE INDEPENDENTLY'}</small>
         <h2>{fa ? 'بدون کپی‌کردن، خودت بساز' : 'Make a new answer yourself'}</h2>
         {stageData?.createTask ? <>
-          <p>{stageData.createTask.instructionFa && fa ? stageData.createTask.instructionFa : stageData.createTask.prompt}</p>
+          <p>{stageData.createTask.instructionFa && fa ? stageData.createTask.instructionFa : stageData.createTask.prompt}</p><AudioButton text={stageData.createTask.prompt} label={fa ? 'گوش کن' : 'Listen to task'}/>
           <textarea className="lesson-create-input" value={stageAnswer} onChange={(event) => onStageAnswer(event.target.value)}
             rows={3} maxLength={300} placeholder={fa ? 'پاسخ انگلیسی خودت را بنویس…' : 'Write your own English response…'} dir="auto"/>
           {stageFeedback && <div className={'feedback '+(stageFeedback.correct?'good':'bad')}>
@@ -190,7 +190,7 @@ export default function LessonStageFlow({
           return <>
             <div className="bar"><span style={{width:(((testIndex+1)/stageData.assessmentExercises.length)*100)+'%'}}/></div>
             <small>{fa?'پرسش':'Question'} {testIndex+1} / {stageData.assessmentExercises.length}</small>
-            <h3>{question.prompt}</h3>
+            <h3>{question.prompt}</h3><AudioButton text={question.prompt} label={fa ? 'گوش کن' : 'Listen to question'}/>
             {question.options?.length
               ? <div className="options">{question.options.map(option=><button type="button" key={option} className={stageAnswer===option?'selected':''} onClick={()=>onStageAnswer(option)}>{option}</button>)}</div>
               : <input className="lesson-create-input" value={stageAnswer} onChange={event=>onStageAnswer(event.target.value)} placeholder={fa?'پاسخ انگلیسی':'Your English answer'} dir="auto"/>}

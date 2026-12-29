@@ -1,6 +1,0 @@
-.audio-control{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
-.audio-slow-button{min-height:34px;padding:5px 9px;border:1px solid var(--border,#d9e0e8);border-radius:10px;background:transparent;color:var(--text,#263445);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
-.audio-slow-button:focus-visible,.audio-button:focus-visible{outline:2px solid var(--accent,#4388d6);outline-offset:2px}
-.audio-button{display:inline-flex;align-items:center;gap:6px}
-.alphabet-picture-card{display:flex;flex-direction:column;align-items:stretch;gap:8px}
-.alphabet-picture-select{display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
