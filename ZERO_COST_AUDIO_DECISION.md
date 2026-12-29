@@ -4,7 +4,7 @@ Status: approved implementation decision for Learn English.
 
 ## Decision
 
-Use **Piper TTS** locally with the **en_US-ljspeech-medium** voice. The voice is American English, single-speaker, medium quality, and 22,050 Hz. Its model card identifies the underlying LJ Speech dataset as public domain. Do not use paid TTS APIs, cloud speech generation, API keys, or per-character billing.
+Use **Piper TTS** locally with the **en_US-ljspeech-high** voice. The voice is American English, single-speaker, high quality, and 22,050 Hz. Its model card identifies the underlying LJ Speech dataset as public domain. Do not use paid TTS APIs, cloud speech generation, API keys, or per-character billing.
 
 ## Pipeline
 
@@ -41,7 +41,7 @@ Current verified asset baseline: 944 unique English phrases and 944 MP3 files (a
 python -m pip install piper-tts
 # Install FFmpeg with your package manager (Termux: pkg install ffmpeg)
 mkdir -p .piper-voices
-python -m piper_tts.download_voices en_US-ljspeech-medium --data-dir .piper-voices
+python -m piper_tts.download_voices en_US-ljspeech-high --data-dir .piper-voices
 npm run audio:generate
 
 See scripts/README-piper-audio.md for setup, generation, verification, and publishing instructions.

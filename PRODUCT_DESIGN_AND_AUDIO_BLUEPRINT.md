@@ -320,7 +320,7 @@ This document does not implement TTS, generate audio files, change the database,
 
 ## 11. Approved zero-cost audio decision (supersedes the earlier provider comparison)
 
-The approved implementation uses Piper TTS with the en_US-ljspeech-medium American English voice. The voice is generated locally or in GitHub Actions and published as static MP3 assets. Do not use paid TTS APIs, cloud speech generation, API keys, or per-character billing.
+The approved implementation uses Piper TTS with the en_US-ljspeech-high American English voice. The voice is generated locally or in GitHub Actions and published as static MP3 assets. Do not use paid TTS APIs, cloud speech generation, API keys, or per-character billing.
 
 The workflow is:
 1. Author English phrases in the server-side curriculum and alphabet foundation.

@@ -38,7 +38,7 @@ jobs:
       - name: Install Piper TTS
         run: python -m pip install --upgrade pip piper-tts
       - name: Download American English voice
-        run: python -m piper_tts.download_voices en_US-ljspeech-medium --data-dir .piper-voices
+        run: python -m piper_tts.download_voices en_US-ljspeech-high --data-dir .piper-voices
       - name: Install FFmpeg for compact MP3 audio
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Install project dependencies
