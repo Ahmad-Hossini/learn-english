@@ -49,7 +49,28 @@ export default function App(){
  async function changeLevel(value){if(!availableLevels.includes(value)){setError(t.courseUnavailable.replace('{level}',levelLabel(value)));return;}try{await callEndpoint('setLevel',{level:value});const result=await callEndpoint('getLessons',{level:value});setLessons(result.lessons);setLevel(result.level||value);setAvailableLevels(result.availableLevels||availableLevels);setLesson(null);setTab('learn');}catch(e){setError(e.message);}}
  async function finishOnboarding(){setBusy(true);try{await callEndpoint('setLevel',{level:onboardingLevel});const result=await callEndpoint('getLessons',{level:onboardingLevel});setLessons(result.lessons);setLevel(result.level||onboardingLevel);setAvailableLevels(result.availableLevels||availableLevels);try{window.localStorage.setItem('learn-english:onboarding:v1','complete');}catch{}setError('');setTab('learn');}catch(e){setError(e.message);}finally{setBusy(false);}}
  function openLesson(item){if(item.unlocked===false){setError(lang==='fa'?'برای باز شدن این درس، ابتدا درس قبلی را کامل کنید.':'Complete the previous lesson to unlock this one.');return;}setError('');setLesson(item);setStep(0);setAnswer('');setFeedback(null);setCreateDraft('');setStageAnswer('');setStageFeedback(null);setStageData(null);setTestIndex(0);setActiveStage('learn');setTab('lesson');callEndpoint('getLessonStage',{lessonId:item.id}).then(data=>{if(!data.error)setStageData(data);}).catch(e=>setError(e.message));}
- function openMistake(item){const target=lessons.find(x=>x.id===item.lessonId);if(!target)return;const index=target.exercises.findIndex(x=>x.id===item.exerciseId);if(index<0)return;setLesson(target);setStep(index);setAnswer('');setFeedback(null);setActiveStage('practice');setTab('lesson');}
+ async function openMistake(item){
+  const target=lessons.find(x=>x.id===item.lessonId);
+  if(!target){setTab('review');return;}
+  const index=target.exercises.findIndex(x=>x.id===item.exerciseId);
+  setLesson(target);setStep(Math.max(0,index));setAnswer(item.userAnswer||'');setFeedback(null);
+  setCreateDraft('');setStageAnswer(item.userAnswer||'');setStageFeedback(null);setTestIndex(0);
+  setStageData(null);setActiveStage('practice');setError('');setTab('lesson');
+  if(item.exerciseId.startsWith('stage:')){
+    try{
+      const data=await callEndpoint('getLessonStage',{lessonId:target.id});
+      if(data.error)throw new Error(data.error);
+      setStageData(data);
+      if(item.exerciseId===`stage:create:${target.id}`)setActiveStage('create');
+      else{
+        const questionId=item.exerciseId.slice(`stage:test:${target.id}:`.length);
+        const questionIndex=(data.assessmentExercises||[]).findIndex(question=>question.id===questionId);
+        if(questionIndex<0)throw new Error('This review item is no longer available.');
+        setTestIndex(questionIndex);setActiveStage('test');
+      }
+    }catch(e){setError(e.message);setTab('review');}
+  }else if(index<0){setError(lang==='fa'?'این تمرین دیگر در دسترس نیست.':'This exercise is no longer available.');setTab('review');}
+ }
  async function submitStage(){if(offline||!lesson||!stageAnswer.trim()||!stageData)return;const question=stageData.assessmentExercises?.[testIndex];setBusy(true);try{const result=await callEndpoint('submitLessonStage',{lessonId:lesson.id,stage:activeStage,questionId:activeStage==='test'?question?.id:undefined,answer:stageAnswer});if(result.error){setError(result.error);return;}setStageFeedback(result);setError('');const rows=await callEndpoint('getMistakes');setMistakes(rows);if(result.mastery?.passed){const refreshed=await callEndpoint('getLessons',{level});setLessons(refreshed.lessons);const dash=await callEndpoint('getDashboard');setDashboard(dash);}}catch(e){setError(e.message);}finally{setBusy(false);}}
  function continueStage(){if(activeStage==='create'){setActiveStage('test');setTestIndex(0);}else if(activeStage==='test'){if(testIndex+1<(stageData?.assessmentExercises?.length||0))setTestIndex(testIndex+1);else setActiveStage('review');}setStageAnswer('');setStageFeedback(null);}
  async function submit(){if(offline||!exercise||!answer.trim())return;setBusy(true);try{const result=await callEndpoint('submitExercise',{exerciseId:exercise.id,answer});setFeedback(result);if(result.error)setError(result.error);else{setError('');const data=await Promise.all([callEndpoint('getDashboard'),callEndpoint('getMistakes')]);setDashboard(data[0]);setMistakes(data[1]);}}catch(e){setError(e.message);}finally{setBusy(false);}}
@@ -62,41 +83,20 @@ export default function App(){
   <main>
    {tab==='onboarding'&&<section className="onboarding"><div className="onboarding-mark">L</div><small className="eyebrow">{t.firstSteps}</small><h1>{t.welcomeTitle}</h1><p className="muted">{t.welcomeDescription}</p><div className="onboarding-panel"><h2>{t.chooseStartingLevel}</h2><p>{t.levelChoiceHint}</p>{availableLevels.map(value=><button type="button" key={value} className={'level-choice '+(onboardingLevel===value?'selected':'')} onClick={()=>setOnboardingLevel(value)}><span className="level-choice-check">{onboardingLevel===value?'✓':''}</span><span className="grow"><b>{levelLabel(value)}</b><small>{value==='PRE-A1'?t.preA1Available:value==='A1'?t.a1Available:t.levelAvailable}</small></span></button>)}</div><div className="onboarding-note"><b>{t.placementTitle}</b><p>{t.placementDescription}</p></div><button className="primary" disabled={busy} onClick={finishOnboarding}>{busy?t.checking:t.startLearning} →</button></section>}
     {tab==='home'&&<section className="home-screen">
-     <div className="home-welcome"><small>{lang==='fa'?'خوش آمدی':'WELCOME BACK'}</small><h1>{lang==='fa'?'امروز کمی انگلیسی یاد بگیریم':'Ready for a little English?'}</h1><p>{lang==='fa'?'هر روز یک قدم کوچک؛ همین کافی است.':'One small step every day is enough.'}</p></div>
-     {dueReviewCount>0
-       ? <button className="home-next-lesson home-review-hero" onClick={()=>firstDueMistake?openMistake(firstDueMistake):setTab('review')}>
-          <span className="home-next-top"><small>{lang==='fa'?'اولویت امروز':'TODAY’S PRIORITY'}</small><b>{dueReviewCount} {lang==='fa'?'مرور':'reviews'}</b></span>
-          <strong>{lang==='fa'?'دانسته‌هایت را محکم کن':'Strengthen what you have learned'}</strong>
-          <span className="home-next-description">{lang==='fa'?'مرور کوتاهِ موارد سررسیدشده، قبل از درس تازه.':'A short review is ready before your next new lesson.'}</span>
-          <span className="home-next-footer"><span>{lang==='fa'?'مرور هوشمند':'SMART REVIEW'}</span><span className="home-next-action">{t.startReview} →</span></span>
+     <div className="home-welcome"><small>{lang==='fa'?'خوش آمدی':'WELCOME BACK'}</small><h1>{lang==='fa'?'امروز یک قدم جلوتر برویم':'Ready for today’s English?'}</h1><p>{lang==='fa'?'یک تمرین کوتاه هم پیشرفت واقعی است.':'One focused session is a real step forward.'}</p></div>
+     {nextLesson||firstDueMistake
+       ? <button className="home-next-lesson" onClick={()=>dueReviewCount&&firstDueMistake?openMistake(firstDueMistake):nextLesson?openLesson(nextLesson):setTab('learn')}>
+          <span className="home-next-top"><small>{lang==='fa'?'قدم بعدی':'YOUR NEXT STEP'}</small><b>{dueReviewCount?dueReviewCount+' '+(lang==='fa'?'مرور آماده':'reviews ready'):levelLabel(level)}</b></span>
+          <strong>{dueReviewCount?(lang==='fa'?'اول اشتباهات قبلی را مرور کن':'Review your due mistakes first'):(lang==='fa'?(nextLesson.titleFa||nextLesson.title):nextLesson.title)}</strong>
+          <span className="home-next-description">{dueReviewCount?(lang==='fa'?'مرور کوتاه کمک می‌کند آموخته‌هایت را فراموش نکنی.':'A short review will strengthen what you have already learned.'):(lang==='fa'?(nextLesson.descriptionFa||nextLesson.description):nextLesson.description)}</span>
+          <span className="home-next-footer"><span>{dueReviewCount?(lang==='fa'?'مرور':'REVIEW'):(lang==='fa'?'درس '+nextLesson.order+' · '+nextLesson.duration+' دقیقه':'LESSON '+nextLesson.order+' · '+nextLesson.duration+' min')}</span><span className="home-next-action">{t.continue} →</span></span>
         </button>
-       : nextLesson
-       ? <button className="home-next-lesson" onClick={()=>openLesson(nextLesson)}>
-          <span className="home-next-top"><small>{lang==='fa'?'ادامه مسیر یادگیری':'CONTINUE LEARNING'}</small><b>{levelLabel(level)}</b></span>
-          <strong>{lang==='fa'?(nextLesson.titleFa||nextLesson.title):nextLesson.title}</strong>
-          <span className="home-next-description">{lang==='fa'?(nextLesson.descriptionFa||nextLesson.description):nextLesson.description}</span>
-          <span className="home-next-footer"><span>{lang==='fa'?'درس':'LESSON'} {nextLesson.order} · {nextLesson.duration} {t.mins}</span><span className="home-next-action">{lang==='fa'?'شروع درس':'Start lesson'} →</span></span>
-        </button>
-       : <div className="home-empty"><b>{t.noLessons}</b><button className="primary" onClick={()=>setTab('learn')}>{lang==='fa'?'دیدن مسیر یادگیری':'View learning path'}</button></div>}
+       : <div className="home-empty"><b>{t.noLessons}</b></div>}
      <div className="home-quick-stats">
        <div><span aria-hidden="true">🔥</span><b>{Number(dashboard&&dashboard.streak&&dashboard.streak.currentDays||0)}</b><small>{lang==='fa'?'روز متوالی':'day streak'}</small></div>
-       <button type="button" onClick={()=>setTab('review')}><span aria-hidden="true">↻</span><b>{dueReviewCount}</b><small>{lang==='fa'?'مرور آماده':'reviews due'}</small></button>
+       <div><span aria-hidden="true">◎</span><b>{goal} {lang==='fa'?'دقیقه':'min'}</b><small>{lang==='fa'?'هدف روزانه':'daily goal'}</small></div>
      </div>
-     {dueReviewCount>0&&<div className="plan-card home-review-plan">
-       <small className="eyebrow">{t.todayPlan}</small>
-       <h2>{t.reviewDue}</h2>
-       <p>{t.reviewDueDescription.replace('{count}',String(dueReviewCount))}</p>
-       {learningPlan&&learningPlan.focusErrorType&&<p className="plan-focus"><b>{t.focusArea}:</b> {learningPlan.focusErrorType.replaceAll('_',' ')}</p>}
-       <button className="primary" onClick={()=>firstDueMistake?openMistake(firstDueMistake):setTab('review')}>{t.startReview} →</button>
-     </div>}
-     <div className="home-progress">
-       <div className="home-progress-heading"><b>{lang==='fa'?'پیشرفت دوره':'COURSE PROGRESS'}</b><span>{completed.size} / {lessons.length}</span></div>
-       <div className="home-progress-track"><span style={{width:(Math.min(100,(completed.size/Math.max(lessons.length,1))*100))+'%'}}/></div>
-       <p>{lang==='fa'?'درس‌های تکمیل‌شده':'Lessons completed'}</p>
-     </div>
-     <div className="home-daily-goal"><span className="home-goal-icon">✦</span><span><b>{lang==='fa'?'هدف روزانه تو':'YOUR DAILY GOAL'}</b><small>{lang==='fa'?'روزانه '+goal+' دقیقه تمرین کن':'Practice '+goal+' minutes a day'}</small></span><button onClick={()=>setTab('profile')}>{lang==='fa'?'تنظیم':'Edit'}</button></div>
-     <button className="home-path-link" onClick={()=>setTab('learn')}>{lang==='fa'?'مشاهده همه درس‌ها':'Explore all lessons'} <span>→</span></button>
-    </section>}
+   </section>}
    {tab==='learn'&&<LearningPath level={level} availableLevels={availableLevels} lessons={lessons} completed={completed} lang={lang} onChangeLevel={changeLevel} onOpenLesson={openLesson}/>}
    {tab==='lesson'&&lesson&&<section>
     <button className="back" onClick={()=>setTab('learn')}>← {t.back}</button>
