@@ -44,12 +44,13 @@ test('public lesson payload never exposes answer keys', () => {
   }
 });
 
-test('Pre-A1 lessons unlock in order and do not depend on A1 progress', () => {
+test('Pre-A1 lessons unlock in order and the first lesson of a selected course is the placement entry', () => {
   assert.equal(isLessonUnlocked(foundation[0], new Set()), true);
   assert.equal(isLessonUnlocked(foundation[1], new Set()), false);
   assert.equal(isLessonUnlocked(foundation[1], new Set([foundation[0].id])), true);
   assert.equal(isLessonUnlocked(foundation[2], new Set([foundation[0].id])), false);
   assert.equal(isLessonUnlocked(LESSONS.find((lesson) => lesson.id === 'a1-sentence-basics'), new Set()), true);
+  assert.equal(isLessonUnlocked({ id: 'not-in-catalogue', level: 'A1', order: 1 }, new Set()), false);
 });
 
 
