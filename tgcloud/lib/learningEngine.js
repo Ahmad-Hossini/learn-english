@@ -61,6 +61,19 @@ export function reviewInterval(repetitions) {
  * No new persistence is required: completed lessons and scheduled mistakes are
  * the source of truth, and XP is deliberately excluded from mastery decisions.
  */
+
+/** Due items always come first; within each group, repeated errors receive priority. */
+export function sortMistakesForReview(rows = [], now = Math.floor(Date.now() / 1000)) {
+  return [...rows].sort((a, b) => {
+    const aDue = Number(a.dueAt) <= now ? 0 : 1;
+    const bDue = Number(b.dueAt) <= now ? 0 : 1;
+    return aDue - bDue
+      || Number(b.repetitions || 0) - Number(a.repetitions || 0)
+      || Number(a.dueAt || 0) - Number(b.dueAt || 0)
+      || Number(a.id || 0) - Number(b.id || 0);
+  });
+}
+
 export function buildLearningPlan(lessons, progressRows = [], mistakeRows = [], now = Math.floor(Date.now() / 1000)) {
   const completed = new Set(progressRows.filter((row) => row.completed).map((row) => row.lessonId));
   const ordered = [...lessons].sort((a, b) => a.order - b.order);
