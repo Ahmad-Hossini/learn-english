@@ -4,7 +4,7 @@ import { LEVELS, LESSONS, getPublicLessons, isLessonUnlocked } from '../tgcloud/
 
 const foundation = LESSONS.filter((lesson) => lesson.level === 'PRE-A1');
 
-test('publishes the five ordered Pre-A1 foundation lessons and preserves the original A1 lessons', () => {
+test('publishes the seven ordered Pre-A1 foundation lessons and beginner and intermediate levels', () => {
   assert.deepEqual(foundation.map((lesson) => lesson.id), [
     'pre-a1-alphabet-sounds',
     'pre-a1-letter-sounds',
@@ -36,7 +36,7 @@ test('every foundation lesson has bilingual examples, vocabulary, and guided exe
 
 test('public lesson payload never exposes answer keys', () => {
   const published = getPublicLessons().filter((lesson) => lesson.level === 'PRE-A1');
-  assert.equal(published.length, 5);
+  assert.equal(published.length, 7);
   for (const lesson of published) {
     for (const exercise of lesson.exercises) {
       assert.equal(Object.hasOwn(exercise, 'acceptedAnswers'), false);
@@ -53,7 +53,7 @@ test('Pre-A1 lessons unlock in order and do not depend on A1 progress', () => {
 });
 
 
-test('publishes the next three A1 lessons in sequence with complete bilingual teaching content', () => {
+test('publishes all eight A1 lessons in sequence with complete bilingual teaching content', () => {
   const a1 = LESSONS.filter((lesson) => lesson.level === 'A1').sort((a, b) => a.order - b.order);
   assert.deepEqual(a1.map((lesson) => lesson.id), [
     'a1-sentence-basics',
@@ -62,6 +62,8 @@ test('publishes the next three A1 lessons in sequence with complete bilingual te
     'a1-objects-and-things',
     'a1-family-and-possessives',
     'a1-home-and-places',
+    'a1-past-events',
+    'a1-plans-requests',
   ]);
   for (const lesson of a1.slice(3)) {
     assert.ok(lesson.titleFa && lesson.descriptionFa && lesson.patternFa && lesson.explanationFa, lesson.id);
