@@ -13,7 +13,7 @@ def valid_wav(path: Path) -> bool:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", default=".piper-voices/en_US-lessac-medium.onnx")
+    parser.add_argument("--model", default=".piper-voices/en_US-ljspeech-medium.onnx")
     parser.add_argument("--manifest", default=".audio-build/manifest.json")
     parser.add_argument("--output", default="public/audio")
     parser.add_argument("--skip-existing", action="store_true")
@@ -21,7 +21,7 @@ def main() -> int:
     model, manifest_path, output_dir = Path(args.model), Path(args.manifest), Path(args.output)
     if not model.is_file():
         print("Piper model not found: " + str(model), file=sys.stderr)
-        print("Install piper-tts and download en_US-lessac-medium first.", file=sys.stderr)
+        print("Install piper-tts and download en_US-ljspeech-medium first.", file=sys.stderr)
         return 2
     if not manifest_path.is_file():
         print("Audio manifest missing. Run npm run audio:manifest first.", file=sys.stderr)
