@@ -11,8 +11,9 @@ function add(value, preferredName) {
   if (!text || !/[A-Za-z]/.test(text) || /[\u0600-\u06FF]/.test(text)) return;
   const file = preferredName || audioFileName(text);
   const existing = phrases.get(file);
-  if (existing && existing !== text) throw new Error('Audio filename collision: ' + file);
-  phrases.set(file, text);
+  const normalize = value => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  if (existing && normalize(existing) !== normalize(text)) throw new Error('Audio filename collision: ' + file);
+  if (!existing) phrases.set(file, text);
 }
 for (const lesson of LESSONS) {
   add(lesson.title); add(lesson.description); add(lesson.pattern); add(lesson.explanation);
