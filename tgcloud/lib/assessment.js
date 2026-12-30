@@ -112,7 +112,7 @@ export function getLessonStageData(lessonId) {
   const item = STAGES[lessonId];
   if (!item) return null;
   return {
-    createTask: { prompt: item.createTask.prompt, instructionFa: item.createTask.instructionFa },
+    createTask: { prompt: item.createTask.prompt, instructionFa: item.createTask.instructionFa, explanation: item.createTask.explanation || '', feedbackFa: item.createTask.feedbackFa || '' },
     assessmentExercises: item.assessmentExercises.map(({ id, type, prompt, options, words, explanation, feedbackFa }) => ({ id, type: type || (options ? 'choice' : 'fill'), prompt, options: options || null, words: words || null, explanation: explanation || '', feedbackFa: feedbackFa || '' })),
   };
 }
@@ -186,3 +186,9 @@ CREATE_RULES['pre-a1-greetings'] = /^(hello|hi|good morning)[.!]? how are you\? 
 CREATE_RULES['pre-a1-introductions'] = /^my name is [a-z]+[.!]? i am (?:\d+|[a-z]+) years old[.!]? i am from [a-z ]+[.!]?$/i;
 CREATE_RULES['pre-a1-pronouns-to-be'] = /^(i am|you are|we are|they are|he is|she is|it is) [a-z]+(?: [a-z]+){0,3}[.!?]?$/i;
 STAGES['pre-a1-pronouns-to-be'].assessmentExercises.push(...[{"id":"pre-a1-pronouns-to-be-final-1","type":"choice","prompt":"Choose the correct sentence.","options":["They is happy.","They are happy."],"acceptedAnswers":["They are happy."],"explanation":"Use are with they.","feedbackFa":"با they از are استفاده کن."},{"id":"pre-a1-pronouns-to-be-final-2","type":"fill","prompt":"He ___ my brother.","acceptedAnswers":["is"],"explanation":"Use is with he.","feedbackFa":"با he از is استفاده کن."},{"id":"pre-a1-pronouns-to-be-final-3","type":"translate","prompt":"Translate: ما دوست هستیم.","acceptedAnswers":["We are friends."],"explanation":"Use are with we.","feedbackFa":"با we از are استفاده کن."},{"id":"pre-a1-pronouns-to-be-final-4","type":"word_order","prompt":"Arrange: is / She / kind","words":["is","She","kind"],"acceptedAnswers":["She is kind."],"explanation":"The subject comes before is.","feedbackFa":"فاعل پیش از is قرار می‌گیرد."}]);
+
+for (const lessonId of ['a1-sentence-basics','a1-present-simple','a1-negatives-questions','a1-objects-and-things','a1-family-and-possessives','pre-a1-alphabet-sounds','pre-a1-letter-sounds','pre-a1-greetings','pre-a1-introductions','pre-a1-pronouns-to-be']) {
+  const task = STAGES[lessonId].createTask;
+  task.explanation = 'Use the lesson pattern to create your own answer. Check the subject, word order and grammar before submitting.';
+  task.feedbackFa = 'از الگوی درس برای ساخت پاسخ خودت استفاده کن. پیش از ارسال، فاعل، ترتیب کلمات و دستور زبان را بررسی کن.';
+}
