@@ -7,6 +7,8 @@ export const LESSONS = [
   {
     id: 'a1-sentence-basics', level: 'A1', order: 1, title: 'Build your first sentence',
     titleFa: 'اولین جمله‌ات را بساز', description: 'Learn English word order: who + action + what. Focus on the basic sentence pattern.',
+    outcome: "I can write a simple action sentence using a subject, a base verb and an object.",
+    outcomeFa: "می‌توانم با فاعل، فعل ساده و مفعول یک جمله انگلیسی کوتاه و درست بسازم.",
     duration: 5, pattern: 'Subject + Verb + Object',
     explanation: 'A basic action sentence follows this order: subject (who) + base verb (action) + object (what). Keep the verb in its base form in this lesson. Verb changes for he, she and it are taught in the next lesson.',
     examples: [{ en: 'I drink water.', fa: 'من آب می‌نوشم.', pronunciationFa: 'آی درینک واتِر' }, { en: 'We read books.', fa: 'ما کتاب می‌خوانیم.', pronunciationFa: 'وی رید بوکس' }],
@@ -20,6 +22,8 @@ export const LESSONS = [
   {
     id: 'a1-present-simple', level: 'A1', order: 2, title: 'Talk about daily life',
     titleFa: 'درباره زندگی روزمره صحبت کن', description: 'Talk about routines and repeated actions; practise the present simple and verb forms.',
+    outcome: "I can describe daily routines and use the correct verb form with he, she and it.",
+    outcomeFa: "می‌توانم کارهای روزمره را توضیح بدهم و با he، she و it شکل درست فعل را به کار ببرم.",
     duration: 6, pattern: 'Subject + Verb (+ s/es for he, she, it)',
     explanation: 'Use the present simple for routines. With he, she or it, most verbs take -s or -es.',
     examples: [{ en: 'I work every day.', fa: 'من هر روز کار می‌کنم.', pronunciationFa: 'آی وِرک اِوری دِی' }, { en: 'She works every day.', fa: 'او هر روز کار می‌کند.', pronunciationFa: 'شی وِرکس اِوری دِی' }],
@@ -33,6 +37,8 @@ export const LESSONS = [
   {
     id: 'a1-negatives-questions', level: 'A1', order: 3, title: 'Make questions and negatives',
     titleFa: 'سؤال و جمله منفی بساز', description: 'Use do and does for simple present questions and negatives.',
+    outcome: "I can ask a simple yes/no question and make a negative sentence using do or does.",
+    outcomeFa: "می‌توانم با do یا does یک سؤال بله/خیر و یک جمله منفی درست بسازم.",
     duration: 7, pattern: 'Do/Does + Subject + Base Verb?',
     explanation: 'Use do not with I, you, we and they. Use does not with he, she and it. After does, use the base verb.',
     examples: [{ en: 'I do not drink coffee.', fa: 'من قهوه نمی‌نوشم.', pronunciationFa: 'آی دو نات درینک کافی' }, { en: 'Does she work here?', fa: 'آیا او اینجا کار می‌کند؟', pronunciationFa: 'داز شی وِرک هیر' }],
@@ -47,6 +53,8 @@ export const LESSONS = [
   {
     id: 'pre-a1-alphabet-sounds', level: 'PRE-A1', order: 1, title: 'Learn the English alphabet',
     titleFa: 'الفبای انگلیسی: شکل، نام و صدای حروف',
+    outcome: "I can recognise the 26 letters, name them and identify the five vowels.",
+    outcomeFa: "می‌توانم ۲۶ حرف انگلیسی را تشخیص بدهم، نام ببرم و پنج حرف صدادار را پیدا کنم.",
     description: 'Recognise all 26 uppercase and lowercase letters, learn their names, identify the five vowel letters, and hear a clear example sound for each letter.',
     descriptionFa: 'شکل بزرگ و کوچک هر ۲۶ حرف را بشناس، نام هر حرف را بشنو، پنج حرف صدادار را جدا کن و صدای نمونه هر حرف را در یک کلمه تصویری یاد بگیر.',
     duration: 20, pattern: '26 letters · 5 vowels · 21 consonants',
@@ -84,6 +92,8 @@ export const LESSONS = [
     id: 'pre-a1-letter-sounds', level: 'PRE-A1', order: 2,
     title: 'Connect letters to sounds',
     titleFa: 'حروف را به صداها وصل کن',
+    outcome: "I can connect common letter sounds and blend simple three-letter words.",
+    outcomeFa: "می‌توانم صداهای رایج حروف را به هم وصل کنم و کلمات ساده سه‌حرفی بخوانم.",
     description: 'Hear common consonant sounds and blend short-vowel CVC words.',
     descriptionFa: 'صدای چند حرف پرکاربرد را بشنو و صداها را به هم وصل کن تا کلمات کوتاه بخوانی.',
     duration: 12, pattern: 'Sound → blend → word',
@@ -116,6 +126,8 @@ export const LESSONS = [
   {
     id: 'pre-a1-greetings', level: 'PRE-A1', order: 3, level: 'PRE-A1', order: 2, title: 'Say hello and goodbye',
     titleFa: 'سلام و خداحافظی کن', description: 'Use common greetings and answer a simple question about how you are.', descriptionFa: 'با عبارت‌های رایج سلام و احوالپرسی کن و به سؤال ساده درباره حالت پاسخ بده.',
+    outcome: "I can greet someone, ask how they are and respond politely.",
+    outcomeFa: "می‌توانم سلام کنم، حال کسی را بپرسم و مؤدبانه پاسخ بدهم.",
     duration: 7, pattern: 'Greeting + short response', patternFa: 'سلام + پاسخ کوتاه',
     explanation: 'Use Hello or Hi to greet someone. Good morning is used in the morning. Good evening is used when you meet someone in the evening. Good night is usually used when leaving or going to sleep.', explanationFa: 'برای سلام کردن از Hello یا Hi استفاده کن. Good morning برای صبح است. Good evening هنگام دیدار در عصر استفاده می‌شود. Good night معمولاً هنگام خداحافظی در پایان شب یا پیش از خواب گفته می‌شود.',
     examples: [
@@ -143,6 +155,8 @@ export const LESSONS = [
   {
     id: 'pre-a1-introductions', level: 'PRE-A1', order: 4, title: 'Introduce yourself',
     titleFa: 'خودت را معرفی کن', description: 'Say your name, age, country, city, and what you do.', descriptionFa: 'نام، سن، کشور، شهر و شغل یا وضعیت تحصیلی خود را بیان کن.',
+    outcome: "I can introduce myself with my name, age and where I am from.",
+    outcomeFa: "می‌توانم خودم را با نام، سن و محل زندگی‌ام معرفی کنم.",
     duration: 8, pattern: 'My name is… / I am… / I live in…', patternFa: 'اسم من… است / من… هستم / من در… زندگی می‌کنم',
     explanation: 'Learn these useful self-introduction phrases as complete expressions: My name is…, I am … years old, I am from…, and I live in…. Use them to share basic information. The next lesson explains subject pronouns and the am/is/are grammar behind some of these phrases.', explanationFa: 'این عبارت‌های کاربردی معرفی خود را به شکل یک الگوی کامل یاد بگیر: My name is…، I am … years old، I am from… و I live in…. در این درس از آن‌ها برای معرفی اطلاعات ساده استفاده کن؛ درس بعدی ضمیرهای فاعلی و دستور am/is/are را جداگانه توضیح می‌دهد.',
     examples: [
@@ -169,6 +183,8 @@ export const LESSONS = [
   {
     id: 'pre-a1-pronouns-to-be', level: 'PRE-A1', order: 5, title: 'Use pronouns and am, is, are',
     titleFa: 'ضمیرها و am، is، are را یاد بگیر', description: 'Build simple positive, negative, and question sentences.', descriptionFa: 'جمله‌های ساده مثبت، منفی و سؤالی بساز.',
+    outcome: "I can use subject pronouns with am, is and are in simple sentences.",
+    outcomeFa: "می‌توانم ضمیرهای فاعلی را با am، is و are در جمله‌های ساده به کار ببرم.",
     duration: 9, pattern: 'Subject + am / is / are', patternFa: 'فاعل + am / is / are',
     explanation: 'Use am with I. Use is with he, she and it. Use are with you, we and they. To make a negative sentence, add not after am, is or are. To ask a question, move am, is or are to the beginning.', explanationFa: 'با I از am استفاده کن. با he، she و it از is و با you، we و they از are استفاده می‌شود. برای منفی کردن، not را بعد از فعل بیاور. برای ساخت سؤال، am یا is یا are را به ابتدای جمله منتقل کن.',
     examples: [
@@ -197,6 +213,8 @@ export const LESSONS = [
   {
     id: 'a1-objects-and-things', level: 'A1', order: 4, title: 'Talk about everyday objects',
     titleFa: 'درباره وسایل روزمره صحبت کن',
+    outcome: "I can name everyday objects, use a and an, form plurals and point to things.",
+    outcomeFa: "می‌توانم وسایل روزمره را نام ببرم، از a و an استفاده کنم، جمع بسازم و به اشیا اشاره کنم.",
     description: 'Name countable objects, use a or an, form plurals, and point to near or distant things.',
     descriptionFa: 'نام وسایل روزمره را بگو، از a و an استفاده کن، جمع بساز و به اشیا اشاره کن.',
     duration: 9, pattern: 'a / an + singular noun · plural noun · this / that / these / those',
@@ -228,6 +246,8 @@ export const LESSONS = [
   {
     id: 'a1-family-and-possessives', level: 'A1', order: 5, title: 'Talk about family and possessions',
     titleFa: 'درباره خانواده و مالکیت صحبت کن',
+    outcome: "I can describe family members and show ownership with my, your, his, her and ’s.",
+    outcomeFa: "می‌توانم اعضای خانواده را توصیف کنم و با my، your، his، her و ’s مالکیت را نشان بدهم.",
     description: 'Name family members and show who owns something with possessive adjectives and ’s.',
     descriptionFa: 'اعضای خانواده را نام ببر و با صفت‌های ملکی و ’s نشان بده هر چیز متعلق به چه کسی است.',
     duration: 9, pattern: 'my / your / his / her + noun · name + ’s + noun',
