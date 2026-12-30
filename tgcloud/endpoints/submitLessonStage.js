@@ -74,10 +74,13 @@ export default async function (input = {}, ctx) {
     eq(exerciseAttempts.userId, user.id), eq(exerciseAttempts.lessonId, lessonId),
   )).all();
   const ids = getAssessmentIds(lessonId);
-  const correctIds = attempts.filter((row) => row.correct && row.exerciseId.startsWith(`stage:test:${lessonId}:`))
-    .map((row) => row.exerciseId.slice(`stage:test:${lessonId}:`.length));
+  const testPrefix = `stage:test:${lessonId}:`;
+  const testAttempts = attempts.filter((row) => row.exerciseId.startsWith(testPrefix));
+  const correctIds = testAttempts.filter((row) => row.correct)
+    .map((row) => row.exerciseId.slice(testPrefix.length));
+  const attemptedIds = testAttempts.map((row) => row.exerciseId.slice(testPrefix.length));
   const createPassed = attempts.some((row) => row.exerciseId === `stage:create:${lessonId}` && row.correct);
-  const mastery = calculateMasteryResult(correctIds, ids, createPassed, 80);
+  const mastery = calculateMasteryResult(correctIds, ids, createPassed, 80, attemptedIds);
   if (mastery.passed) {
     await db.insert(progress).values({
       userId: user.id, lessonId, completed: true, score: mastery.score,
