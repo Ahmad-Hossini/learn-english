@@ -59,7 +59,7 @@ export function getStageSubmissionGate({ lesson, stage, questionId, attempts = [
   return { allowed: true };
 }
 
-export function calculateMasteryResult(correctAssessmentIds = [], assessmentIds = [], createPassed = false, threshold = 80, attemptedAssessmentIds = correctAssessmentIds) {
+export function calculateMasteryResult(correctAssessmentIds = [], assessmentIds = [], createPassed = false, threshold = 80, attemptedAssessmentIds = assessmentIds) {
   const required = [...new Set(assessmentIds)];
   const correct = new Set(correctAssessmentIds);
   const attempted = new Set(attemptedAssessmentIds);
