@@ -38,6 +38,7 @@ export function getMissingLessonStages(lesson) {
  */
 export function getStageSubmissionGate({ lesson, stage, questionId, attempts = [], assessmentIds = [] }) {
   const passed = new Set(attempts.filter((item) => item.correct).map((item) => item.exerciseId));
+  const attempted = new Set(attempts.map((item) => item.exerciseId));
   const missingPractice = (lesson?.exercises || [])
     .filter((item) => !passed.has(item.id)).map((item) => item.id);
   if (missingPractice.length) {
@@ -51,17 +52,19 @@ export function getStageSubmissionGate({ lesson, stage, questionId, attempts = [
   const currentIndex = assessmentIds.indexOf(questionId);
   if (currentIndex < 0) return { allowed: false, code: 'ASSESSMENT_NOT_FOUND' };
   const missingPrevious = assessmentIds.slice(0, currentIndex)
-    .filter((id) => !passed.has(`stage:test:${lesson.id}:${id}`));
+    .filter((id) => !attempted.has(`stage:test:${lesson.id}:${id}`));
   if (missingPrevious.length) {
     return { allowed: false, code: 'ASSESSMENT_SEQUENCE', missingQuestionIds: missingPrevious };
   }
   return { allowed: true };
 }
 
-export function calculateMasteryResult(correctAssessmentIds = [], assessmentIds = [], createPassed = false, threshold = 80) {
+export function calculateMasteryResult(correctAssessmentIds = [], assessmentIds = [], createPassed = false, threshold = 80, attemptedAssessmentIds = assessmentIds) {
   const required = [...new Set(assessmentIds)];
   const correct = new Set(correctAssessmentIds);
+  const attempted = new Set(attemptedAssessmentIds);
   const passedCount = required.filter((id) => correct.has(id)).length;
+  const attemptedCount = required.filter((id) => attempted.has(id)).length;
   const score = required.length ? Math.round((passedCount / required.length) * 100) : 0;
   const validThreshold = Number.isFinite(threshold) ? Math.min(100, Math.max(1, threshold)) : 80;
   return {
@@ -69,7 +72,7 @@ export function calculateMasteryResult(correctAssessmentIds = [], assessmentIds 
     total: required.length,
     score,
     createPassed: Boolean(createPassed),
-    passed: required.length > 0 && score >= validThreshold && Boolean(createPassed),
+    passed: required.length > 0 && attemptedCount === required.length && score >= validThreshold && Boolean(createPassed),
   };
 }
 

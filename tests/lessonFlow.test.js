@@ -52,6 +52,9 @@ test('stage feedback is actionable and available in Persian and English', () => 
 test('mastery threshold is configurable and bounded', () => {
   assert.equal(calculateMasteryResult(['t1'], ['t1', 't2'], true, 50).passed, true);
   assert.equal(calculateMasteryResult(['t1'], ['t1', 't2'], true, 101).passed, false);
+  assert.equal(calculateMasteryResult(['t1'], ['t1', 't2'], true, 50, ['t1']).passed, false,
+    'mastery cannot pass before every assessment item has been attempted');
+  assert.equal(calculateMasteryResult(['t1'], ['t1', 't2'], true, 50, ['t1', 't2']).passed, true);
   assert.equal(calculateMasteryResult(['t1'], [], true).passed, false);
 });
 
@@ -75,6 +78,9 @@ test('server stage gate requires Create and previous assessment answers before T
   assert.equal(getStageSubmissionGate({ lesson, stage: 'test', questionId: 'q1', attempts: base, assessmentIds: ids }).code, 'CREATE_REQUIRED');
   const afterCreate = [...base, { exerciseId: 'stage:create:lesson-1', correct: true }];
   assert.equal(getStageSubmissionGate({ lesson, stage: 'test', questionId: 'q3', attempts: afterCreate, assessmentIds: ids }).code, 'ASSESSMENT_SEQUENCE');
+  const afterFirstWrong = [...afterCreate, { exerciseId: 'stage:test:lesson-1:q1', correct: false }];
+  assert.deepEqual(getStageSubmissionGate({ lesson, stage: 'test', questionId: 'q2', attempts: afterFirstWrong, assessmentIds: ids }), { allowed: true },
+    'a learner may continue after receiving feedback on an incorrect answer');
   const afterFirst = [...afterCreate, { exerciseId: 'stage:test:lesson-1:q1', correct: true }];
   assert.deepEqual(getStageSubmissionGate({ lesson, stage: 'test', questionId: 'q2', attempts: afterFirst, assessmentIds: ids }), { allowed: true });
 });
