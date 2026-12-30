@@ -5,46 +5,110 @@ import { EXPANDED_LESSONS, INTERMEDIATE_LESSONS } from './expandedCurriculum.js'
 export const LEVELS = ['PRE-A1', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 export const LESSONS = [
   {
-    id: 'a1-sentence-basics', level: 'A1', order: 1, title: 'Build your first sentence',
-    titleFa: 'اولین جمله‌ات را بساز', description: 'Learn English word order: who + action + what. Focus on the basic sentence pattern.',
-    duration: 5, pattern: 'Subject + Verb + Object',
-    explanation: 'A basic action sentence follows this order: subject (who) + base verb (action) + object (what). Keep the verb in its base form in this lesson. Verb changes for he, she and it are taught in the next lesson.',
-    examples: [{ en: 'I drink water.', fa: 'من آب می‌نوشم.', pronunciationFa: 'آی درینک واتِر' }, { en: 'We read books.', fa: 'ما کتاب می‌خوانیم.', pronunciationFa: 'وی رید بوکس' }],
-    vocabulary: [{ word: 'drink', meaning: 'نوشیدن', example: 'I drink water.', examplePronunciationFa: 'آی درینک واتِر' }, { word: 'read', meaning: 'خواندن', example: 'I read a book.', examplePronunciationFa: 'آی رید اَ بوک' }, { word: 'water', meaning: 'آب', example: 'We need water.', examplePronunciationFa: 'وی نید واتِر' }],
+    id: 'a1-sentence-basics', level: 'A1', order: 1,
+    title: 'Build your first sentence', titleFa: 'اولین جمله انگلیسی‌ات را بساز',
+    description: 'Build clear action sentences by placing the subject, verb and object in the correct order.',
+    descriptionFa: 'یاد می‌گیری چه کسی کاری را انجام می‌دهد، فعل کجا می‌آید و مفعول چگونه جمله را کامل می‌کند.',
+    outcome: 'I can write a simple sentence with a subject, a base verb and an object.',
+    outcomeFa: 'می‌توانم با فاعل، فعل ساده و مفعول یک جمله کوتاه و درست بسازم.',
+    duration: 8, pattern: 'Subject + Verb + Object',
+    patternFa: 'فاعل + فعل + مفعول',
+    explanation: 'A basic English action sentence usually follows Subject + Verb + Object. The subject tells us who does the action. The verb tells us the action. The object tells us what receives the action. In this lesson use I, you, we or they with the base form of the verb. Do not add -s yet; that comes in the next lesson.',
+    explanationFa: 'بیشتر جمله‌های ساده انگلیسی این ترتیب را دارند: فاعل + فعل + مفعول. فاعل می‌گوید چه کسی کار را انجام می‌دهد؛ فعل خودِ کار را نشان می‌دهد؛ و مفعول می‌گوید آن کار روی چه چیزی انجام می‌شود. فعلاً از I، you، we و they استفاده کن و فعل را به شکل ساده بنویس. هنوز به فعل s اضافه نکن؛ آن را در درس بعدی یاد می‌گیری.',
+    examples: [
+      { en: 'I drink water.', fa: 'من آب می‌نوشم.', pronunciationFa: 'آی درینک واتِر' },
+      { en: 'You read a book.', fa: 'تو یک کتاب می‌خوانی.', pronunciationFa: 'یو رید اَ بوک' },
+      { en: 'We play football.', fa: 'ما فوتبال بازی می‌کنیم.', pronunciationFa: 'وی پِلِی فوتبال' },
+      { en: 'They eat rice.', fa: 'آن‌ها برنج می‌خورند.', pronunciationFa: 'ذِی ایت رایس' },
+      { en: 'I like music.', fa: 'من موسیقی را دوست دارم.', pronunciationFa: 'آی لایک میوزیک' },
+      { en: 'We study English.', fa: 'ما انگلیسی می‌خوانیم.', pronunciationFa: 'وی اِستادی اینگلیش' }
+    ],
+    vocabulary: [
+      { word: 'drink', meaning: 'نوشیدن', example: 'I drink water.', examplePronunciationFa: 'آی درینک واتِر' },
+      { word: 'read', meaning: 'خواندن', example: 'You read a book.', examplePronunciationFa: 'یو رید اَ بوک' },
+      { word: 'play', meaning: 'بازی کردن', example: 'We play football.', examplePronunciationFa: 'وی پِلِی فوتبال' },
+      { word: 'eat', meaning: 'خوردن', example: 'They eat rice.', examplePronunciationFa: 'ذِی ایت رایس' },
+      { word: 'water', meaning: 'آب', example: 'I drink water.', examplePronunciationFa: 'آی درینک واتِر' },
+      { word: 'music', meaning: 'موسیقی', example: 'I like music.', examplePronunciationFa: 'آی لایک میوزیک' }
+    ],
     exercises: [
-      { id: 'a1-sb-01', type: 'word_order', prompt: 'Put the words in the correct order.', instructionFa: 'کلمات را به ترتیب درست بچین.', words: ['water', 'I', 'drink'], acceptedAnswers: ['I drink water.'], explanation: 'Start with I, then drink, and finish with water.' },
-      { id: 'a1-sb-02', type: 'translate', prompt: 'Translate: «من کتاب می‌خوانم.»', instructionFa: 'جمله را به انگلیسی ترجمه کن.', acceptedAnswers: ['I read a book.', 'I read books.'], explanation: 'Use subject + verb + object: I + read + a book.' },
-      { id: 'a1-sb-03', type: 'choice', prompt: 'Choose the correct sentence.', instructionFa: 'جمله درست را انتخاب کن.', options: [{ value: 'Water drink I.', label: 'Water drink I.' }, { value: 'I drink water.', label: 'I drink water.' }, { value: 'Drink I water.', label: 'Drink I water.' }], acceptedAnswers: ['I drink water.'], explanation: 'The normal order is subject, verb, object.' }
+      { id: 'a1-sb-01', type: 'word_order', prompt: 'Put the words in the correct order.', instructionFa: 'کلمات را مرتب کن.', words: ['water', 'I', 'drink'], acceptedAnswers: ['I drink water.'], explanation: 'Start with the subject I, then the verb drink, then the object water.' },
+      { id: 'a1-sb-02', type: 'translate', prompt: 'Translate: «ما فوتبال بازی می‌کنیم.»', instructionFa: 'جمله را به انگلیسی ترجمه کن.', acceptedAnswers: ['We play football.'], explanation: 'We is the subject, play is the verb and football is the object.' },
+      { id: 'a1-sb-03', type: 'choice', prompt: 'Choose the correct sentence.', instructionFa: 'جمله درست را انتخاب کن.', options: [{ value: 'Books read I.', label: 'Books read I.' }, { value: 'I read books.', label: 'I read books.' }, { value: 'Read I books.', label: 'Read I books.' }], acceptedAnswers: ['I read books.'], explanation: 'English normally places the subject before the verb.' },
+      { id: 'a1-sb-04', type: 'fill', prompt: 'They ___ rice. (eat)', instructionFa: 'جای خالی را کامل کن.', acceptedAnswers: ['eat'], explanation: 'Use the base verb eat with they.' },
+      { id: 'a1-sb-05', type: 'translate', prompt: 'Translate: «من موسیقی را دوست دارم.»', instructionFa: 'به انگلیسی ترجمه کن.', acceptedAnswers: ['I like music.'], explanation: 'I + like + music follows the basic pattern.' }
     ]
   },
   {
-    id: 'a1-present-simple', level: 'A1', order: 2, title: 'Talk about daily life',
-    titleFa: 'درباره زندگی روزمره صحبت کن', description: 'Talk about routines and repeated actions; practise the present simple and verb forms.',
-    duration: 6, pattern: 'Subject + Verb (+ s/es for he, she, it)',
-    explanation: 'Use the present simple for routines. With he, she or it, most verbs take -s or -es.',
-    examples: [{ en: 'I work every day.', fa: 'من هر روز کار می‌کنم.', pronunciationFa: 'آی وِرک اِوری دِی' }, { en: 'She works every day.', fa: 'او هر روز کار می‌کند.', pronunciationFa: 'شی وِرکس اِوری دِی' }],
-    vocabulary: [{ word: 'work', meaning: 'کار کردن', example: 'They work here.', examplePronunciationFa: 'ذِی وِرک هیر' }, { word: 'study', meaning: 'درس خواندن', example: 'He studies English.', examplePronunciationFa: 'هی اِستادیز اینگلیش' }, { word: 'every day', meaning: 'هر روز', example: 'I practise every day.', examplePronunciationFa: 'آی پرَکتیس اِوری دِی' }],
+    id: 'a1-present-simple', level: 'A1', order: 2,
+    title: 'Talk about daily life', titleFa: 'درباره زندگی روزمره صحبت کن',
+    description: 'Describe routines and repeated actions with the present simple.',
+    descriptionFa: 'درباره کارهای هرروزه و عادت‌ها صحبت کن و تفاوت شکل فعل با he، she و it را یاد بگیر.',
+    outcome: 'I can describe a daily routine and use -s or -es with he, she and it.',
+    outcomeFa: 'می‌توانم یک عادت روزانه را بیان کنم و با he، she و it شکل درست فعل را به کار ببرم.',
+    duration: 9, pattern: 'I/You/We/They + base verb; He/She/It + verb-s',
+    patternFa: 'I/You/We/They + فعل ساده؛ He/She/It + فعل با s یا es',
+    explanation: 'Use the present simple for habits, routines and facts. With I, you, we and they, use the base verb: I work. With he, she and it, usually add -s: she works. Add -es to verbs ending in -sh, -ch, -ss, -x or -o (watches, goes). For consonant + y, change y to -ies (studies).',
+    explanationFa: 'از حال ساده برای عادت‌ها، برنامه‌های همیشگی و واقعیت‌ها استفاده می‌کنیم. با I، you، we و they فعل ساده می‌آید: I work. با he، she و it معمولاً به فعل s اضافه می‌شود: She works. به فعل‌هایی که به sh، ch، ss، x یا o ختم می‌شوند معمولاً es اضافه کن؛ مانند watches و goes. اگر پیش از y یک حرف بی‌صدا باشد، y به ies تبدیل می‌شود؛ مانند studies.',
+    examples: [
+      { en: 'I study every day.', fa: 'من هر روز درس می‌خوانم.', pronunciationFa: 'آی اِستادی اِوری دِی' },
+      { en: 'You work at home.', fa: 'تو در خانه کار می‌کنی.', pronunciationFa: 'یو وِرک اَت هوم' },
+      { en: 'We drink tea.', fa: 'ما چای می‌نوشیم.', pronunciationFa: 'وی درینک تی' },
+      { en: 'She reads books.', fa: 'او کتاب می‌خواند.', pronunciationFa: 'شی ریدز بوکس' },
+      { en: 'He watches TV.', fa: 'او تلویزیون تماشا می‌کند.', pronunciationFa: 'هی واچِز تی‌وی' },
+      { en: 'My brother studies English.', fa: 'برادرم انگلیسی می‌خواند.', pronunciationFa: 'مای براذِر اِستادیز اینگلیش' }
+    ],
+    vocabulary: [
+      { word: 'every day', meaning: 'هر روز', example: 'I study every day.', examplePronunciationFa: 'آی اِستادی اِوری دِی' },
+      { word: 'work', meaning: 'کار کردن', example: 'You work at home.', examplePronunciationFa: 'یو وِرک اَت هوم' },
+      { word: 'read', meaning: 'خواندن', example: 'She reads books.', examplePronunciationFa: 'شی ریدز بوکس' },
+      { word: 'watch', meaning: 'تماشا کردن', example: 'He watches TV.', examplePronunciationFa: 'هی واچِز تی‌وی' },
+      { word: 'study', meaning: 'درس خواندن', example: 'My brother studies English.', examplePronunciationFa: 'مای براذِر اِستادیز اینگلیش' },
+      { word: 'usually', meaning: 'معمولاً', example: 'I usually drink tea.', examplePronunciationFa: 'آی یوژوئِلی درینک تی' }
+    ],
     exercises: [
-      { id: 'a1-ps-01', type: 'fill', prompt: 'She ___ English every day. (study)', instructionFa: 'جای خالی را کامل کن.', acceptedAnswers: ['studies'], explanation: 'With she, study changes to studies.' },
-      { id: 'a1-ps-02', type: 'choice', prompt: 'Choose the correct sentence.', instructionFa: 'جمله درست را انتخاب کن.', options: [{ value: 'He work here.', label: 'He work here.' }, { value: 'He works here.', label: 'He works here.' }], acceptedAnswers: ['He works here.'], explanation: 'Add -s to most verbs after he, she and it.' },
-      { id: 'a1-ps-03', type: 'translate', prompt: 'Translate: «او هر روز کار می‌کند.»', instructionFa: 'به انگلیسی ترجمه کن.', acceptedAnswers: ['She works every day.', 'He works every day.'], explanation: 'Use works with he or she in the present simple.' }
+      { id: 'a1-ps-01', type: 'fill', prompt: 'She ___ English every day. (study)', instructionFa: 'جای خالی را کامل کن.', acceptedAnswers: ['studies'], explanation: 'Study changes to studies after she.' },
+      { id: 'a1-ps-02', type: 'choice', prompt: 'Choose the correct sentence.', instructionFa: 'جمله درست را انتخاب کن.', options: [{ value: 'He work here.', label: 'He work here.' }, { value: 'He works here.', label: 'He works here.' }], acceptedAnswers: ['He works here.'], explanation: 'Add -s to most verbs with he, she and it.' },
+      { id: 'a1-ps-03', type: 'word_order', prompt: 'Put the words in order.', instructionFa: 'کلمات را مرتب کن.', words: ['TV.', 'watches', 'He'], acceptedAnswers: ['He watches TV.'], explanation: 'He is followed by watches and then TV.' },
+      { id: 'a1-ps-04', type: 'fill', prompt: 'They ___ tea every morning. (drink)', instructionFa: 'فعل مناسب را بنویس.', acceptedAnswers: ['drink'], explanation: 'They takes the base form drink.' },
+      { id: 'a1-ps-05', type: 'translate', prompt: 'Translate: «او هر روز کتاب می‌خواند.»', instructionFa: 'به انگلیسی ترجمه کن.', acceptedAnswers: ['She reads every day.', 'He reads every day.'], explanation: 'Use reads with he or she.' }
     ]
   },
   {
-    id: 'a1-negatives-questions', level: 'A1', order: 3, title: 'Make questions and negatives',
-    titleFa: 'سؤال و جمله منفی بساز', description: 'Use do and does for simple present questions and negatives.',
-    duration: 7, pattern: 'Do/Does + Subject + Base Verb?',
-    explanation: 'Use do not with I, you, we and they. Use does not with he, she and it. After does, use the base verb.',
-    examples: [{ en: 'I do not drink coffee.', fa: 'من قهوه نمی‌نوشم.', pronunciationFa: 'آی دو نات درینک کافی' }, { en: 'Does she work here?', fa: 'آیا او اینجا کار می‌کند؟', pronunciationFa: 'داز شی وِرک هیر' }],
-    vocabulary: [{ word: 'coffee', meaning: 'قهوه', example: 'I drink coffee.', examplePronunciationFa: 'آی درینک کافی' }, { word: 'live', meaning: 'زندگی کردن', example: 'Where do you live?', examplePronunciationFa: 'وِر دو یو لیو' }, { word: 'like', meaning: 'دوست داشتن', example: 'Do you like music?', examplePronunciationFa: 'دو یو لایک میوزیک' }],
+    id: 'a1-negatives-questions', level: 'A1', order: 3,
+    title: 'Make questions and negatives', titleFa: 'سؤال و جمله منفی بساز',
+    description: 'Ask yes/no questions and make negative statements with do and does.',
+    descriptionFa: 'یاد می‌گیری با do و does سؤال بپرسی و جمله منفی بسازی؛ بعد از does فعل ساده می‌آید.',
+    outcome: 'I can ask a simple present question and make a negative sentence with do or does.',
+    outcomeFa: 'می‌توانم با do یا does یک سؤال ساده و یک جمله منفی درست بسازم.',
+    duration: 9, pattern: 'Do/Does + subject + base verb? · subject + do/does not + base verb',
+    patternFa: 'Do/Does + فاعل + فعل ساده؟ · فاعل + do/does not + فعل ساده',
+    explanation: 'Use do with I, you, we and they. Use does with he, she and it. Put do or does before the subject in a yes/no question. In a negative sentence, use do not or does not after the subject. The main verb stays in its base form after does: Does she work? She does not work. Never write “does works”.',
+    explanationFa: 'با I، you، we و they از do و با he، she و it از does استفاده کن. در سؤال بله/خیر، do یا does پیش از فاعل می‌آید. در جمله منفی، do not یا does not بعد از فاعل قرار می‌گیرد. بعد از does فعل اصلی همیشه ساده است: Does she work? و She does not work. شکل «does works» نادرست است.',
+    examples: [
+      { en: 'Do you like music?', fa: 'آیا موسیقی را دوست داری؟', pronunciationFa: 'دو یو لایک میوزیک؟' },
+      { en: 'Does she work here?', fa: 'آیا او اینجا کار می‌کند؟', pronunciationFa: 'داز شی وِرک هیر؟' },
+      { en: 'I do not drink coffee.', fa: 'من قهوه نمی‌نوشم.', pronunciationFa: 'آی دو نات درینک کافی' },
+      { en: 'He does not play football.', fa: 'او فوتبال بازی نمی‌کند.', pronunciationFa: 'هی داز نات پِلِی فوتبال' },
+      { en: 'Do they study English?', fa: 'آیا آن‌ها انگلیسی می‌خوانند؟', pronunciationFa: 'دو ذِی اِستادی اینگلیش؟' },
+      { en: 'She does not watch TV.', fa: 'او تلویزیون تماشا نمی‌کند.', pronunciationFa: 'شی داز نات واچ تی‌وی' }
+    ],
+    vocabulary: [
+      { word: 'question', meaning: 'پرسش / سؤال', example: 'Do you have a question?', examplePronunciationFa: 'دو یو هَو اَ کوئسچِن؟' },
+      { word: 'like', meaning: 'دوست داشتن', example: 'Do you like music?', examplePronunciationFa: 'دو یو لایک میوزیک؟' },
+      { word: 'coffee', meaning: 'قهوه', example: 'I do not drink coffee.', examplePronunciationFa: 'آی دو نات درینک کافی' },
+      { word: 'work', meaning: 'کار کردن', example: 'Does she work here?', examplePronunciationFa: 'داز شی وِرک هیر؟' },
+      { word: 'play', meaning: 'بازی کردن', example: 'He does not play football.', examplePronunciationFa: 'هی داز نات پِلِی فوتبال' },
+      { word: 'study', meaning: 'درس خواندن', example: 'Do they study English?', examplePronunciationFa: 'دو ذِی اِستادی اینگلیش؟' }
+    ],
     exercises: [
-      { id: 'a1-nq-01', type: 'word_order', prompt: 'Make a negative sentence.', instructionFa: 'یک جمله منفی بساز.', words: ['coffee', 'I', 'do not', 'drink'], acceptedAnswers: ['I do not drink coffee.', "I don't drink coffee."], explanation: 'Use do not before the base verb.' },
-      { id: 'a1-nq-02', type: 'fill', prompt: '___ she work here? (Do / Does)', instructionFa: 'گزینه درست را بنویس.', acceptedAnswers: ['Does'], explanation: 'Use does with she, he and it.' },
-      { id: 'a1-nq-03', type: 'translate', prompt: 'Translate: «آیا تو انگلیسی دوست داری؟»', instructionFa: 'به انگلیسی ترجمه کن.', acceptedAnswers: ['Do you like English?'], explanation: 'Start a present simple question with Do + subject + base verb.' }
+      { id: 'a1-nq-01', type: 'word_order', prompt: 'Make a negative sentence.', instructionFa: 'جمله منفی بساز.', words: ['coffee', 'I', 'do not', 'drink'], acceptedAnswers: ['I do not drink coffee.', "I don't drink coffee."], explanation: 'Put do not after I and before the main verb.' },
+      { id: 'a1-nq-02', type: 'fill', prompt: '___ she work here? (Do / Does)', instructionFa: 'واژه درست را بنویس.', acceptedAnswers: ['Does'], explanation: 'Use does with she.' },
+      { id: 'a1-nq-03', type: 'choice', prompt: 'Choose the correct question.', instructionFa: 'سؤال درست را انتخاب کن.', options: [{ value: 'Does she works here?', label: 'Does she works here?' }, { value: 'Does she work here?', label: 'Does she work here?' }], acceptedAnswers: ['Does she work here?'], explanation: 'After does, use the base verb work.' },
+      { id: 'a1-nq-04', type: 'fill', prompt: 'He ___ not play football. (do / does)', instructionFa: 'جای خالی را کامل کن.', acceptedAnswers: ['does'], explanation: 'Use does not with he.' },
+      { id: 'a1-nq-05', type: 'translate', prompt: 'Translate: «آیا تو انگلیسی دوست داری؟»', instructionFa: 'به انگلیسی ترجمه کن.', acceptedAnswers: ['Do you like English?'], explanation: 'Start the question with Do + you + base verb.' }
     ]
-  },
-
-  {
+  },  {
     id: 'pre-a1-alphabet-sounds', level: 'PRE-A1', order: 1, title: 'Learn the English alphabet',
     titleFa: 'الفبای انگلیسی: شکل، نام و صدای حروف',
     description: 'Recognise all 26 uppercase and lowercase letters, learn their names, identify the five vowel letters, and hear a clear example sound for each letter.',
