@@ -33,6 +33,11 @@ const LESSON_SKILLS = Object.freeze({
   'b2-conditionals': ['grammar', 'writing', 'reading', 'speaking'],
   'b2-reports-passive': ['reading', 'writing', 'grammar', 'vocabulary'],
   'b2-synthesis': ['reading', 'writing', 'vocabulary', 'speaking'],
+  'a2-present-continuous': ['grammar', 'listening', 'speaking', 'writing'],
+  'a2-comparisons': ['grammar', 'reading', 'speaking', 'vocabulary'],
+  'a2-quantifiers': ['grammar', 'reading', 'writing', 'vocabulary'],
+  'a2-modals': ['grammar', 'listening', 'speaking', 'writing'],
+  'a2-first-conditional': ['grammar', 'reading', 'speaking', 'writing'],
 });
 
 export function getLessonSkillFocus(lessonId) {
