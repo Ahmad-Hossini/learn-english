@@ -52,7 +52,7 @@ const STAGES = {
       { id: 'sb-t2', prompt: 'Complete: We ___ books.', options: ['read', 'reads', 'reading'], acceptedAnswers: ['read'] },
       { id: 'sb-t3', prompt: 'Translate: «من شیر می‌نوشم.»', acceptedAnswers: ['I drink milk.'] },
       { id: 'sb-t4', prompt: 'Which word is the verb in “They play football”?', options: ['They', 'play', 'football'], acceptedAnswers: ['play'] },
-      { id: 'sb-t5', prompt: 'Choose the correct word order.', options: ['She—(not yet)—', 'We study English.', 'English study we.'], acceptedAnswers: ['We study English.'] },
+      { id: 'sb-t5', prompt: 'In “I drink water”, which word is the object?', options: ['I', 'drink', 'water'], acceptedAnswers: ['water'] },
     ],
   },  'a1-present-simple': {
     createTask: { prompt: 'Write one true sentence about a daily habit using the present simple.', instructionFa: 'یک جمله واقعی درباره عادت روزانه‌ات با حال ساده بنویس.', acceptedAnswers: ['I study every day.', 'I work every day.', 'I drink tea every day.', 'I read every day.', 'She works every day.'] },
