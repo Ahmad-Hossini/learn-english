@@ -3,6 +3,7 @@ name: Learn English CI
 on:
   push:
     branches:
+      - main
       - 'feat/**'
       - 'fix/**'
   pull_request:
