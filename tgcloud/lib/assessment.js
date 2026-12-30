@@ -46,30 +46,33 @@ const STAGES = {
     ],
   },
   'a1-sentence-basics': {
-    createTask: { prompt: 'Write a new action sentence using Subject + base Verb + Object. Do not use a third-person subject (he/she/it) yet.', instructionFa: 'با فاعل I یا you یا we یا they یک جمله تازه با فعل ساده و مفعول بساز.', acceptedAnswers: ['I eat an apple.', 'I read a book.', 'I drink milk.', 'We play football.', 'They like music.'] },
+    createTask: { prompt: 'Write one new action sentence using Subject + base Verb + Object. Use I, you, we or they.', instructionFa: 'یک جمله تازه با فاعل I، you، we یا they و الگوی فاعل + فعل ساده + مفعول بنویس.', acceptedAnswers: ['I eat an apple.', 'I read a book.', 'I drink milk.', 'We play football.', 'They like music.'] },
     assessmentExercises: [
       { id: 'sb-t1', prompt: 'Choose the correct sentence.', options: ['Water I drink.', 'I drink water.', 'Drink water I.'], acceptedAnswers: ['I drink water.'] },
       { id: 'sb-t2', prompt: 'Complete: We ___ books.', options: ['read', 'reads', 'reading'], acceptedAnswers: ['read'] },
       { id: 'sb-t3', prompt: 'Translate: «من شیر می‌نوشم.»', acceptedAnswers: ['I drink milk.'] },
+      { id: 'sb-t4', prompt: 'Which word is the verb in “They play football”?', options: ['They', 'play', 'football'], acceptedAnswers: ['play'] },
+      { id: 'sb-t5', prompt: 'Choose the correct word order.', options: ['She—(not yet)—', 'We study English.', 'English study we.'], acceptedAnswers: ['We study English.'] },
     ],
-  },
-  'a1-present-simple': {
+  },  'a1-present-simple': {
     createTask: { prompt: 'Write one true sentence about a daily habit using the present simple.', instructionFa: 'یک جمله واقعی درباره عادت روزانه‌ات با حال ساده بنویس.', acceptedAnswers: ['I study every day.', 'I work every day.', 'I drink tea every day.', 'I read every day.', 'She works every day.'] },
     assessmentExercises: [
       { id: 'ps-t1', prompt: 'She ___ English every day.', options: ['study', 'studies', 'studying'], acceptedAnswers: ['studies'] },
       { id: 'ps-t2', prompt: 'Choose the correct sentence.', options: ['He work here.', 'He works here.'], acceptedAnswers: ['He works here.'] },
       { id: 'ps-t3', prompt: 'Complete: They ___ at home.', options: ['works', 'work', 'working'], acceptedAnswers: ['work'] },
+      { id: 'ps-t4', prompt: 'Choose the correct form: My brother ___ TV.', options: ['watch', 'watches', 'watching'], acceptedAnswers: ['watches'] },
+      { id: 'ps-t5', prompt: 'Translate: «من هر روز درس می‌خوانم.»', acceptedAnswers: ['I study every day.'] },
     ],
-  },
-  'a1-negatives-questions': {
+  },  'a1-negatives-questions': {
     createTask: { prompt: 'Write one question or negative sentence using do or does.', instructionFa: 'با do یا does یک جمله پرسشی یا منفی بساز.', acceptedAnswers: ['Do you like music?', 'Does she work here?', 'I do not drink coffee.', "I don't drink coffee.", 'He does not work here.'] },
     assessmentExercises: [
       { id: 'nq-t1', prompt: '___ she work here?', options: ['Do', 'Does', 'Is'], acceptedAnswers: ['Does'] },
       { id: 'nq-t2', prompt: 'Choose the correct negative sentence.', options: ['He do not work.', 'He does not work.', 'He does not works.'], acceptedAnswers: ['He does not work.'] },
       { id: 'nq-t3', prompt: 'Translate: «آیا تو موسیقی دوست داری؟»', acceptedAnswers: ['Do you like music?'] },
+      { id: 'nq-t4', prompt: 'Choose the correct question.', options: ['Does he plays?', 'Does he play?'], acceptedAnswers: ['Does he play?'] },
+      { id: 'nq-t5', prompt: 'Complete: We ___ not drink coffee.', options: ['do', 'does'], acceptedAnswers: ['do'] },
     ],
-  },
-  'a1-objects-and-things': {
+  },  'a1-objects-and-things': {
     createTask: { prompt: 'Write a sentence naming one object or several objects. Use an article or a demonstrative, not possessive words.', instructionFa: 'با a/an یا this/that/these/those یک یا چند وسیله را معرفی کن؛ در این تمرین از واژه‌های مالکیت مثل my و his استفاده نکن.', acceptedAnswers: ['This is a phone.', 'That is a book.', 'I have a book.', 'These are keys.', 'Those are chairs.'] },
     assessmentExercises: [
       { id: 'eo-t1', prompt: 'Complete: This is ___ umbrella.', options: ['a', 'an', 'the'], acceptedAnswers: ['an'] },
