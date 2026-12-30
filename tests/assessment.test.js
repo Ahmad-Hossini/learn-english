@@ -35,8 +35,11 @@ test('Pre-A1 phonics lesson teaches letter sounds and CVC blending with server-c
   const data = getLessonStageData('pre-a1-letter-sounds');
   assert.ok(data.createTask.prompt.includes('/m/'));
   assert.equal(data.assessmentExercises.length, 9);
-  assert.equal(evaluateCreate('pre-a1-letter-sounds', 'map').correct, true);
-  assert.equal(evaluateCreate('pre-a1-letter-sounds', 'm-a-p').correct, false);
+  // The current task asks learners to blend map and add one more CVC word.
+  assert.equal(evaluateCreate('pre-a1-letter-sounds', 'map; cat').correct, true);
+  assert.equal(evaluateCreate('pre-a1-letter-sounds', 'map; pen').correct, true);
+  // Letter names separated by hyphens are not a blended word.
+  assert.equal(evaluateCreate('pre-a1-letter-sounds', 'm-a-p; cat').correct, false);
   assert.equal(evaluateAssessment('pre-a1-letter-sounds', 'ph-t4', 'pen').correct, true);
   assert.equal(evaluateAssessment('pre-a1-letter-sounds', 'ph-t4', 'pan').correct, false);
 });
