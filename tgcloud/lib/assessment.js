@@ -125,7 +125,7 @@ export function evaluateCreate(lessonId, answer) {
   // Phonics blending must be submitted as one complete word, not as separated letter names.
   // General answer normalization removes punctuation, so guard this lesson before normalization.
   const separatedPhonicsLetters = lessonId === 'pre-a1-letter-sounds'
-    && /^[a-z](?:[\\s-]+[a-z]){2}$/i.test(String(answer ?? '').trim());
+    && /^[a-z](?:[\s-]+[a-z]){2}$/i.test(String(answer ?? '').trim());
   const correct = !separatedPhonicsLetters && (alphabetCorrect || task.acceptedAnswers.some((value) => normalize(value) === normalize(answer))
     || Boolean(CREATE_RULES[lessonId]?.test(String(answer || '').trim())));
   return { available: true, correct, expectedAnswer: task.acceptedAnswers[0] };
