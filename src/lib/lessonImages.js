@@ -1,21 +1,24 @@
-// Keep image URLs deterministic and provide a second route when the direct
-// image host is unavailable inside Telegram's embedded browser.
+// Bundled lesson visuals are served by the app itself. No third-party image
+// host, proxy, tracking URL, or network dependency is used at runtime.
+const LESSON_IMAGES = Object.freeze({
+  table: '/images/lessons/table.svg',
+  desk: '/images/lessons/table.svg',
+  room: '/images/lessons/room.svg',
+  bedroom: '/images/lessons/room.svg',
+  bed: '/images/lessons/bed.svg',
+  chair: '/images/lessons/chair.svg',
+});
+
 export function getLessonImageSources(value) {
-  const query = String(value || '')
-    .replace(/\s*\/.*$/, '')
-    .replace(/[^\p{L}\p{N}\s-]/gu, '')
+  const word = String(value || '')
     .trim()
-    .replace(/\s+/g, ',')
-    .slice(0, 80);
-  if (!query) return ['', ''];
-  const lock = [...query.toLowerCase()].reduce(
-    (sum, char) => (sum * 31 + char.charCodeAt(0)) >>> 0,
-    7,
-  );
-  const target = `loremflickr.com/640/480/${query}?lock=${lock}`;
-  const encoded = encodeURIComponent(target);
-  return [
-    `https://images.weserv.nl/?url=${encoded}&output=webp`,
-    `https://loremflickr.com/640/480/${query}?lock=${lock}`,
-  ];
+    .toLocaleLowerCase('en')
+    .replace(/[^\\p{L}\\p{N}]+/gu, ' ')
+    .trim();
+  if (!word) return ['', ''];
+  const key = word.split(' ')[0];
+  const source = LESSON_IMAGES[word] || LESSON_IMAGES[key] || '';
+  return [source, ''];
 }
+
+export const LESSON_IMAGE_WORDS = Object.freeze(Object.keys(LESSON_IMAGES));
