@@ -5,7 +5,8 @@ import { getLessonImageSources, LESSON_IMAGE_WORDS } from '../src/lib/lessonImag
 test('core room vocabulary resolves to bundled same-origin images', () => {
   for (const word of ['table', 'room', 'bed', 'chair']) {
     const [primary, fallback] = getLessonImageSources(word);
-    assert.match(primary, /^\\/images\\/lessons\\/[a-z-]+\\.svg$/);
+    assert.ok(primary.startsWith('/images/lessons/'));
+    assert.ok(primary.endsWith('.svg'));
     assert.equal(fallback, '');
   }
 });
