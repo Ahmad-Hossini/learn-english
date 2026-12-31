@@ -1,28 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getLessonImageSources } from '../src/lib/lessonImages.js';
+import { getLessonImageSources, LESSON_IMAGE_WORDS } from '../src/lib/lessonImages.js';
 
-test('lesson images use an image proxy first and a direct fallback', () => {
-  const [primary, fallback] = getLessonImageSources('apple');
-  assert.match(primary, /^https:\/\/images\.weserv\.nl\//);
-  assert.match(fallback, /^https:\/\/loremflickr\.com\//);
-
-  // The proxy URL encodes its nested source URL; inspect the decoded value.
-  const proxyUrl = new URL(primary);
-  const proxiedSource = proxyUrl.searchParams.get('url');
-  assert.ok(proxiedSource, 'proxy URL must contain its source URL');
-  assert.match(proxiedSource, /^loremflickr\.com\//);
-  assert.match(proxiedSource, /[?&]lock=/);
+test('core room vocabulary resolves to bundled same-origin images', () => {
+  for (const word of ['table', 'room', 'bed', 'chair']) {
+    const [primary, fallback] = getLessonImageSources(word);
+    assert.match(primary, /^\\/images\\/lessons\\/[a-z-]+\\.svg$/);
+    assert.equal(fallback, '');
+  }
 });
 
-test('lesson image source generation handles empty and non-Latin vocabulary safely', () => {
+test('common room vocabulary aliases use the bundled visual library', () => {
+  assert.equal(getLessonImageSources('bedroom')[0], '/images/lessons/room.svg');
+  assert.equal(getLessonImageSources('desk')[0], '/images/lessons/table.svg');
+  assert.ok(LESSON_IMAGE_WORDS.includes('chair'));
+});
+
+test('unknown and empty words never generate unreliable third-party URLs', () => {
   assert.deepEqual(getLessonImageSources(''), ['', '']);
-  const [primary, fallback] = getLessonImageSources('خانه و خانواده');
-  assert.match(primary, /^https:\/\/images\.weserv\.nl\//);
-  assert.match(fallback, /^https:\/\/loremflickr\.com\//);
-});
-
-test('lesson image URLs are deterministic and bounded', () => {
-  assert.deepEqual(getLessonImageSources('daily routine'), getLessonImageSources('daily routine'));
-  assert.ok(getLessonImageSources('a'.repeat(200))[0].length < 400);
+  assert.deepEqual(getLessonImageSources('unmapped vocabulary'), ['', '']);
+  assert.deepEqual(getLessonImageSources('خانه'), ['', '']);
 });
