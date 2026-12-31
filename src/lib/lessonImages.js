@@ -13,7 +13,7 @@ export function getLessonImageSources(value) {
   const word = String(value || '')
     .trim()
     .toLocaleLowerCase('en')
-    .replace(/[^\\p{L}\\p{N}]+/gu, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
   if (!word) return ['', ''];
   const key = word.split(' ')[0];
