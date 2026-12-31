@@ -5,9 +5,14 @@ import { getLessonImageSources } from '../src/lib/lessonImages.js';
 test('lesson images use an image proxy first and a direct fallback', () => {
   const [primary, fallback] = getLessonImageSources('apple');
   assert.match(primary, /^https:\/\/images\.weserv\.nl\//);
-  assert.match(primary, /loremflickr/);
   assert.match(fallback, /^https:\/\/loremflickr\.com\//);
-  assert.match(primary, /lock=/);
+
+  // The proxy URL encodes its nested source URL; inspect the decoded value.
+  const proxyUrl = new URL(primary);
+  const proxiedSource = proxyUrl.searchParams.get('url');
+  assert.ok(proxiedSource, 'proxy URL must contain its source URL');
+  assert.match(proxiedSource, /^loremflickr\.com\//);
+  assert.match(proxiedSource, /[?&]lock=/);
 });
 
 test('lesson image source generation handles empty and non-Latin vocabulary safely', () => {
