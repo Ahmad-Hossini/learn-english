@@ -12,10 +12,10 @@ export function getLessonImageSources(value) {
     (sum, char) => (sum * 31 + char.charCodeAt(0)) >>> 0,
     7,
   );
-  const target = \`loremflickr.com/640/480/\${query}?lock=\${lock}\`;
+  const target = `loremflickr.com/640/480/${query}?lock=${lock}`;
   const encoded = encodeURIComponent(target);
   return [
-    \`https://images.weserv.nl/?url=\${encoded}&output=webp\`,
-    \`https://loremflickr.com/640/480/\${query}?lock=\${lock}\`,
+    `https://images.weserv.nl/?url=${encoded}&output=webp`,
+    `https://loremflickr.com/640/480/${query}?lock=${lock}`,
   ];
 }
