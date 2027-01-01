@@ -26,7 +26,7 @@ const IMAGE_PATHS = Object.freeze({
 });
 
 export function getLessonImageSources(value) {
-  const word = String(value || '').trim().toLocaleLowerCase('en').replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim();
+  const word = String(value || '').trim().toLocaleLowerCase('en').replace(/[^a-z0-9]+/g, ' ').trim();
   if (!word) return ['', ''];
   const key = IMAGE_BY_WORD[word] || IMAGE_BY_WORD[word.split(' ')[0]];
   return key && IMAGE_PATHS[key] ? [IMAGE_PATHS[key], ''] : ['', ''];
