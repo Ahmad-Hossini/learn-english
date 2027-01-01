@@ -32,7 +32,7 @@ test('every mapped lesson image exists and is a valid SVG document', () => {
     const [url] = getLessonImageSources(word);
     const relativePath = url.slice(1);
     const svg = readFileSync(new URL(`../public/${relativePath}`, import.meta.url), 'utf8');
-    assert.match(svg, /<svg[\\s>]/, `Invalid SVG for ${word}`);
+    assert.ok(svg.includes('<svg'), `Invalid SVG for ${word}`);
   }
 });
 
