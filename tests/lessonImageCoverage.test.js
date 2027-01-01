@@ -30,7 +30,7 @@ test('every current lesson vocabulary item resolves to a bundled image', () => {
 test('every mapped lesson image exists and is a valid SVG document', () => {
   for (const word of CURRENT_LESSON_VOCABULARY) {
     const [url] = getLessonImageSources(word);
-    const relativePath = url.replace(/^\\//, '');
+    const relativePath = url.slice(1);
     const svg = readFileSync(new URL(`../public/${relativePath}`, import.meta.url), 'utf8');
     assert.match(svg, /<svg[\\s>]/, `Invalid SVG for ${word}`);
   }
