@@ -1,5 +1,4 @@
-// Every vocabulary item currently published in content.js and expandedCurriculum.js
-// resolves to a bundled, same-origin illustration. No third-party image host is used.
+// Full published vocabulary map: content.js + expandedCurriculum.js.
 const CATEGORY_ASSETS = Object.freeze({
   table: '/images/lessons/table.svg',
   room: '/images/lessons/room.svg',
@@ -21,16 +20,16 @@ const CATEGORY_ASSETS = Object.freeze({
 const WORD_CATEGORY = Object.freeze({
   "table": "table",
   "desk": "table",
-  "chair": "table",
-  "bed": "table",
-  "room": "table",
-  "bedroom": "table",
-  "kitchen": "table",
-  "bag": "table",
-  "key": "table",
-  "box": "table",
-  "phone": "table",
-  "object": "table",
+  "chair": "chair",
+  "bed": "bed",
+  "room": "room",
+  "bedroom": "room",
+  "kitchen": "room",
+  "bag": "object",
+  "key": "object",
+  "box": "object",
+  "phone": "object",
+  "object": "object",
   "mother": "people",
   "father": "people",
   "brother": "people",
@@ -38,7 +37,7 @@ const WORD_CATEGORY = Object.freeze({
   "student": "people",
   "name": "people",
   "age": "people",
-  "I": "people",
+  "i": "people",
   "you": "people",
   "he": "people",
   "she": "people",
@@ -160,11 +159,14 @@ const WORD_CATEGORY = Object.freeze({
   "taken together": "idea",
   "miss": "travel",
   "prefer": "idea",
+  "stop": "study",
+  "had": "time",
+  "help": "communication",
 });
 
 export function normalizeLessonWord(value) {
   return String(value || '').trim().toLocaleLowerCase('en')
-    .replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim();
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
 
 export function getLessonImageSources(value) {
