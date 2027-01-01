@@ -15,7 +15,7 @@ export default function LessonMediaStrip({ vocabulary = [], examples = [], fa = 
 
   return (
     <section className="lesson-media-strip" aria-label={fa ? 'تصویر، تلفظ و صدا' : 'Vocabulary visuals and pronunciation'}>
-      <div className="lesson-media-heading"><b>{fa ? 'ببین، گوش بده، تلفظ کن' : 'SEE · HEAR · SAY'}</b><small>{fa ? 'تصویر + صدا + تلفظ' : 'Visuals · Audio · Pronunciation'}</small></div>
+      <div className="lesson-media-heading"><b>{fa ? 'ببین، گوش بده، تلفظ کن' : 'SEE · HEAR · SAY'}</b><small>{fa ? 'تصویر مرتبط + صدا + تلفظ' : 'Relevant visuals · Audio · Pronunciation'}</small></div>
       <div className="lesson-media-grid">
         {items.map((item, index) => {
           const word = item.word || item.en || '';
@@ -23,9 +23,9 @@ export default function LessonMediaStrip({ vocabulary = [], examples = [], fa = 
           const pronunciation = item.examplePronunciationFa || item.pronunciationFa;
           const [photoUrl] = getLessonImageSources(word);
           return <article className="lesson-media-card" key={word.toLowerCase() + index}>
-            <div className="lesson-media-visual" data-fallback={word} aria-label={fa ? `تصویر ${word}` : `Illustration of ${word}`}>
-              {photoUrl && <img src={photoUrl} alt={word} loading="eager" decoding="async" onError={handlePhotoError}/>}
-            </div>
+            {photoUrl && <div className="lesson-media-visual" aria-label={fa ? `تصویر ${word}` : `Illustration of ${word}`}>
+              <img src={photoUrl} alt={word} loading="eager" decoding="async" onError={handlePhotoError}/>
+            </div>}
             <b dir="ltr">{word}</b>
             {item.meaning && <small>{item.meaning}</small>}
             {pronunciation && fa && <em dir="rtl">{pronunciation}</em>}
