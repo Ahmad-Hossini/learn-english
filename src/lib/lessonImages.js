@@ -3,9 +3,9 @@ const IMAGE_BY_WORD = Object.freeze({
   // Home and everyday objects
   table:'table', desk:'table', room:'room', bedroom:'room', bed:'bed', chair:'chair', kitchen:'kitchen', fridge:'kitchen', bag:'travel', box:'book', key:'idea', phone:'speech', pen:'book', book:'book', map:'travel',
   // Food, animals and nature
-  apple:'apple', egg:'apple', water:'kitchen', coffee:'kitchen', cat:'animal', dog:'animal', sun:'sun', hot:'sun', fish:'animal', ship:'travel', flag:'city', men:'person',
+  apple:'apple', egg:'apple', water:'kitchen', coffee:'kitchen', cat:'animal', dog:'animal', sun:'sun', hot:'sun', fish:'animal', ship:'travel', flag:'city', men:'person', thin:'idea', stop:'travel',
   // People and learning
-  student:'school', mother:'person', father:'person', brother:'person', sister:'person', name:'person', age:'person', country:'city', city:'city', I:'person', you:'person', he:'person', she:'person', we:'person', they:'person', it:'idea',
+  student:'school', mother:'person', father:'person', brother:'person', sister:'person', name:'person', i:'person', age:'person', country:'city', city:'city', I:'person', you:'person', he:'person', she:'person', we:'person', they:'person', it:'idea',
   // Actions and daily routines
   drink:'kitchen', read:'book', work:'school', study:'school', 'every day':'time', live:'city', like:'speech', sit:'person', hello:'speech', hi:'speech', 'good morning':'sun', 'good evening':'sun', thanks:'speech', goodbye:'speech',
   // Time, travel and events
