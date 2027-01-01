@@ -49,7 +49,7 @@ const NO_IMAGE_WORDS = Object.freeze([
 
 export function normalizeLessonWord(value) {
   return String(value || '').trim().toLocaleLowerCase('en')
-    .replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim();
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
 
 export function getLessonImageSources(value) {
